@@ -381,7 +381,7 @@
     <h2>🏠 새집·이사 꿀혜택</h2>
     <span class="rule" aria-hidden="true"></span>
   </div>
-  <p class="sec-sub">인터넷·TV부터 정수기·가전렌탈, 커튼과 입주청소까지 — 이사할 때 챙길 제휴 혜택을 준비하고 있어요.</p>
+  <p class="sec-sub">인터넷·TV와 정수기·가전렌탈은 지금 바로 혜택을 확인할 수 있고, 커튼·입주청소는 준비 중이에요.</p>
 
   <div class="list">
 
@@ -395,11 +395,11 @@
         </svg>
       </div>
       <div>
-        <h2 class="name">📡 인터넷·TV 가입 비교<span class="badge">혜택 준비 중</span></h2>
-        <p class="desc">이사·신규 개통 시 최대 사은품 + 추가 혜택 비교</p>
+        <h2 class="name">📡 인터넷·TV 가입 비교<span class="badge">파트너 혜택</span></h2>
+        <p class="desc">KT·SK·LG 인터넷·TV — 최대 51만원 현금 지원 + 파트너 추가 리워드</p>
         <span class="tag">인터넷 · IPTV</span>
       </div>
-      <button class="btn soon" type="button" data-benefit="internet">오픈 준비 중</button>
+      <a class="btn" href="https://partners.apps.ajd.co.kr/lead/internet?partnerId=8GUIOG2I" target="_blank" rel="sponsored noopener noreferrer" data-benefit="internet">혜택 확인하기 <span class="arrow" aria-hidden="true">→</span></a>
     </article>
 
     <article class="card benefit">
@@ -410,11 +410,11 @@
         </svg>
       </div>
       <div>
-        <h2 class="name">💧 정수기·생활가전 렌탈<span class="badge">혜택 준비 중</span></h2>
-        <p class="desc">66종 생활·상업 가전 최저가 비교</p>
+        <h2 class="name">💧 정수기·생활가전 렌탈<span class="badge">파트너 혜택</span></h2>
+        <p class="desc">정수기·공기청정기 등 66종 생활·상업 가전 — 최대 31만원 지원</p>
         <span class="tag">렌탈 · 정수기</span>
       </div>
-      <button class="btn soon" type="button" data-benefit="rental">오픈 준비 중</button>
+      <a class="btn" href="https://partners.apps.ajd.co.kr/lead/rental?partnerId=8GUIOG2I" target="_blank" rel="sponsored noopener noreferrer" data-benefit="rental">혜택 확인하기 <span class="arrow" aria-hidden="true">→</span></a>
     </article>
 
     <article class="card benefit">
@@ -436,7 +436,8 @@
 
   </div>
 
-  <p class="sec-note">혜택 오픈 전에도 이사·보관 상담은 <a href="tel:01046502424">마블익스프레스 010-4650-2424</a>로 받습니다.</p>
+  <p class="sec-note">링크는 아정당 파트너 전용 페이지로 연결됩니다. 상담·신청은 아정당에서 진행되고,
+    이사·보관 상담은 <a href="tel:01046502424">마블익스프레스 010-4650-2424</a>로 받습니다.</p>
   </section>
 
   <a class="more" href="https://a01046502424-blip.github.io/marvel-express/">
@@ -444,7 +445,8 @@
     <span aria-hidden="true">→</span>
   </a>
 
-  <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>
+    인터넷·TV·렌탈 혜택 링크는 아정당 파트너스 활동의 일환으로, 상담 신청 시 일정액의 수수료를 제공받습니다.</p>
 
 </main>
 
@@ -456,9 +458,9 @@
        아정당 · 애드릭스 제휴 URL이 발급되면 아래 따옴표 안에 넣고 다시 배포하면 끝.
        예) internet: "https://제휴링크...",  -> 버튼이 새 탭으로 연결됩니다. */
     var LINKS = {
-      internet: "",   // 📡 인터넷·TV 가입 비교
-      rental:   "",   // 💧 정수기·생활가전 렌탈
-      cleaning: ""    // 🪟 커튼·블라인드 & 입주청소
+      internet: "https://partners.apps.ajd.co.kr/lead/internet?partnerId=8GUIOG2I",  // 📡 인터넷·TV 가입 비교
+      rental:   "https://partners.apps.ajd.co.kr/lead/rental?partnerId=8GUIOG2I",    // 💧 정수기·생활가전 렌탈
+      cleaning: ""    // 🪟 커튼·블라인드 & 입주청소 (애드릭스 가입 후 연결 예정)
     };
     var SOON_MSG = "제휴 링크 등록 준비 중입니다 · 이사/보관 문의는 마블익스프레스 010-4650-2424";
 
@@ -472,7 +474,14 @@
       toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 3600);
     }
 
-    Array.prototype.forEach.call(document.querySelectorAll("[data-benefit]"), function (btn) {
+    /* 링크가 있는 카드는 <a> 태그 — LINKS 값을 href에도 그대로 반영해 둔다 */
+    Array.prototype.forEach.call(document.querySelectorAll("a[data-benefit]"), function (a) {
+      var url = LINKS[a.getAttribute("data-benefit")];
+      if (url) { a.href = url; }
+    });
+
+    /* 링크가 아직 없는 카드(버튼)는 안내 문구만 띄운다 */
+    Array.prototype.forEach.call(document.querySelectorAll("button[data-benefit]"), function (btn) {
       btn.addEventListener("click", function () {
         var url = LINKS[btn.getAttribute("data-benefit")];
         if (url) { window.open(url, "_blank", "noopener"); }
