@@ -381,7 +381,7 @@
     <h2>🏠 새집·이사 꿀혜택</h2>
     <span class="rule" aria-hidden="true"></span>
   </div>
-  <p class="sec-sub">인터넷·TV와 정수기·가전렌탈은 지금 바로 혜택을 확인할 수 있고, 커튼·입주청소는 준비 중이에요.</p>
+  <p class="sec-sub">인터넷·TV, 정수기·가전렌탈, 커튼·블라인드, 입주청소 — 새집 입주에 필요한 4가지 혜택을 지금 바로 확인하세요.</p>
 
   <div class="list">
 
@@ -427,16 +427,35 @@
         </svg>
       </div>
       <div>
-        <h2 class="name">🪟 커튼·블라인드 &amp; 입주청소<span class="badge">혜택 준비 중</span></h2>
-        <p class="desc">무료 방문 견적 및 입주청소 비교</p>
-        <span class="tag">커튼 · 입주청소</span>
+        <h2 class="name">🪟 커튼·블라인드 무료 방문견적<span class="badge">파트너 혜택</span></h2>
+        <p class="desc">무료 방문 실측부터 샘플 책자 확인, 맞춤 제작·시공까지 원스탑 상담</p>
+        <span class="tag">커튼 · 블라인드</span>
       </div>
-      <button class="btn soon" type="button" data-benefit="cleaning">오픈 준비 중</button>
+      <a class="btn" href="https://appu.kr/?i=12544897" target="_blank" rel="sponsored noopener noreferrer" data-benefit="curtain">혜택 확인하기 <span class="arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="card benefit">
+      <div class="thumb">
+        <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 38h26"/>
+          <path d="M18 38c0-6 2-9.6 2-16"/>
+          <path d="M30 38c0-6 2-9.6 2-16"/>
+          <path d="M18 26c0-3 2-4.4 2-7.4M30 26c0-3 2-4.4 2-7.4"/>
+          <path d="M14 13.5h20l-1.4 4.2H15.4z"/>
+          <path d="M24 8.5v5"/>
+        </svg>
+      </div>
+      <div>
+        <h2 class="name">🧹 이사·입주 청소 (모두클린)<span class="badge">파트너 혜택</span></h2>
+        <p class="desc">입주·이사·인테리어 청소 — 친환경 세제, 무료 살균 스팀·피톤치드, 가격 정찰제</p>
+        <span class="tag">입주 · 이사청소</span>
+      </div>
+      <a class="btn" href="https://appu.kr/?i=12544898" target="_blank" rel="sponsored noopener noreferrer" data-benefit="moveclean">혜택 확인하기 <span class="arrow" aria-hidden="true">→</span></a>
     </article>
 
   </div>
 
-  <p class="sec-note">링크는 아정당 파트너 전용 페이지로 연결됩니다. 상담·신청은 아정당에서 진행되고,
+  <p class="sec-note">링크는 아정당·애드릭스 제휴 페이지로 연결됩니다. 상담·신청은 해당 업체에서 진행되고,
     이사·보관 상담은 <a href="tel:01046502424">마블익스프레스 010-4650-2424</a>로 받습니다.</p>
   </section>
 
@@ -446,7 +465,8 @@
   </a>
 
   <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>
-    인터넷·TV·렌탈 혜택 링크는 아정당 파트너스 활동의 일환으로, 상담 신청 시 일정액의 수수료를 제공받습니다.</p>
+    인터넷·TV·렌탈 혜택 링크는 아정당 파트너스 활동의 일환으로, 상담 신청 시 일정액의 수수료를 제공받습니다.<br>
+    커튼·블라인드 및 입주청소 혜택 링크는 애드릭스 제휴 활동의 일환으로, 상담 신청 시 일정액의 커미션(포인트)을 지급받습니다.</p>
 
 </main>
 
@@ -455,38 +475,19 @@
 <script>
   (function () {
     /* ===== 제휴 링크: 여기만 채우면 바로 작동합니다 =====
-       아정당 · 애드릭스 제휴 URL이 발급되면 아래 따옴표 안에 넣고 다시 배포하면 끝.
-       예) internet: "https://제휴링크...",  -> 버튼이 새 탭으로 연결됩니다. */
+       아정당 · 애드릭스 제휴 URL이 바뀌면 아래 따옴표 안만 고쳐서 다시 배포하면 끝.
+       href에도 같은 주소가 들어 있으니, 자바스크립트가 막혀도 링크는 그대로 작동합니다. */
     var LINKS = {
-      internet: "https://partners.apps.ajd.co.kr/lead/internet?partnerId=8GUIOG2I",  // 📡 인터넷·TV 가입 비교
-      rental:   "https://partners.apps.ajd.co.kr/lead/rental?partnerId=8GUIOG2I",    // 💧 정수기·생활가전 렌탈
-      cleaning: ""    // 🪟 커튼·블라인드 & 입주청소 (애드릭스 가입 후 연결 예정)
+      internet:  "https://partners.apps.ajd.co.kr/lead/internet?partnerId=8GUIOG2I",  // 📡 인터넷·TV 가입 비교 (아정당)
+      rental:    "https://partners.apps.ajd.co.kr/lead/rental?partnerId=8GUIOG2I",    // 💧 정수기·생활가전 렌탈 (아정당)
+      curtain:   "https://appu.kr/?i=12544897",   // 🪟 커튼·블라인드 무료 방문견적 (애드릭스 · 이사스토리)
+      moveclean: "https://appu.kr/?i=12544898"    // 🧹 이사·입주 청소 (애드릭스 · 모두클린)
     };
-    var SOON_MSG = "제휴 링크 등록 준비 중입니다 · 이사/보관 문의는 마블익스프레스 010-4650-2424";
-
-    var toast = document.getElementById("toast");
-    var toastTimer = null;
-    function showToast(msg) {
-      if (!toast) return;
-      toast.textContent = msg;
-      toast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 3600);
-    }
 
     /* 링크가 있는 카드는 <a> 태그 — LINKS 값을 href에도 그대로 반영해 둔다 */
     Array.prototype.forEach.call(document.querySelectorAll("a[data-benefit]"), function (a) {
       var url = LINKS[a.getAttribute("data-benefit")];
       if (url) { a.href = url; }
-    });
-
-    /* 링크가 아직 없는 카드(버튼)는 안내 문구만 띄운다 */
-    Array.prototype.forEach.call(document.querySelectorAll("button[data-benefit]"), function (btn) {
-      btn.addEventListener("click", function () {
-        var url = LINKS[btn.getAttribute("data-benefit")];
-        if (url) { window.open(url, "_blank", "noopener"); }
-        else { showToast(SOON_MSG); }
-      });
     });
 
     var tabs = Array.prototype.slice.call(document.querySelectorAll("[data-filter]"));
