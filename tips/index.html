@@ -13,10 +13,16 @@
 <meta property="og:url" content="https://a01046502424-blip.github.io/tips/">
 <meta property="og:title" content="이삿짐 사장의 살림꿀팁 | 추천템 모음">
 <meta property="og:description" content="이사 현장에서 직접 보고 골라둔 겨울·이사 필수템 3가지.">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://a01046502424-blip.github.io/tips/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="이삿짐 사장의 살림꿀팁 — 추천템 3가지">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="이삿짐 사장의 살림꿀팁 | 추천템 모음">
 <meta name="twitter:description" content="이사 현장에서 직접 보고 골라둔 겨울·이사 필수템 3가지.">
+<meta name="twitter:image" content="https://a01046502424-blip.github.io/tips/og.png">
 <link rel="canonical" href="https://a01046502424-blip.github.io/tips/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%9A%3C/text%3E%3C/svg%3E">
 <style>
   :root{
     --navy:#0b1829;
@@ -79,7 +85,7 @@
   .card{
     position:relative;
     display:grid;
-    grid-template-columns:56px 1fr;
+    grid-template-columns:60px 1fr;
     column-gap:14px;
     row-gap:14px;
     align-items:start;
@@ -89,37 +95,38 @@
     background:linear-gradient(160deg,#182e4a 0%,#12243a 60%,#0f1e31 100%);
     box-shadow:0 10px 24px -14px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.05);
   }
-  .rank{
-    position:absolute;top:14px;right:14px;
-    font-size:.72rem;font-weight:800;letter-spacing:.03em;
-    color:var(--amber-lt);
-    padding:3px 8px;border-radius:8px;
-    background:rgba(242,160,26,.13);
-    border:1px solid rgba(242,160,26,.28);
-    font-variant-numeric:tabular-nums;
-  }
   .thumb{
-    width:56px;height:56px;
+    position:relative;
+    width:60px;height:60px;
     display:grid;place-items:center;
-    border-radius:16px;
+    border-radius:18px;
     color:var(--amber-lt);
     background:linear-gradient(150deg,rgba(242,160,26,.22),rgba(242,160,26,.07));
     border:1px solid rgba(242,160,26,.28);
   }
-  .thumb svg{width:30px;height:30px;display:block}
+  .thumb svg{width:32px;height:32px;display:block}
+  .rank{
+    position:absolute;top:-8px;left:-8px;
+    width:25px;height:25px;border-radius:50%;
+    display:grid;place-items:center;
+    font-size:.7rem;font-weight:800;letter-spacing:0;
+    color:#231605;
+    background:linear-gradient(180deg,#ffc46a,#f2a01a);
+    box-shadow:0 3px 8px -2px rgba(0,0,0,.6);
+    font-variant-numeric:tabular-nums;
+  }
   .name{
-    margin:0 0 4px;
+    margin:2px 0 4px;
     font-size:1.08rem;
     font-weight:800;
     letter-spacing:-.015em;
     line-height:1.35;
-    padding-right:44px;
   }
   .desc{
     margin:0;
-    color:var(--muted);
-    font-size:.875rem;
-    line-height:1.55;
+    color:#b7c9dd;
+    font-size:.88rem;
+    line-height:1.6;
     word-break:keep-all;
   }
   .tag{
@@ -198,9 +205,8 @@
   <section class="list" aria-label="추천템 3가지">
 
     <article class="card">
-      <span class="rank">#1</span>
-      <div class="thumb" aria-hidden="true">
-        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <div class="thumb"><span class="rank">#1</span>
+        <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="10" y="14" width="28" height="26" rx="5"/>
           <path d="M10 22h28"/>
           <circle cx="16.5" cy="18" r="1.1" fill="currentColor" stroke="none"/>
@@ -216,9 +222,8 @@
     </article>
 
     <article class="card">
-      <span class="rank">#2</span>
-      <div class="thumb" aria-hidden="true">
-        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <div class="thumb"><span class="rank">#2</span>
+        <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M7 25a17 17 0 0 1 34 0c-2.8-2.4-5.7-2.4-8.5 0-2.8-2.4-5.7-2.4-8.5 0-2.8-2.4-5.7-2.4-8.5 0-2.8-2.4-5.7-2.4-8.5 0z"/>
           <path d="M24 25v10.4a3.5 3.5 0 0 1-7 0"/>
         </svg>
@@ -232,9 +237,8 @@
     </article>
 
     <article class="card">
-      <span class="rank">#3</span>
-      <div class="thumb" aria-hidden="true">
-        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <div class="thumb"><span class="rank">#3</span>
+        <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="13" y="22" width="22" height="18" rx="5"/>
           <circle cx="24" cy="31" r="3.2"/>
           <path d="M19.5 16.5c0-2 2-2.6 2-4.6M24 15.5c0-2 2-2.6 2-4.6M28.5 16.5c0-2 2-2.6 2-4.6"/>
