@@ -156,6 +156,97 @@
   .btn:focus-visible{outline:3px solid #8ec5ff;outline-offset:3px}
   .btn .arrow{font-size:1.05em;line-height:1}
 
+  /* ---------- filter tabs ---------- */
+  .tabs{
+    display:flex;gap:6px;
+    margin:0 0 4px;padding:5px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.045);
+  }
+  .tabs button{
+    flex:1 1 0;min-height:42px;padding:8px 6px;
+    border:0;border-radius:999px;
+    background:transparent;color:var(--muted);
+    font-family:inherit;font-size:.84rem;font-weight:800;letter-spacing:-.02em;
+    line-height:1.25;cursor:pointer;
+    -webkit-appearance:none;-webkit-tap-highlight-color:transparent;
+    transition:background .15s ease,color .15s ease;
+  }
+  .tabs button[aria-selected="true"]{
+    color:#231605;
+    background:linear-gradient(180deg,#ffc46a 0%,#f2a01a 100%);
+    box-shadow:0 4px 12px -6px rgba(242,160,26,.95), inset 0 1px 0 rgba(255,255,255,.4);
+  }
+  .tabs button:focus-visible{outline:3px solid #8ec5ff;outline-offset:2px}
+
+  /* ---------- section head ---------- */
+  .sec-head{display:flex;align-items:center;gap:10px;margin:26px 2px 4px}
+  .sec-head h2{
+    margin:0;
+    font-size:1rem;font-weight:800;letter-spacing:-.02em;
+    color:#e8f1fb;white-space:nowrap;
+  }
+  .sec-head .rule{
+    flex:1 1 auto;height:1px;
+    background:linear-gradient(90deg,rgba(166,186,210,.4),rgba(166,186,210,0));
+  }
+  .sec-sub{
+    margin:0 2px 14px;color:var(--muted);
+    font-size:.82rem;line-height:1.6;word-break:keep-all;
+  }
+  .group[hidden]{display:none}
+
+  /* ---------- benefit cards ---------- */
+  .card.benefit{
+    border-color:rgba(94,234,212,.26);
+    background:linear-gradient(160deg,#14313a 0%,#122a3a 58%,#0f2231 100%);
+  }
+  .card.benefit .thumb{
+    color:#7ef0dc;
+    background:linear-gradient(150deg,rgba(94,234,212,.2),rgba(94,234,212,.05));
+    border-color:rgba(94,234,212,.3);
+  }
+  .card.benefit .name{font-size:1.02rem}
+  .badge{
+    display:inline-block;margin-left:7px;
+    padding:2px 8px;border-radius:999px;
+    font-size:.66rem;font-weight:800;letter-spacing:-.01em;
+    color:#a7f3d0;background:rgba(94,234,212,.12);
+    border:1px solid rgba(94,234,212,.36);
+    vertical-align:middle;white-space:nowrap;
+  }
+  button.btn{width:100%;border:0;font-family:inherit;cursor:pointer;-webkit-appearance:none}
+  .btn.soon{
+    background:linear-gradient(180deg,#26384e 0%,#1c2c3f 100%);
+    color:#b6c8dc;
+    border:1px solid rgba(166,186,210,.3);
+    box-shadow:none;
+  }
+  .btn.soon:hover{filter:none;border-color:rgba(242,160,26,.5);color:#ffe3b0}
+  .sec-note{
+    margin:14px 2px 0;color:#94aac1;
+    font-size:.78rem;line-height:1.65;text-align:center;word-break:keep-all;
+  }
+  .sec-note a{color:var(--amber-lt);font-weight:800;text-decoration:none}
+  .sec-note a:hover{text-decoration:underline}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:50%;z-index:60;
+    bottom:calc(18px + env(safe-area-inset-bottom));
+    transform:translate(-50%,14px);
+    width:max-content;max-width:min(92vw,420px);
+    padding:14px 18px;border-radius:14px;
+    background:#101f33;border:1px solid rgba(242,160,26,.55);
+    color:#f4f8fd;font-size:.85rem;font-weight:700;line-height:1.55;
+    text-align:center;word-break:keep-all;
+    box-shadow:0 18px 44px -14px rgba(0,0,0,.95);
+    opacity:0;pointer-events:none;
+    transition:opacity .18s ease,transform .18s ease;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
   /* ---------- bottom ---------- */
   .more{
     display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -202,7 +293,20 @@
     <p class="sub">이사업 현장에서 직접 보고 골라둔 겨울·이사·집들이 필수템</p>
   </header>
 
-  <section class="list" aria-label="추천템 4가지">
+  <div class="tabs" role="tablist" aria-label="메뉴 선택">
+    <button type="button" role="tab" aria-selected="true" data-filter="all">전체</button>
+    <button type="button" role="tab" aria-selected="false" data-filter="tips">🛒 추천템 4</button>
+    <button type="button" role="tab" aria-selected="false" data-filter="benefit">🏠 새집·이사 혜택</button>
+  </div>
+
+  <section class="group" data-group="tips" aria-label="이사·집들이 추천템 4가지">
+
+  <div class="sec-head">
+    <h2>🛒 이사·집들이 추천템</h2>
+    <span class="rule" aria-hidden="true"></span>
+  </div>
+
+  <div class="list">
 
     <article class="card">
       <div class="thumb"><span class="rank">#1</span>
@@ -268,6 +372,69 @@
       <a class="btn" href="https://link.coupang.com/a/jtOI4jFVUi" target="_blank" rel="noopener noreferrer">쿠팡에서 보기 <span class="arrow" aria-hidden="true">→</span></a>
     </article>
 
+  </div>
+  </section>
+
+  <section class="group" data-group="benefit" aria-label="새집·이사 꿀혜택">
+
+  <div class="sec-head">
+    <h2>🏠 새집·이사 꿀혜택</h2>
+    <span class="rule" aria-hidden="true"></span>
+  </div>
+  <p class="sec-sub">인터넷·TV부터 정수기·가전렌탈, 커튼과 입주청소까지 — 이사할 때 챙길 제휴 혜택을 준비하고 있어요.</p>
+
+  <div class="list">
+
+    <article class="card benefit">
+      <div class="thumb">
+        <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 19.5a22 22 0 0 1 32 0"/>
+          <path d="M14 26a14 14 0 0 1 20 0"/>
+          <path d="M20 32.2a6.4 6.4 0 0 1 8 0"/>
+          <circle cx="24" cy="37.4" r="1.7" fill="currentColor" stroke="none"/>
+        </svg>
+      </div>
+      <div>
+        <h2 class="name">📡 인터넷·TV 가입 비교<span class="badge">혜택 준비 중</span></h2>
+        <p class="desc">이사·신규 개통 시 최대 사은품 + 추가 혜택 비교</p>
+        <span class="tag">인터넷 · IPTV</span>
+      </div>
+      <button class="btn soon" type="button" data-benefit="internet">오픈 준비 중</button>
+    </article>
+
+    <article class="card benefit">
+      <div class="thumb">
+        <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M24 8c4.8 5.8 7.2 9.4 7.2 12.6a7.2 7.2 0 0 1-14.4 0C16.8 17.4 19.2 13.8 24 8z"/>
+          <path d="M16 31.5h16l-1.7 7.3A2.6 2.6 0 0 1 27.8 41h-7.6a2.6 2.6 0 0 1-2.5-2.2z"/>
+        </svg>
+      </div>
+      <div>
+        <h2 class="name">💧 정수기·생활가전 렌탈<span class="badge">혜택 준비 중</span></h2>
+        <p class="desc">66종 생활·상업 가전 최저가 비교</p>
+        <span class="tag">렌탈 · 정수기</span>
+      </div>
+      <button class="btn soon" type="button" data-benefit="rental">오픈 준비 중</button>
+    </article>
+
+    <article class="card benefit">
+      <div class="thumb">
+        <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="11" width="32" height="4" rx="2"/>
+          <path d="M13 15v22M20.5 15v18M27.5 15v22M35 15v18"/>
+        </svg>
+      </div>
+      <div>
+        <h2 class="name">🪟 커튼·블라인드 &amp; 입주청소<span class="badge">혜택 준비 중</span></h2>
+        <p class="desc">무료 방문 견적 및 입주청소 비교</p>
+        <span class="tag">커튼 · 입주청소</span>
+      </div>
+      <button class="btn soon" type="button" data-benefit="cleaning">오픈 준비 중</button>
+    </article>
+
+  </div>
+
+  <p class="sec-note">혜택 오픈 전에도 이사·보관 상담은 <a href="tel:01046502424">마블익스프레스 010-4650-2424</a>로 받습니다.</p>
   </section>
 
   <a class="more" href="https://a01046502424-blip.github.io/marvel-express/">
@@ -278,5 +445,52 @@
   <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 
 </main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  (function () {
+    /* ===== 제휴 링크: 여기만 채우면 바로 작동합니다 =====
+       아정당 · 애드릭스 제휴 URL이 발급되면 아래 따옴표 안에 넣고 다시 배포하면 끝.
+       예) internet: "https://제휴링크...",  -> 버튼이 새 탭으로 연결됩니다. */
+    var LINKS = {
+      internet: "",   // 📡 인터넷·TV 가입 비교
+      rental:   "",   // 💧 정수기·생활가전 렌탈
+      cleaning: ""    // 🪟 커튼·블라인드 & 입주청소
+    };
+    var SOON_MSG = "제휴 링크 등록 준비 중입니다 · 이사/보관 문의는 마블익스프레스 010-4650-2424";
+
+    var toast = document.getElementById("toast");
+    var toastTimer = null;
+    function showToast(msg) {
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 3600);
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-benefit]"), function (btn) {
+      btn.addEventListener("click", function () {
+        var url = LINKS[btn.getAttribute("data-benefit")];
+        if (url) { window.open(url, "_blank", "noopener"); }
+        else { showToast(SOON_MSG); }
+      });
+    });
+
+    var tabs = Array.prototype.slice.call(document.querySelectorAll("[data-filter]"));
+    var groups = Array.prototype.slice.call(document.querySelectorAll(".group"));
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var want = tab.getAttribute("data-filter");
+        tabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
+        groups.forEach(function (g) {
+          g.hidden = !(want === "all" || g.getAttribute("data-group") === want);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+  })();
+</script>
 </body>
 </html>
