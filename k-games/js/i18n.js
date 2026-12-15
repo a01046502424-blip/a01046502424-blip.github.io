@@ -114,6 +114,7 @@
       'yut.captureShort': '잡기!',
       'yut.stackShort': '업기!',
       'yut.home': '{n}/{total} 완주',
+      'yut.pieceOne': '말',
       'yut.rules': [
         '윷가락 4개를 던져 나온 결과만큼 말을 옮겨요. 도 1칸, 개 2칸, 걸 3칸, 윷 4칸, 모 5칸, 빽도는 1칸 뒤로.',
         '윷이나 모가 나오거나, 상대 말을 잡으면 한 번 더 던져요.',
@@ -340,6 +341,7 @@
       'yut.captureShort': 'Capture!',
       'yut.stackShort': 'Stack!',
       'yut.home': '{n}/{total} home',
+      'yut.pieceOne': 'piece',
       'yut.rules': [
         'Throw four sticks. Do moves 1 space, Gae 2, Geol 3, Yut 4, Mo 5, and Back-do moves 1 space backward.',
         'Yut, Mo or capturing an opponent earns another throw.',

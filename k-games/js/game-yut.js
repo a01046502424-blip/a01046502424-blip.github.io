@@ -142,7 +142,7 @@
         var d = document.createElement('div');
         d.className = 'yut-piece c' + (pi + 1);
         d.setAttribute('role', 'button');
-        d.setAttribute('aria-label', (S.players[pi] ? S.players[pi].name : '') + ' ' + t('yut.piecesLeft', { n: u.count }));
+        d.setAttribute('aria-label', (S.players[pi] ? S.players[pi].name : '') + ' ' + t('yut.pieceOne') + (u.count > 1 ? ' ×' + u.count : ''));
         d.innerHTML = '<div class="token"><span class="cnt" hidden></span></div>';
         d.addEventListener('click', function () { if (S.awaitPick && u.owner === S.turn) resolvePick(u); });
         R.board.appendChild(d);
@@ -610,8 +610,10 @@
           '<div class="yut-tray" id="yut-tray" hidden></div>' +
           '<div class="yut-panel">' +
             '<div class="sticks" id="yut-sticks" aria-hidden="true"></div>' +
-            '<div class="yut-result"><span class="res-name" id="yut-resname">·</span><span class="res-sub" id="yut-ressub"></span></div>' +
-            '<div class="yut-action"><button class="btn btn-primary btn-lg" id="yut-throw">🎲 ' + t('yut.throw') + '</button></div>' +
+            '<div class="yut-action">' +
+              '<div class="yut-action-note"><b id="yut-resname">·</b><span id="yut-ressub"></span></div>' +
+              '<button class="btn btn-primary btn-lg" id="yut-throw">🎲 ' + t('yut.throw') + '</button>' +
+            '</div>' +
           '</div>' +
         '</div>' +
         '<div class="gg-progress mt12" id="yut-finish"></div>' +
