@@ -3,6 +3,47 @@
   'use strict';
   var t = function (k, v) { return KG.t(k, v); };
   var esc = function (s) { return KG.ui.escapeHtml(s); };
+  var say = function (k, o) { try { return KG.ui.say(k, o); } catch (e) { return ''; } };
+
+  /* 딱지를 손에 쥐고 내려치는 손 그림 (SVG) */
+  var HAND_SVG =
+    '<svg class="ddk-hand-svg" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">' +
+      '<defs>' +
+        '<linearGradient id="ddkSkin" x1="0" y1="0" x2="0.35" y2="1">' +
+          '<stop offset="0" stop-color="#fcdcbd"/><stop offset="1" stop-color="#eeb98f"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="ddkPaper" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0" stop-color="#3f88b0"/><stop offset="1" stop-color="#1e5670"/>' +
+        '</linearGradient>' +
+      '</defs>' +
+      '<g stroke-linecap="round">' +
+        '<line x1="188" y1="112" x2="272" y2="4" stroke="#c98f66" stroke-width="56"/>' +
+        '<line x1="188" y1="112" x2="272" y2="4" stroke="url(#ddkSkin)" stroke-width="50"/>' +
+        '<line x1="236" y1="62" x2="258" y2="38" stroke="#1d4a66" stroke-width="62"/>' +
+        '<line x1="236" y1="62" x2="258" y2="38" stroke="#2f6f96" stroke-width="54"/>' +
+      '</g>' +
+      '<rect x="116" y="88" width="86" height="74" rx="30" fill="url(#ddkSkin)" stroke="#c98f66" stroke-width="3"/>' +
+      '<g transform="rotate(-14 128 186)">' +
+        '<rect x="78" y="136" width="100" height="100" rx="6" fill="url(#ddkPaper)" stroke="#163d52" stroke-width="3.5"/>' +
+        '<path d="M80 138 L176 234 M176 138 L80 234" stroke="#9fd0e6" stroke-width="2.6" opacity=".5" fill="none"/>' +
+        '<rect x="86" y="144" width="84" height="84" rx="4" fill="none" stroke="#ffffff" stroke-width="1.2" opacity=".28"/>' +
+      '</g>' +
+      '<g fill="url(#ddkSkin)" stroke="#c98f66" stroke-width="3">' +
+        '<rect x="84" y="130" width="23" height="44" rx="11.5" transform="rotate(10 95.5 152)"/>' +
+        '<rect x="108" y="133" width="23" height="48" rx="11.5" transform="rotate(5 119.5 157)"/>' +
+        '<rect x="132" y="132" width="23" height="46" rx="11.5" transform="rotate(-2 143.5 155)"/>' +
+        '<rect x="156" y="127" width="22" height="40" rx="11" transform="rotate(-11 167 147)"/>' +
+      '</g>' +
+      '<g fill="#fde6d2" opacity=".8">' +
+        '<rect x="92" y="158" width="11" height="8" rx="4" transform="rotate(10 97 162)"/>' +
+        '<rect x="116" y="162" width="11" height="8" rx="4" transform="rotate(5 121 166)"/>' +
+        '<rect x="140" y="161" width="11" height="8" rx="4" transform="rotate(-2 145 165)"/>' +
+        '<rect x="161" y="150" width="10" height="7" rx="3.5" transform="rotate(-11 166 153)"/>' +
+      '</g>' +
+      '<path d="M120 156 C96 160 88 184 96 202 C103 216 121 213 126 199" fill="url(#ddkSkin)" stroke="#c98f66" stroke-width="3.2" stroke-linejoin="round"/>' +
+      '<path d="M112 163 C104 172 102 186 106 194" fill="none" stroke="#dda87f" stroke-width="2.2" opacity=".65"/>' +
+      '<path d="M150 96 C158 104 162 114 162 124" fill="none" stroke="#dda87f" stroke-width="2.2" opacity=".5"/>' +
+    '</svg>';
 
   var S = null, R = {}, raf = null, timers = [];
 
@@ -50,6 +91,19 @@
   }
 
   /* ---------- attempt flow ---------- */
+  function setRaise(v) {
+    S.raise = v;
+    if (R.hand) R.hand.style.setProperty('--raise', String(Math.max(0, Math.min(100, v))));
+  }
+
+  function handReset(show) {
+    if (!R.hand) return;
+    R.hand.classList.remove('is-strike', 'is-charge');
+    setRaise(0);
+    R.hand.classList.toggle('is-on', !!show);
+    R.hand.classList.toggle('is-ready', !!show);
+  }
+
   function beginAttempt() {
     if (S.over || S.destroyed) return;
     S.charging = false;
@@ -62,12 +116,15 @@
     hud();
     if (cur().isAI) {
       setPhase('ai');
+      handReset(false);
       msg('<b>' + esc(cur().name) + '</b> ' + t('common.turn'));
       aiAttempt();
     } else {
       setPhase('idle');
+      handReset(true);
       msg(t('ddakji.charge'));
       R.arena.classList.add('ready');
+      say('say.ddkReady', { delay: 260 });
     }
   }
 
@@ -75,12 +132,19 @@
     if (S.phase !== 'idle' || S.charging || S.over) return;
     S.charging = true;
     S.phase = 'charge';
+    S.lastChargeTick = -1;
     msg(t('ddakji.charging'));
+    if (R.hand) { R.hand.classList.remove('is-ready'); R.hand.classList.add('is-on', 'is-charge'); }
+    if (Math.random() < 0.55) say('say.ddkCharge');
     var t0 = performance.now();
     var step = function (now) {
       if (!S.charging) return;
       var p = Math.min(100, (now - t0) / 11);
       updatePower(p);
+      /* 힘을 모을수록 손이 크게 들린다 */
+      setRaise(p);
+      var tick = Math.floor(p / 11);
+      if (tick !== S.lastChargeTick) { S.lastChargeTick = tick; KG.audio.play('ddakjiCharge', tick); }
       if (p >= 100) { lockPower(); return; }
       raf = requestAnimationFrame(step);
     };
@@ -122,29 +186,44 @@
     var flip = (power >= 45 && acc >= 50) || acc >= 85;
 
     R.arena.classList.remove('ready');
-    R.hammer.classList.remove('swing');
-    void R.hammer.offsetWidth;
-    R.hammer.classList.add('swing');
-    R.item.classList.add('is-hit');
-    KG.audio.play('ddakji');
+    /* 손이 힘차게 내려찍는 애니메이션 */
+    if (R.hand) {
+      R.hand.classList.remove('is-ready', 'is-charge', 'is-strike');
+      R.hand.classList.add('is-on');
+      void R.hand.offsetWidth;
+      R.hand.classList.add('is-strike');
+    }
+    KG.audio.play('whoosh');
+    say('say.ddkStrike');
+
+    /* 손이 닿는 순간 철썩 — 그다음 결과 */
+    setTimeout(function () {
+      if (S.destroyed) return;
+      KG.audio.play('ddakji');
+      R.item.classList.add('is-hit');
+    }, 105);
 
     setTimeout(function () {
       R.item.classList.remove('is-hit');
+      if (S.destroyed) return;
       if (flip) {
         R.item.classList.add('is-flipped');
-        KG.audio.play('win');
+        KG.audio.play('ddakjiFlip');
+        setTimeout(function () { if (!S.destroyed) KG.audio.play('win'); }, 90);
         var praise = acc >= 85 ? t('ddakji.perfect') : t('ddakji.good');
         msg('<b>💥 ' + t('ddakji.flipped') + '</b> · ' + praise);
         S.scores[S.turn] += 1;
+        if (!cur().isAI) say('say.ddkWin', { delay: 120 });
       } else {
         KG.audio.play('fail');
         var why = power < 45 ? t('ddakji.weak') : t('ddakji.off');
         msg('<b>' + t('ddakji.notFlipped') + '</b> · ' + why);
+        if (!cur().isAI) say('say.ddkFail', { delay: 120 });
       }
       S.results[S.turn][S.attempt[S.turn]] = flip;
       hud();
       afterAttempt();
-    }, 380);
+    }, 400);
   }
 
   async function afterAttempt() {
@@ -181,10 +260,12 @@
   function aiAttempt() {
     var powerTarget = 52 + Math.random() * 45;
     var accTarget = 45 + Math.random() * 50;
+    if (R.hand) { R.hand.classList.add('is-on', 'is-charge'); R.hand.classList.remove('is-ready'); }
     var t0 = performance.now();
     var step = function (now) {
       if (S.destroyed || S.over) return;
       var p = Math.min(powerTarget, (now - t0) / 9);
+      setRaise(p / powerTarget * 100);
       updatePower(p);
       if (p >= powerTarget) {
         updatePower(Math.round(powerTarget));
@@ -255,7 +336,7 @@
               '<div class="ddk-face front"><span class="stamp">딱지</span></div>' +
               '<div class="ddk-face back"><span class="stamp">뒤</span></div>' +
             '</div>' +
-            '<div class="ddk-hammer" id="ddk-hammer"></div>' +
+            '<div class="ddk-hand" id="ddk-hand" aria-hidden="true">' + HAND_SVG + '</div>' +
           '</div>' +
           '<div class="ddk-msg" id="ddk-msg"></div>' +
           '<div>' +
@@ -274,7 +355,7 @@
       sb: root.querySelector('#ddk-sb'),
       arena: root.querySelector('#ddk-arena'),
       item: root.querySelector('#ddk-item'),
-      hammer: root.querySelector('#ddk-hammer'),
+      hand: root.querySelector('#ddk-hand'),
       msg: root.querySelector('#ddk-msg'),
       fill: root.querySelector('#ddk-fill'),
       powerVal: root.querySelector('#ddk-power-val'),

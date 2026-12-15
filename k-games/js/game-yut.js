@@ -2,6 +2,7 @@
 (function (global) {
   'use strict';
   var t = function (k, v) { return KG.t(k, v); };
+  var say = function (k, o) { try { return KG.ui.say(k, o); } catch (e) { return ''; } };
 
   var NODES = {
     0: { x: 0, y: 100 }, 1: { x: 20, y: 100 }, 2: { x: 40, y: 100 }, 3: { x: 60, y: 100 }, 4: { x: 80, y: 100 },
@@ -356,6 +357,7 @@
       if (u.el) u.el.hidden = true;
       announce(t('common.finish'), t('yut.finishOne', { name: S.players[pi].name }));
       KG.audio.play('finish');
+      if (!S.players[pi].isAI) say('say.yutFinish', { delay: 240 });
       renderUnits();
       renderFinish();
     } else {
@@ -370,6 +372,8 @@
         });
         KG.audio.play('capture');
         announce(t('yut.captureShort'), t('yut.capture', { by: S.players[pi].name, name: names.join(', ') }) + ' · ' + t('yut.extra'));
+        /* 낄낄 웃음 효과음이 먼저 들리고, 그 뒤에 약올리는 대사 */
+        if (!S.players[pi].isAI) say('say.yutCapture', { delay: 420 });
         setBanner('<b>' + esc(t('yut.capture', { by: S.players[pi].name, name: names.join(', ') })) + '</b>');
         renderUnits();
         await sleep(700);
@@ -381,6 +385,7 @@
         S.units[pi] = S.units[pi].filter(function (x) { return !x.merged; });
         KG.audio.play('select');
         announce(t('yut.stackShort'), t('yut.stack'));
+        if (!S.players[pi].isAI) say('say.yutStack', { delay: 180 });
         renderUnits();
         await sleep(450);
       }
@@ -520,10 +525,20 @@
     if (S.destroyed) return;
     KG.audio.play('yutLand');
     announce(t(res.key), res.extra ? t('yut.extra') : (res.backward ? '← 1' : '+' + res.steps));
+    var mine = !cur().isAI;
+    if (res.extra) {
+      /* 윷·모 — 신나는 팡파레 + 랜덤 추임새 */
+      setTimeout(function () { if (!S.destroyed) KG.audio.play('yutHigh'); }, 130);
+      if (mine) say('say.yutHigh', { delay: 460 });
+    } else if (res.backward) {
+      setTimeout(function () { if (!S.destroyed) KG.audio.play('backdo'); }, 90);
+      if (mine) say('say.yutBackdo', { delay: 380 });
+    }
     var moves = movableUnits(res);
     await sleep(280);
     if (!moves.length) {
       setBanner('<b>' + esc(t('yut.noMove', { name: cur().name })) + '</b>');
+      if (!cur().isAI) say('say.yutNoMove', { delay: 200 });
       await sleep(1100);
       S.busy = false;
       nextTurn(false);

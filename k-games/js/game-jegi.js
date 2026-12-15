@@ -3,6 +3,7 @@
   'use strict';
   var t = function (k, v) { return KG.t(k, v); };
   var esc = function (s) { return KG.ui.escapeHtml(s); };
+  var say = function (k, o) { try { return KG.ui.say(k, o); } catch (e) { return ''; } };
 
   var S = null, R = {}, raf = null, timers = [], lastT = 0;
 
@@ -114,13 +115,15 @@
     if (S.combo > (S.best[S.turn] || 0)) S.best[S.turn] = S.combo;
     setCombo(S.combo);
     hud();
-    KG.audio.play('jegiKick');
+    KG.audio.play('jegiKick', S.combo);
     pop('+' + S.combo);
     if (S.combo % 5 === 0) {
       var dirs = ['→', '←'];
       R.wind.textContent = t('jegi.wind') + ' ' + dirs[Math.floor(Math.random() * 2)];
       R.wind.hidden = false;
       R.wind.style.opacity = '.95';
+      KG.audio.play('combo', S.combo);
+      if (!cur().isAI) say('say.jegiCombo', { delay: 90 });
     } else {
       R.wind.style.opacity = '.55';
     }
@@ -149,6 +152,7 @@
     R.zone.classList.remove('hot');
     KG.audio.play('fail');
     pop('✕', '#8f2822');
+    if (!cur().isAI) say('say.jegiMiss', { delay: 110 });
     if (S.misses >= 3) {
       msg('<b>' + t('jegi.turnEnd', { name: esc(cur().name), n: S.best[S.turn] || 0 }) + '</b>');
       setTimeout(function () { if (!S.destroyed && !S.over) nextPlayer(); }, 1000);

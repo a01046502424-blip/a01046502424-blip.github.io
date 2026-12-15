@@ -3,6 +3,7 @@
   'use strict';
   var t = function (k, v) { return KG.t(k, v); };
   var esc = function (s) { return KG.ui.escapeHtml(s); };
+  var say = function (k, o) { try { return KG.ui.say(k, o); } catch (e) { return ''; } };
 
   var STAGES = [
     { lv: 1, n: 1, dur: 2100 },
@@ -207,14 +208,24 @@
         hud();
         msg('<b>✋ ' + t('gonggi.success') + '</b> · ' + t('gonggi.stageClear', { s: t('gonggi.s' + st.lv) }));
         KG.audio.play('select');
+        if (!cur().isAI) {
+          if (st.flip) KG.audio.play('gonggiClear');
+          say('say.ggSuccess', { delay: 120 });
+        }
         S.stageIdx += 1;
         await sleep(420);
-        if (S.stageIdx >= STAGES.length) { msg('<b>🎉 ' + t('gonggi.success') + '</b>'); break; }
+        if (S.stageIdx >= STAGES.length) {
+          msg('<b>🎉 ' + t('gonggi.success') + '</b>');
+          KG.audio.play('applause');
+          if (!cur().isAI) say('say.ggAll', { delay: 150 });
+          break;
+        }
       } else {
         S.fouls += 1;
         hud(); progress();
         msg('<b>' + t('gonggi.foul') + '</b> · ' + t('gonggi.lives') + ' ' + (3 - S.fouls));
         KG.audio.play('fail');
+        if (!cur().isAI) say('say.ggMiss', { delay: 120 });
         await sleep(700);
       }
     }

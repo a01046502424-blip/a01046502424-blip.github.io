@@ -122,6 +122,50 @@
     toastTimer = setTimeout(function () { n.classList.remove('is-on'); }, 2100);
   }
 
+  /* ---------------- speech bubble (귀여운 말풍선) ---------------- */
+
+  var bubbleEl = null, bubbleTimer = null, bubbleCleanTimer = null;
+  function bubble(text, opts) {
+    opts = opts || {};
+    if (!text) return;
+    var root = document.getElementById('bubble-root');
+    if (!root) {
+      root = el('div');
+      root.id = 'bubble-root';
+      root.setAttribute('aria-live', 'polite');
+      document.body.appendChild(root);
+    }
+    if (bubbleEl && bubbleEl.parentNode) bubbleEl.parentNode.removeChild(bubbleEl);
+    clearTimeout(bubbleCleanTimer);
+    var b = el('div', 'bubble' + (opts.cls ? ' ' + opts.cls : ''));
+    b.innerHTML = '<span>' + escapeHtml(text) + '</span>';
+    root.appendChild(b);
+    bubbleEl = b;
+    void b.offsetWidth;
+    b.classList.add('is-on');
+    clearTimeout(bubbleTimer);
+    var ttl = opts.ms || (1500 + Math.min(1500, String(text).length * 50));
+    bubbleTimer = setTimeout(function () {
+      if (!b.parentNode) return;
+      b.classList.remove('is-on');
+      b.classList.add('is-off');
+      bubbleCleanTimer = setTimeout(function () {
+        if (b.parentNode) b.parentNode.removeChild(b);
+        if (bubbleEl === b) bubbleEl = null;
+      }, 320);
+    }, ttl);
+  }
+
+  /* 말풍선 + 음성(가능한 기기에서) 한 번에 */
+  function say(key, opts) {
+    var lines = [];
+    try { lines = KG.i18n.list(key); } catch (e) { lines = []; }
+    if (!lines.length) return '';
+    var text = KG.audio.say(lines, opts);
+    if (text) bubble(text, opts);
+    return text;
+  }
+
   /* ---------------- lobby ---------------- */
 
   var GAME_LIST = [
@@ -358,6 +402,8 @@
       },
       quit: quitGame,
       toast: toast,
+      say: say,
+      bubble: bubble,
       relocalize: function () {}
     };
     try {
@@ -370,6 +416,7 @@
   }
 
   function quitGame() {
+    try { KG.audio.cancelSpeech(); } catch (e) {}
     if (state.currentGame && KG.games[state.currentGame] && KG.games[state.currentGame].destroy) {
       try { KG.games[state.currentGame].destroy(); } catch (e) {}
     }
@@ -434,6 +481,7 @@
     renderResult();
     showScreen('result');
     setTimeout(function () { KG.audio.play('win'); }, 120);
+    say('say.win', { delay: 700 });
   }
 
   function renderResult() {
@@ -565,6 +613,8 @@
         drawBtn.disabled = false;
         drawing = false;
         KG.audio.play('mission');
+        setTimeout(function () { KG.audio.play('applause'); }, 380);
+        say('say.missionWin', { delay: 260 });
       }, 1150);
     });
     var previousPick = null;
@@ -706,12 +756,16 @@
       sheet: sheet,
       closeSheet: closeSheet,
       toast: toast,
+      bubble: bubble,
+      say: say,
       openSetup: openSetup,
       openRules: openRules,
       openMissionManager: openMissionManager,
       escapeHtml: escapeHtml
     },
     renderLobby: renderLobby,
+    say: say,
+    bubble: bubble,
     startGame: startGame,
     showResult: finishGame,
     defaultNames: defaultNames,

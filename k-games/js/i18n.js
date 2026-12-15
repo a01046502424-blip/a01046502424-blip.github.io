@@ -227,7 +227,28 @@
       'result.points': '{n}점',
       'result.yutRank': '{n}등 완주',
       'result.notFinished': '미완주',
-      'result.done': '한 판 끝!'
+      'result.done': '한 판 끝!',
+
+      /* 음성·말풍선 추임새 (매번 랜덤) */
+      'say.yutHigh': ['윷이다! 한 번 더!', '모 나왔네 대박!', '제대로 터졌다!', '이 기세면 이긴다!', '한 번 더 간다!'],
+      'say.yutCapture': ['낄낄, 잘 가라~', '잡혔지롱! 출발점으로!', '어머 미안~ 다시 시작해!', '우리 말이 더 빨랐네~', '출발선에서 다시 만나요~', '낄낄낄, 고마워!'],
+      'say.yutBackdo': ['어이쿠 빽도!', '한 칸 뒤로~', '이런, 되돌아간다!', '빽도! 괜찮아, 괜찮아~'],
+      'say.yutFinish': ['하나 들어간다!', '완주! 이 말은 끝났다~', '쏙 들어갔다!'],
+      'say.yutStack': ['내 말 업었다! 같이 가자~', '딱 붙었네, 둘이서 간다!'],
+      'say.yutNoMove': ['앗, 움직일 말이 없네~', '이번엔 쉬어가는 걸로~'],
+      'say.ddkReady': ['자, 친다! 기대해~', '이번엔 무조건 넘어간다!', '손목 스냅 장전!', '가만있어 봐, 한 방 간다?', '이 각도면 되겠는데?'],
+      'say.ddkCharge': ['힘 모으는 중~', '조금만 더!', '더 세게!'],
+      'say.ddkStrike': ['이야압!', '받아랏!', '간다!'],
+      'say.ddkWin': ['오오 뒤집혔다!', '완벽해!', '한 방에 갔네!', '이게 바로 손맛이지!', '보았나, 이 실력!'],
+      'say.ddkFail': ['아깝다~ 바람만 스쳤네!', '다시 한 판!', '살짝 모자랐어!', '다음엔 간다!'],
+      'say.ggToss': ['던진다!', '하나, 둘, 셋!'],
+      'say.ggSuccess': ['집었다!', '손끝이 살아있네~', '좋았어!', '감 잡았어!'],
+      'say.ggMiss': ['앗, 떨어졌다!', '아이쿠~', '조금만 더!'],
+      'say.ggAll': ['오늘 손끝 최고!', '다 해냈다, 이건 좀 대단한데?'],
+      'say.jegiCombo': ['콤보!', '오, 감 좋아!', '아직 여유 있어!', '이대로 쭉!'],
+      'say.jegiMiss': ['아이쿠~', '떨어졌네!', '앗!'],
+      'say.missionWin': ['당첨! 벌칙 나왔습니다~', '두구두구두구… 됐다!', '꼴찌의 운명이 정해졌다!'],
+      'say.win': ['우승 축하해요!', '오늘의 챔피언!', '박수 한 번!' ]
     },
 
     en: {
@@ -454,7 +475,28 @@
       'result.points': '{n} pts',
       'result.yutRank': 'Finished {n}',
       'result.notFinished': 'Not finished',
-      'result.done': 'That’s a wrap!'
+      'result.done': 'That’s a wrap!',
+
+      /* voice & speech-bubble lines (random each time) */
+      'say.yutHigh': ['Yut! One more throw!', 'Mo! That’s huge!', 'Perfect roll!', 'On a roll now!', 'Another throw, come on!'],
+      'say.yutCapture': ['Hee hee, off you go~', 'Got you! Back to start!', 'Oops, sorry~ start over!', 'My piece was faster~', 'See you at the start line~'],
+      'say.yutBackdo': ['Back-do, oh no!', 'One space back~', 'Went the wrong way!', 'Back-do! It’s fine, it’s fine~'],
+      'say.yutFinish': ['One piece home!', 'Home! That one’s done~', 'Straight in!'],
+      'say.yutStack': ['Carrying my own piece!', 'Stacked! Moving together~'],
+      'say.yutNoMove': ['No piece can move~', 'Sitting this one out~'],
+      'say.ddkReady': ['Here it comes! Watch this~', 'This one’s going over!', 'Wrist snap, loaded!', 'Hold on, one big hit?', 'This angle looks good?'],
+      'say.ddkCharge': ['Charging~', 'A little more!', 'Harder!'],
+      'say.ddkStrike': ['Hiyah!', 'Take that!', 'Here!'],
+      'say.ddkWin': ['Ooh, it flipped!', 'Perfect!', 'One shot!', 'That’s the feeling!', 'See that? skill!'],
+      'say.ddkFail': ['So close~ just the wind!', 'One more try!', 'A little short!', 'Next one’s mine!'],
+      'say.ggToss': ['Here we go!', 'One, two, three!'],
+      'say.ggSuccess': ['Got it!', 'Quick fingers~', 'Nice!', 'Found the touch!'],
+      'say.ggMiss': ['Oops, dropped it!', 'Aigo~', 'Just a bit more!'],
+      'say.ggAll': ['Clean sweep!', 'That was serious skill!'],
+      'say.jegiCombo': ['Combo!', 'Feeling good!', 'Still going!', 'Keep it up!'],
+      'say.jegiMiss': ['Oops~', 'It dropped!', 'Ah!'],
+      'say.missionWin': ['Jackpot! A forfeit for you~', 'Drumroll… there it is!', 'The loser’s fate is sealed!'],
+      'say.win': ['Congratulations!', 'Champion of the day!', 'Big round of applause!']
     }
   };
 
