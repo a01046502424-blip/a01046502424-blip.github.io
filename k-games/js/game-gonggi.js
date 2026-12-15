@@ -77,6 +77,7 @@
     return new Promise(function (resolve) {
       var done = false, grabbed = 0, t0 = performance.now();
       var isFlip = !!st.flip;
+      var autoT = 0, flipTimer = 0;
 
       renderStones(st.n);
       R.toss.style.setProperty('--toss-ms', (st.dur || 1500) + 'ms');
@@ -95,6 +96,7 @@
         R.timerBar.style.transform = 'scaleX(0)';
         R.toss.classList.remove('live');
         clearTimeout(autoT);
+        clearTimeout(flipTimer);
         resolve(ok);
       };
 
@@ -125,6 +127,12 @@
         R.arena.onpointerdown = function (e) {
           if (isFlip && stageApi) { e.preventDefault(); stageApi.grab(); }
         };
+        flipTimer = setTimeout(function () { finish(false); }, 3200);
+        if (cur().isAI) {
+          setTimeout(function () {
+            if (stageApi) stageApi.auto(Math.random() < 0.6);
+          }, 900 + Math.random() * 600);
+        }
         return;
       }
 
@@ -151,7 +159,6 @@
         auto: function (ok) { finish(ok); }
       };
 
-      var autoT = 0;
       if (cur().isAI) {
         var needMs = st.dur * (0.55 + Math.random() * 0.3);
         var btns = function () { return Array.prototype.slice.call(R.stones.querySelectorAll('.stone')); };
@@ -179,6 +186,8 @@
   async function turnLoop() {
     S.fouls = 0;
     S.stageIdx = 0;
+    S.score = 0;
+    S.cleared = 0;
     S.level[S.turn] = 1;
     hud(); progress();
     msg('<b>' + esc(cur().name) + '</b> · ' + (cur().isAI ? t('common.turn') : t('gonggi.startMsg')));
