@@ -194,7 +194,8 @@
     if (!R.sb) return;
     R.sb.innerHTML = S.players.map(function (p, i) {
       var finished = piecesLeft(i) === 0;
-      var val = finished ? '🏁 ' + t('common.finish') : t('yut.piecesLeft', { n: piecesLeft(i) });
+      var fin = S.pieces - piecesLeft(i);
+      var val = finished ? '🏁 ' + t('common.finish') : t('yut.home', { n: fin, total: S.pieces });
       return '<div class="sb-row' + (i === S.turn && !S.over ? ' is-turn' : '') + '">' +
         '<i class="dot p' + (i + 1) + '"></i>' +
         '<span class="nm">' + esc(p.name) + '</span>' +
@@ -368,7 +369,7 @@
           names.push(S.players[f.pi].name);
         });
         KG.audio.play('capture');
-        announce(t('yut.capture', { by: S.players[pi].name, name: names.join(', ') }), t('yut.extra'));
+        announce(t('yut.captureShort'), t('yut.capture', { by: S.players[pi].name, name: names.join(', ') }) + ' · ' + t('yut.extra'));
         setBanner('<b>' + esc(t('yut.capture', { by: S.players[pi].name, name: names.join(', ') })) + '</b>');
         renderUnits();
         await sleep(700);
@@ -379,7 +380,7 @@
         mine.forEach(function (m) { u.count += m.count; m.done = true; m.merged = true; if (m.el) m.el.remove(); });
         S.units[pi] = S.units[pi].filter(function (x) { return !x.merged; });
         KG.audio.play('select');
-        announce(t('yut.stack'), '');
+        announce(t('yut.stackShort'), t('yut.stack'));
         renderUnits();
         await sleep(450);
       }
