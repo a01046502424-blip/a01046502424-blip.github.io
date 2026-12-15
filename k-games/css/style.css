@@ -372,7 +372,9 @@ img,svg{display:block}
 }
 @keyframes spin{to{transform:rotate(360deg)}}
 .yut-panel{display:grid;gap:9px}
-.yut-action{position:sticky;bottom:calc(6px + var(--safe-b));z-index:15;padding-top:4px;background:linear-gradient(180deg,rgba(245,235,216,0),rgba(245,235,216,.94) 45%)}
+.yut-action{position:fixed;left:0;right:0;bottom:0;z-index:35;padding:10px 16px calc(10px + var(--safe-b));background:linear-gradient(180deg,rgba(245,235,216,0),rgba(245,235,216,.94) 38%,rgba(245,235,216,.99))}
+.yut-action .btn{max-width:520px;margin:0 auto}
+.yut-wrap{padding-bottom:calc(96px + var(--safe-b))}
 .yut-result{
   min-height:54px;display:flex;align-items:center;justify-content:center;gap:12px;
   padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.55);border:1px solid var(--line);

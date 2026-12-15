@@ -596,7 +596,7 @@
     });
 
     root.innerHTML =
-      '<div class="game-wrap">' +
+      '<div class="game-wrap yut-wrap">' +
         '<div class="game-head">' +
           '<h2>🎲 ' + t('yut.name') + '</h2>' +
           '<div style="display:flex;gap:6px"><button class="round-chip" id="yut-rules">📖 ' + t('common.rules') + '</button>' +
