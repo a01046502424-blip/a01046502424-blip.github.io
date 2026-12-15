@@ -141,6 +141,8 @@
         if (u.el) return;
         var d = document.createElement('div');
         d.className = 'yut-piece c' + (pi + 1);
+        d.setAttribute('role', 'button');
+        d.setAttribute('aria-label', (S.players[pi] ? S.players[pi].name : '') + ' ' + t('yut.piecesLeft', { n: u.count }));
         d.innerHTML = '<div class="token"><span class="cnt" hidden></span></div>';
         d.addEventListener('click', function () { if (S.awaitPick && u.owner === S.turn) resolvePick(u); });
         R.board.appendChild(d);
@@ -509,6 +511,7 @@
     S.busy = true;
     enableThrow(false);
     var res = rollYut();
+    S.lastRes = res;
     announce('·', t('yut.throwing'));
     KG.audio.play('yutThrow');
     animateSticks(res);
@@ -597,7 +600,7 @@
         '<div class="game-head">' +
           '<h2>🎲 ' + t('yut.name') + '</h2>' +
           '<div style="display:flex;gap:6px"><button class="round-chip" id="yut-rules">📖 ' + t('common.rules') + '</button>' +
-          '<span class="round-chip">' + t('setup.default25', { n: S.pieces }) + '</span></div>' +
+          '<span class="round-chip" id="yut-pieces">' + t('setup.default25', { n: S.pieces }) + '</span></div>' +
         '</div>' +
         '<div class="scoreboard" id="yut-sb"></div>' +
         '<div class="turn-banner" id="yut-banner"></div>' +
@@ -655,6 +658,12 @@
       if (rb) rb.textContent = '📖 ' + t('common.rules');
       var legend = R.root.querySelector('.hint');
       if (legend) legend.textContent = t('yut.legend');
+      var pc = R.root.querySelector('#yut-pieces');
+      if (pc) pc.textContent = t('setup.default25', { n: S.pieces });
+      renderUnits();
+      if (S.lastRes) {
+        announce(t(S.lastRes.key), S.lastRes.extra ? t('yut.extra') : (S.lastRes.backward ? '← 1' : '+' + S.lastRes.steps));
+      }
       if (!S.busy && !S.over) {
         enableThrow(!cur().isAI);
         setBanner('<b>' + esc(cur().name) + '</b> · ' + t('yut.turnHint'));
