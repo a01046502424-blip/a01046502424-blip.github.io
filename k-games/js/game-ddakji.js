@@ -45,7 +45,7 @@
       '<path d="M150 96 C158 104 162 114 162 124" fill="none" stroke="#dda87f" stroke-width="2.2" opacity=".5"/>' +
     '</svg>';
 
-  var S = null, R = {}, raf = null, timers = [];
+  var S = null, R = {}, raf = null, timers = [], winUp = null;
 
   function sleep(ms) { return new Promise(function (r) { timers.push(setTimeout(r, ms)); }); }
   function stopRaf() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
@@ -369,19 +369,23 @@
     };
 
     var down = function (e) {
+      if (!S || S.destroyed) return;
       KG.audio.unlock();
       if (S.phase === 'idle') { e.preventDefault(); startCharge(); }
       else if (S.phase === 'timing' && cur().isAI === false) { e.preventDefault(); strike(); }
     };
     var up = function (e) {
+      if (!S || S.destroyed) return;
       if (S.phase === 'charge' && S.charging) { e.preventDefault(); lockPower(); }
     };
+    winUp = up;
     R.arena.addEventListener('pointerdown', down);
     R.arena.addEventListener('pointerup', up);
     R.arena.addEventListener('pointercancel', up);
     window.addEventListener('pointerup', up);
     window.addEventListener('pointercancel', up);
     R.timing.addEventListener('pointerdown', function (e) {
+      if (!S || S.destroyed) return;
       if (S.phase === 'timing' && !cur().isAI) { e.preventDefault(); strike(); }
     });
     root.querySelector('#ddk-rules').addEventListener('click', function () { KG.audio.play('tap'); KG.ui.openRules('ddakji'); });
@@ -405,6 +409,12 @@
     destroy: function () {
       if (S) S.destroyed = true;
       clearAll();
+      try { KG.audio.cancelSpeech(); } catch (e) {}
+      if (winUp) {
+        window.removeEventListener('pointerup', winUp);
+        window.removeEventListener('pointercancel', winUp);
+        winUp = null;
+      }
       S = null;
     }
   };

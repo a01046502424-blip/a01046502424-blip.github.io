@@ -12,18 +12,21 @@
   window.addEventListener('orientationchange', function () { setTimeout(setVh, 200); }, { passive: true });
 
   // Long-press on game surfaces should not open the context menu / select text.
+  function inGameSurface(target, sel) {
+    return !!(target && target.closest && target.closest(sel));
+  }
   document.addEventListener('contextmenu', function (e) {
-    if (e.target.closest('.yut-board-wrap,.ddk-arena,.gg-arena,.jg-arena,.sticks')) e.preventDefault();
+    if (inGameSurface(e.target, '.yut-board-wrap,.ddk-arena,.gg-arena,.jg-arena,.sticks')) e.preventDefault();
   });
   document.addEventListener('selectstart', function (e) {
-    if (e.target.closest('.yut-board-wrap,.ddk-arena,.gg-arena,.jg-arena')) e.preventDefault();
+    if (inGameSurface(e.target, '.yut-board-wrap,.ddk-arena,.gg-arena,.jg-arena')) e.preventDefault();
   });
 
   // Prevent double-tap zoom on the big control surfaces only (keeps pinch-zoom available elsewhere).
   var lastTouch = 0;
   document.addEventListener('touchend', function (e) {
     var now = Date.now();
-    if (now - lastTouch <= 320 && e.target.closest('.btn,.game-card,.yut-piece,.stone,.stick')) {
+    if (now - lastTouch <= 320 && e.target && e.target.closest && e.target.closest('.btn,.game-card,.yut-piece,.stone,.stick')) {
       e.preventDefault();
     }
     lastTouch = now;
