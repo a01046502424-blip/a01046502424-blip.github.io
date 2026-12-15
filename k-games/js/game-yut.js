@@ -130,9 +130,7 @@
         svg.push('<circle cx="' + bx(p.x) + '" cy="' + by(p.y) + '" r="2.9" fill="#fbf2dd" stroke="#6b5130" stroke-width="1"/>');
       }
     });
-    svg.push('<text x="' + (bx(50)) + '" y="' + (by(100) + 2.6) + '" text-anchor="middle" font-size="3.4" fill="#8f2822" font-weight="700" font-family="sans-serif">' + t('common.go') + '</text>');
-    // direction arrow hints on ring
-    svg.push('<path d="M ' + (bx(50)) + ' ' + (by(100) + 5.4) + ' l 1.6 1.6 l -1.6 1.6" fill="none" stroke="#8f2822" stroke-width="1" opacity=".8"/>');
+    svg.push('<text x="' + (bx(50)) + '" y="' + (by(100) - 3.4) + '" text-anchor="middle" font-size="3.3" fill="#8f2822" font-weight="700" font-family="sans-serif" opacity=".92">' + t('common.go') + ' →</text>');
     R.board.innerHTML = '<svg viewBox="0 0 100 100" aria-label="' + t('yut.board') + '" role="img">' + svg.join('') + '</svg>';
   }
 
