@@ -616,7 +616,6 @@
             '</div>' +
           '</div>' +
         '</div>' +
-        '<div class="gg-progress mt12" id="yut-finish"></div>' +
         '<p class="hint center mt8 yut-legend">' + t('yut.legend') + '</p>' +
       '</div>';
 
