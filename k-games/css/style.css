@@ -357,6 +357,11 @@ img,svg{display:block}
 .yut-piece.selectable .token{animation:pieceGlow 1s infinite;cursor:pointer}
 @keyframes pieceGlow{0%,100%{box-shadow:0 0 0 0 rgba(217,161,59,.8),0 3px 6px rgba(60,40,15,.35)}50%{box-shadow:0 0 0 7px rgba(217,161,59,0),0 3px 6px rgba(60,40,15,.35)}}
 .yut-piece.selectable .token::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px dashed var(--gold);opacity:.9;animation:spin 6s linear infinite}
+.yut-tray{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:10px;min-height:38px}
+.tray-label{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--muted)}
+.tray-chip{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 11px 0 6px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid var(--line-strong);font-size:12.5px;font-weight:900;color:var(--ink-2)}
+.tray-chip .dot{width:18px;height:18px}
+.tray-chip.selectable{background:linear-gradient(180deg,#fff6df,#f7e6bf);border-color:rgba(169,122,32,.55);box-shadow:0 0 0 3px rgba(217,161,59,.18);animation:pieceGlow 1.2s infinite}
 .yut-piece .cnt{
   position:absolute;right:-2px;top:-2px;min-width:17px;height:17px;padding:0 3px;border-radius:9px;
   background:#fffdf6;color:var(--ink);font-size:10px;font-weight:900;display:grid;place-items:center;

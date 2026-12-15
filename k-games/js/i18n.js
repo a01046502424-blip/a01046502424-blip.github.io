@@ -108,6 +108,7 @@
       'yut.turnHint': '윷을 던져 주세요',
       'yut.moveHint': '말을 탭하면 그 말이 이동해요',
       'yut.board': '윷판',
+      'yut.start': '출발점',
       'yut.stacked': '겹',
       'yut.rules': [
         '윷가락 4개를 던져 나온 결과만큼 말을 옮겨요. 도 1칸, 개 2칸, 걸 3칸, 윷 4칸, 모 5칸, 빽도는 1칸 뒤로.',
@@ -328,6 +329,7 @@
       'yut.turnHint': 'Throw the sticks',
       'yut.moveHint': 'Tap a piece to move it',
       'yut.board': 'Yut board',
+      'yut.start': 'Start',
       'yut.stacked': '×',
       'yut.rules': [
         'Throw four sticks. Do moves 1 space, Gae 2, Geol 3, Yut 4, Mo 5, and Back-do moves 1 space backward.',

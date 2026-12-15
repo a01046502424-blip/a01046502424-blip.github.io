@@ -136,7 +136,6 @@
   }
 
   function ensureTokens() {
-    S.startPile = S.startPile || [];
     S.units.forEach(function (list, pi) {
       list.forEach(function (u) {
         if (u.el) return;
@@ -147,18 +146,6 @@
         R.board.appendChild(d);
         u.el = d;
       });
-      if (!S.startPile[pi]) {
-        var p = document.createElement('div');
-        p.className = 'yut-piece pile c' + (pi + 1);
-        p.innerHTML = '<div class="token"><span class="cnt">0</span></div>';
-        p.addEventListener('click', function () {
-          if (!S.awaitPick) return;
-          var cand = S.units[S.turn].filter(function (x) { return !x.done && x.node === 0; })[0];
-          if (cand) resolvePick(cand);
-        });
-        R.board.appendChild(p);
-        S.startPile[pi] = p;
-      }
     });
   }
 
@@ -166,10 +153,9 @@
     if (!S || !R.board) return;
     ensureTokens();
     S.units.forEach(function (list, pi) {
-      var startCount = 0;
       list.forEach(function (u) {
         if (u.done) { if (u.el) u.el.hidden = true; return; }
-        if (u.node === 0) { startCount += u.count; if (u.el) u.el.hidden = true; return; }
+        if (u.node === 0) { if (u.el) u.el.hidden = true; return; }
         u.el.hidden = false;
         u.el.style.left = px(u.node) + '%';
         u.el.style.top = py(u.node) + '%';
@@ -177,17 +163,28 @@
         if (u.count > 1) { cnt.hidden = false; cnt.textContent = u.count; } else { cnt.hidden = true; }
         u.el.classList.toggle('selectable', !!(S.awaitPick && u.owner === S.turn));
       });
-      var pile = S.startPile[pi];
-      if (startCount > 0) {
-        pile.hidden = false;
-        pile.style.left = (px(0) + pi * 3.0) + '%';
-        pile.style.top = (py(0) - pi * 3.0) + '%';
-        pile.style.zIndex = 20 - pi;
-        pile.querySelector('.cnt').textContent = startCount;
-        pile.classList.toggle('selectable', !!(S.awaitPick && S.turn === pi));
-      } else {
-        pile.hidden = true;
-      }
+    });
+    renderTray();
+  }
+
+  function renderTray() {
+    if (!R.tray) return;
+    var chips = '';
+    S.players.forEach(function (p, pi) {
+      var n = S.units[pi].reduce(function (s, u) { return s + ((!u.done && u.node === 0) ? u.count : 0); }, 0);
+      if (!n) return;
+      var sel = !!(S.awaitPick && S.turn === pi);
+      chips += '<' + (sel ? 'button' : 'span') + ' class="tray-chip' + (sel ? ' selectable' : '') + '" data-pi="' + pi + '">' +
+        '<i class="dot p' + (pi + 1) + '"></i><b>×' + n + '</b></' + (sel ? 'button' : 'span') + '>';
+    });
+    R.tray.innerHTML = chips ? '<span class="tray-label">' + t('yut.start') + '</span>' + chips : '';
+    R.tray.hidden = !chips;
+    R.tray.querySelectorAll('.tray-chip.selectable').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!S.awaitPick) return;
+        var cand = S.units[S.turn].filter(function (x) { return !x.done && x.node === 0; })[0];
+        if (cand) resolvePick(cand);
+      });
     });
   }
 
@@ -606,6 +603,7 @@
         '<div class="turn-banner" id="yut-banner"></div>' +
         '<div class="yut-stage">' +
           '<div class="yut-board-wrap"><div class="yut-board" id="yut-board"></div></div>' +
+          '<div class="yut-tray" id="yut-tray" hidden></div>' +
           '<div class="yut-panel">' +
             '<div class="sticks" id="yut-sticks" aria-hidden="true"></div>' +
             '<div class="yut-result"><span class="res-name" id="yut-resname">·</span><span class="res-sub" id="yut-ressub"></span></div>' +
@@ -625,6 +623,7 @@
       resSub: root.querySelector('#yut-ressub'),
       throwBtn: root.querySelector('#yut-throw'),
       finishRow: root.querySelector('#yut-finish'),
+      tray: root.querySelector('#yut-tray'),
       root: root
     };
 
