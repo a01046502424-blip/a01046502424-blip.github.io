@@ -345,7 +345,7 @@
     }
 
     var last = path[path.length - 1];
-    var isFinish = !!(last.finish && !res.backward);
+    var isFinish = !res.backward && (!!last.finish || last.node === 0);
     if (u.node === 15) u.route = 'o';
 
     if (isFinish) {
