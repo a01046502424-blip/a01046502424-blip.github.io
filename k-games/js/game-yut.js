@@ -45,7 +45,7 @@
     if (r === 'd1') {
       var i = D1.indexOf(n), ni = i + (d >= 0 ? 1 : -1);
       if (ni >= D1.length) return { node: 16, route: 'o', dir: 1 };
-      if (ni < 0) return { node: 6, route: 'o', dir: 1 };
+      if (ni < 0) return { node: 4, route: 'o', dir: 1 };
       return { node: D1[ni], route: 'd1', dir: d };
     }
     if (r === 'd2') {
@@ -642,6 +642,7 @@
     beginTurn();
   }
 
+  KG.yutDebug = { nextPos: nextPos, prevPos: prevPos, computePath: computePath, distOf: distOf, NODES: NODES, D1: D1, D2: D2 };
   KG.games.yut = {
     id: 'yut',
     start: mount,

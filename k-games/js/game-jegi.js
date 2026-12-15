@@ -53,7 +53,7 @@
   function resetJegi(start) {
     var s = arenaSize();
     S.x = s.w / 2;
-    S.y = start ? 60 : s.h * 0.35;
+    S.y = start ? Math.max(56, s.h * 0.2) : s.h * 0.35;
     S.vx = 0;
     S.vy = start ? 60 : 220;
     place();
@@ -71,6 +71,7 @@
     setCombo(0);
     resetJegi(true);
     R.wind.textContent = '';
+    R.wind.hidden = true;
     msg('<b>' + esc(cur().name) + '</b> · ' + (cur().isAI ? t('common.turn') : t('jegi.startMsg')));
     R.hint.hidden = cur().isAI;
     if (cur().isAI) aiTurn();
@@ -118,6 +119,7 @@
     if (S.combo % 5 === 0) {
       var dirs = ['→', '←'];
       R.wind.textContent = t('jegi.wind') + ' ' + dirs[Math.floor(Math.random() * 2)];
+      R.wind.hidden = false;
       R.wind.style.opacity = '.95';
     } else {
       R.wind.style.opacity = '.55';
