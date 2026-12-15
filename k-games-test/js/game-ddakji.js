@@ -7,41 +7,42 @@
 
   /* 딱지를 손에 쥐고 내려치는 손 그림 (SVG) */
   var HAND_SVG =
-    '<svg class="ddk-hand-svg" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">' +
+    '<svg class="ddk-hand-svg" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">' +
       '<defs>' +
-        '<linearGradient id="ddkSkin" x1="0" y1="0" x2="0.4" y2="1">' +
-          '<stop offset="0" stop-color="#fbd9ba"/><stop offset="1" stop-color="#efbf98"/>' +
+        '<linearGradient id="ddkSkin" x1="0" y1="0" x2="0.35" y2="1">' +
+          '<stop offset="0" stop-color="#fcdcbd"/><stop offset="1" stop-color="#eeb98f"/>' +
         '</linearGradient>' +
         '<linearGradient id="ddkPaper" x1="0" y1="0" x2="1" y2="1">' +
-          '<stop offset="0" stop-color="#3b83ab"/><stop offset="1" stop-color="#205872"/>' +
+          '<stop offset="0" stop-color="#3f88b0"/><stop offset="1" stop-color="#1e5670"/>' +
         '</linearGradient>' +
       '</defs>' +
       '<g stroke-linecap="round">' +
-        '<line x1="150" y1="130" x2="250" y2="12" stroke="#c98f66" stroke-width="50"/>' +
-        '<line x1="150" y1="130" x2="250" y2="12" stroke="url(#ddkSkin)" stroke-width="44"/>' +
-        '<line x1="204" y1="70" x2="226" y2="44" stroke="#1d4a66" stroke-width="54"/>' +
-        '<line x1="204" y1="70" x2="226" y2="44" stroke="#2f6f96" stroke-width="46"/>' +
+        '<line x1="188" y1="112" x2="272" y2="4" stroke="#c98f66" stroke-width="56"/>' +
+        '<line x1="188" y1="112" x2="272" y2="4" stroke="url(#ddkSkin)" stroke-width="50"/>' +
+        '<line x1="236" y1="62" x2="258" y2="38" stroke="#1d4a66" stroke-width="62"/>' +
+        '<line x1="236" y1="62" x2="258" y2="38" stroke="#2f6f96" stroke-width="54"/>' +
       '</g>' +
-      '<rect x="99" y="101" width="74" height="64" rx="25" fill="url(#ddkSkin)" stroke="#c98f66" stroke-width="3"/>' +
-      '<g transform="rotate(-12 119 179)">' +
-        '<rect x="86" y="146" width="66" height="66" rx="5" fill="url(#ddkPaper)" stroke="#163d52" stroke-width="3"/>' +
-        '<path d="M87 147 L151 211 M151 147 L87 211" stroke="#9fd0e6" stroke-width="2.2" opacity=".55" fill="none"/>' +
-        '<rect x="92" y="152" width="54" height="54" rx="3" fill="none" stroke="#ffffff" stroke-width="1.1" opacity=".3"/>' +
+      '<rect x="116" y="88" width="86" height="74" rx="30" fill="url(#ddkSkin)" stroke="#c98f66" stroke-width="3"/>' +
+      '<g transform="rotate(-14 128 186)">' +
+        '<rect x="78" y="136" width="100" height="100" rx="6" fill="url(#ddkPaper)" stroke="#163d52" stroke-width="3.5"/>' +
+        '<path d="M80 138 L176 234 M176 138 L80 234" stroke="#9fd0e6" stroke-width="2.6" opacity=".5" fill="none"/>' +
+        '<rect x="86" y="144" width="84" height="84" rx="4" fill="none" stroke="#ffffff" stroke-width="1.2" opacity=".28"/>' +
       '</g>' +
-      '<g fill="url(#ddkSkin)" stroke="#c98f66" stroke-width="2.6">' +
-        '<rect x="100" y="137" width="18" height="35" rx="9" transform="rotate(9 109 154)"/>' +
-        '<rect x="117" y="139" width="18" height="38" rx="9" transform="rotate(4 126 158)"/>' +
-        '<rect x="134" y="138" width="18" height="36" rx="9" transform="rotate(-3 143 156)"/>' +
-        '<rect x="150" y="134" width="17" height="31" rx="8.5" transform="rotate(-10 158 149)"/>' +
+      '<g fill="url(#ddkSkin)" stroke="#c98f66" stroke-width="3">' +
+        '<rect x="84" y="130" width="23" height="44" rx="11.5" transform="rotate(10 95.5 152)"/>' +
+        '<rect x="108" y="133" width="23" height="48" rx="11.5" transform="rotate(5 119.5 157)"/>' +
+        '<rect x="132" y="132" width="23" height="46" rx="11.5" transform="rotate(-2 143.5 155)"/>' +
+        '<rect x="156" y="127" width="22" height="40" rx="11" transform="rotate(-11 167 147)"/>' +
       '</g>' +
-      '<g fill="#fde6d2" opacity=".85">' +
-        '<rect x="104" y="161" width="9" height="7" rx="3.5" transform="rotate(9 108 164)"/>' +
-        '<rect x="121" y="164" width="9" height="7" rx="3.5" transform="rotate(4 125 167)"/>' +
-        '<rect x="138" y="162" width="9" height="7" rx="3.5" transform="rotate(-3 142 165)"/>' +
-        '<rect x="154" y="155" width="8" height="6" rx="3" transform="rotate(-10 158 158)"/>' +
+      '<g fill="#fde6d2" opacity=".8">' +
+        '<rect x="92" y="158" width="11" height="8" rx="4" transform="rotate(10 97 162)"/>' +
+        '<rect x="116" y="162" width="11" height="8" rx="4" transform="rotate(5 121 166)"/>' +
+        '<rect x="140" y="161" width="11" height="8" rx="4" transform="rotate(-2 145 165)"/>' +
+        '<rect x="161" y="150" width="10" height="7" rx="3.5" transform="rotate(-11 166 153)"/>' +
       '</g>' +
-      '<path d="M102 146 C84 148 78 166 84 179 C89 190 103 189 107 178" fill="url(#ddkSkin)" stroke="#c98f66" stroke-width="3" stroke-linejoin="round"/>' +
-      '<path d="M96 152 C90 159 89 170 92 177" fill="none" stroke="#dda87f" stroke-width="2" opacity=".7"/>' +
+      '<path d="M120 156 C96 160 88 184 96 202 C103 216 121 213 126 199" fill="url(#ddkSkin)" stroke="#c98f66" stroke-width="3.2" stroke-linejoin="round"/>' +
+      '<path d="M112 163 C104 172 102 186 106 194" fill="none" stroke="#dda87f" stroke-width="2.2" opacity=".65"/>' +
+      '<path d="M150 96 C158 104 162 114 162 124" fill="none" stroke="#dda87f" stroke-width="2.2" opacity=".5"/>' +
     '</svg>';
 
   var S = null, R = {}, raf = null, timers = [];

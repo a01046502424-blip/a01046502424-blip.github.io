@@ -302,15 +302,15 @@ img,svg{display:block}
 
 /* ---------- speech bubble (음성 추임새 자막) ---------- */
 #bubble-root{
-  position:fixed;left:0;right:0;top:calc(56px + env(safe-area-inset-top,0px));
-  z-index:88;display:flex;justify-content:center;padding:0 14px;pointer-events:none;
+  position:fixed;left:0;right:0;top:calc(62px + env(safe-area-inset-top,0px));
+  z-index:88;display:flex;justify-content:center;padding:0 16px;pointer-events:none;
 }
 .bubble{
-  position:relative;max-width:min(84vw,360px);padding:10px 16px 11px;border-radius:18px 18px 18px 6px;
+  position:relative;max-width:min(74vw,320px);padding:9px 15px 10px;border-radius:18px 18px 18px 6px;
   background:linear-gradient(180deg,#fffdf6,#fdefcd);
   border:1.5px solid rgba(169,122,32,.55);
   box-shadow:0 10px 22px rgba(60,40,15,.22),inset 0 1px 0 #fff;
-  color:var(--ink);font-size:13.5px;font-weight:800;line-height:1.35;text-align:center;
+  color:var(--ink);font-size:13px;font-weight:800;line-height:1.35;text-align:center;
   word-break:keep-all;
   opacity:0;transform:translateY(-12px) scale(.86) rotate(-3deg);
   transition:opacity .2s ease,transform .3s cubic-bezier(.2,1.5,.4,1);
@@ -484,35 +484,34 @@ img,svg{display:block}
 @keyframes hitShake{0%,100%{transform:translate(0,0)}25%{transform:translate(-6px,3px) rotate(-4deg)}60%{transform:translate(5px,-2px) rotate(3deg)}}
 /* 딱지 쥔 손 — 충전하면 들리고, 타격 순간 내려찍는다 */
 .ddk-hand{
-  position:absolute;left:50%;top:50%;width:240px;height:240px;
+  position:absolute;left:50%;top:50%;width:260px;height:260px;
   --raise:0;
-  transform:translate(-50%,-74%);
-  transform-origin:50% 74%;
+  transform:translate(-50%,-71.5%) translate(16px,-30px) rotate(-6deg);
+  transform-origin:49% 71.5%;
   z-index:4;pointer-events:none;opacity:0;
-  transition:opacity .18s ease;
-  filter:drop-shadow(0 10px 12px rgba(60,40,15,.3));
+  transition:opacity .18s ease,transform .28s cubic-bezier(.2,1.1,.4,1);
+  filter:drop-shadow(0 12px 14px rgba(60,40,15,.3));
 }
 .ddk-hand.is-on{opacity:1}
 .ddk-hand-svg{width:100%;height:100%;overflow:visible;animation:handBob 2.6s ease-in-out infinite}
-.ddk-hand.is-ready .ddk-hand-svg{animation:handBob 2.6s ease-in-out infinite}
 .ddk-hand.is-charge{
   transition:transform .06s linear;
-  transform:translate(-50%,-74%) translateY(calc(-26px - var(--raise) * 0.5px)) rotate(calc(-4deg - var(--raise) * 0.2deg));
+  transform:translate(-50%,-71.5%) translate(calc(16px + var(--raise) * 0.14px), calc(-30px - var(--raise) * 0.5px)) rotate(calc(-6deg - var(--raise) * 0.18deg));
 }
 .ddk-hand.is-charge .ddk-hand-svg{animation:none}
 .ddk-hand.is-strike{
   transition:none;
-  animation:handStrike .44s cubic-bezier(.45,.05,.35,1) both;
+  animation:handStrike .46s cubic-bezier(.45,.05,.35,1) both;
 }
 .ddk-hand.is-strike .ddk-hand-svg{animation:none}
 @keyframes handBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1.5deg)}}
 @keyframes handStrike{
-  0%{transform:translate(-50%,-74%) translateY(calc(-26px - var(--raise) * 0.5px)) rotate(calc(-4deg - var(--raise) * 0.2deg))}
-  22%{transform:translate(-50%,-74%) translateY(-46px) rotate(-34deg)}
-  46%{transform:translate(-50%,-74%) translateY(4px) rotate(13deg)}
-  58%{transform:translate(-50%,-74%) translateY(-6px) rotate(9deg)}
-  74%{transform:translate(-50%,-74%) translateY(2px) rotate(11deg)}
-  100%{transform:translate(-50%,-74%) translateY(0) rotate(10deg)}
+  0%{transform:translate(-50%,-71.5%) translate(calc(16px + var(--raise) * 0.14px), calc(-30px - var(--raise) * 0.5px)) rotate(calc(-6deg - var(--raise) * 0.18deg))}
+  22%{transform:translate(-50%,-71.5%) translate(24px,-58px) rotate(-32deg)}
+  46%{transform:translate(-50%,-71.5%) translate(4px,12px) rotate(11deg)}
+  58%{transform:translate(-50%,-71.5%) translate(9px,3px) rotate(8deg)}
+  74%{transform:translate(-50%,-71.5%) translate(5px,7px) rotate(10deg)}
+  100%{transform:translate(-50%,-71.5%) translate(6px,6px) rotate(9deg)}
 }
 .meter{
   position:relative;height:26px;border-radius:13px;overflow:hidden;
