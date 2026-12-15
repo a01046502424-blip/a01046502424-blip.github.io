@@ -169,7 +169,7 @@
           '<div class="hero-marks" aria-hidden="true"><span>🎲</span><span>🟦</span><span>🪨</span><span>🪶</span></div>' +
         '</div>' +
 
-        '<div class="section-title">' + t('lobby.players') + '<small>' + t('lobby.changePlayers') + '</small></div>' +
+        '<div class="section-title">' + t('lobby.players') + '<small>' + t('lobby.playersSub') + '</small></div>' +
         '<div class="players-row">' + playerStrip() +
           '<button class="btn btn-ghost btn-sm" id="edit-players">' + t('lobby.changePlayers') + '</button>' +
         '</div>' +
@@ -564,7 +564,6 @@
   function openMissionManager() {
     var box = sheet({
       title: t('result.myMissions'),
-      sub: t('result.noCustom'),
       body: function (body) {
         body.innerHTML =
           '<div class="custom-list" id="custom-list"></div>' +
