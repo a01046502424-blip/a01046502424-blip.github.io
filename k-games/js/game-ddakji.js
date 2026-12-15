@@ -27,7 +27,7 @@
         '<span class="ddk-attempts" style="margin-right:8px">' + dots + '</span>' +
         '<span class="val">' + S.scores[i] + '</span></div>';
     }).join('');
-    R.round.textContent = t('ddakji.roundInfo', { r: S.round });
+    if (R.round) R.round.textContent = t('ddakji.tries', { n: S.attempts });
   }
 
   function msg(html) { R.msg.innerHTML = html; }
@@ -161,13 +161,7 @@
   function nextPlayer() {
     if (S.over) return;
     S.turn += 1;
-    if (S.turn >= S.players.length) {
-      S.turn = 0;
-      S.round += 1;
-      if (S.round > S.attempts) { finish(); return; }
-      S.attempt = S.players.map(function () { return 0; });
-      S.results = S.players.map(function () { return []; });
-    }
+    if (S.turn >= S.players.length) { finish(); return; }
     hud();
     beginAttempt();
   }
@@ -232,7 +226,6 @@
       ctx: ctx,
       players: ctx.players,
       attempts: 3,
-      round: 1,
       turn: 0,
       scores: ctx.players.map(function () { return 0; }),
       results: ctx.players.map(function () { return []; }),
@@ -251,7 +244,7 @@
           '<h2>🟦 ' + t('ddakji.name') + '</h2>' +
           '<div style="display:flex;gap:6px">' +
             '<button class="round-chip" id="ddk-rules">📖 ' + t('common.rules') + '</button>' +
-            '<span class="round-chip" id="ddk-round">' + t('ddakji.roundInfo', { r: 1 }) + '</span>' +
+            '<span class="round-chip" id="ddk-round">' + t('ddakji.tries', { n: 3 }) + '</span>' +
           '</div>' +
         '</div>' +
         '<div class="scoreboard" id="ddk-sb"></div>' +

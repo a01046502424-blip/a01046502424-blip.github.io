@@ -267,7 +267,8 @@
       picker.innerHTML = '';
       [1, 2, 3, 4].forEach(function (n) {
         var b = el('button', n === count ? 'is-on' : '');
-        b.innerHTML = (n === 1 ? t('setup.one') : t('setup.' + ['', 'one', 'two', 'three', 'four'][n])) + '<small>' + (n === 1 ? t('setup.oneSub') : (isYut ? t('setup.default25', { n: state.quickYut ? 2 : 4 }) : t('common.turn'))) + '</small>';
+        b.innerHTML = (n === 1 ? t('setup.one') : t('setup.' + ['', 'one', 'two', 'three', 'four'][n])) +
+          (isYut ? '<small>' + t('setup.default25', { n: state.quickYut ? 2 : 4 }) + '</small>' : (n === 1 ? '<small>' + t('setup.oneSub') + '</small>' : ''));
         b.addEventListener('click', function () {
           count = n;
           editing = editing.slice(0, 4);
