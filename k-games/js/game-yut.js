@@ -610,11 +610,11 @@
           '<div class="yut-panel">' +
             '<div class="sticks" id="yut-sticks" aria-hidden="true"></div>' +
             '<div class="yut-result"><span class="res-name" id="yut-resname">·</span><span class="res-sub" id="yut-ressub"></span></div>' +
-            '<button class="btn btn-primary btn-lg" id="yut-throw">🎲 ' + t('yut.throw') + '</button>' +
+            '<div class="yut-action"><button class="btn btn-primary btn-lg" id="yut-throw">🎲 ' + t('yut.throw') + '</button></div>' +
           '</div>' +
         '</div>' +
         '<div class="gg-progress mt12" id="yut-finish"></div>' +
-        '<p class="hint center mt8">' + t('yut.legend') + '</p>' +
+        '<p class="hint center mt8 yut-legend">' + t('yut.legend') + '</p>' +
       '</div>';
 
     R = {
