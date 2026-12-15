@@ -408,11 +408,23 @@
         name: r.name || p.name || ('P' + (r.idx + 1)),
         color: 'p' + ((r.idx || 0) + 1),
         scoreNum: typeof r.score === 'number' ? r.score : null,
-        scoreText: r.scoreText || (typeof r.score === 'number' ? t('result.points', { n: r.score }) : ''),
+        scoreKind: r.scoreKind || '',
+        scoreText: r.scoreText || '',
         note: r.note || '',
         pos: i
       };
     });
+  }
+
+  function scoreLabel(e) {
+    var n = e.scoreNum;
+    switch (e.scoreKind) {
+      case 'flips': return t('ddakji.flips', { n: n });
+      case 'points': return t('result.points', { n: n });
+      case 'combo': return t('jegi.combo') + ' ' + n;
+      case 'place': return n > 0 ? t('result.yutRank', { n: n }) : t('result.notFinished');
+      default: return e.scoreText || (n !== null ? t('result.points', { n: n }) : '');
+    }
   }
 
   function finishGame(gameId, ranking, meta) {
@@ -446,7 +458,7 @@
         '<span class="pos">' + (i === 0 ? '🏆' : (i + 1)) + '</span>' +
         '<span class="dot ' + e.color + '"></span>' +
         '<span class="nm">' + escapeHtml(e.name) + (e.note ? '<small>' + escapeHtml(e.note) + '</small>' : '') + '</span>' +
-        (e.scoreText ? '<span class="sc">' + escapeHtml(e.scoreText) + '</span>' : '') +
+        (e.scoreNum !== null ? '<span class="sc">' + escapeHtml(scoreLabel(e)) + '</span>' : '') +
         badge +
         '</div>';
     }).join('');

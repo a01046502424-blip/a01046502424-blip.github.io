@@ -424,7 +424,7 @@
       'result.winnerIs': '{name} wins!',
       'result.loserIs': 'Last place: {name}',
       'result.missionTitle': 'Loser’s forfeit',
-      'result.missionWho': '{name}’s mission',
+      'result.missionWho': 'Mission for {name}',
       'result.presetFamily': 'Family & kids',
       'result.presetFriends': 'Friends & adults',
       'result.draw': 'Draw a mission',

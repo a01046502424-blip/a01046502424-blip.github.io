@@ -460,14 +460,14 @@
       return {
         idx: pi,
         name: S.players[pi].name,
-        score: (S.players.length - i) * 10,
-        scoreText: t('result.yutRank', { n: i + 1 }),
+        score: i + 1,
+        scoreKind: 'place',
         note: ''
       };
     });
     S.players.forEach(function (p, i) {
       if (S.finishOrder.indexOf(i) === -1) {
-        ranking.push({ idx: i, name: p.name, score: 0, scoreText: t('result.notFinished'), note: '' });
+        ranking.push({ idx: i, name: p.name, score: 0, scoreKind: 'place', note: '' });
       }
     });
     enableThrow(false);

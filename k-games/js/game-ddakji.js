@@ -172,7 +172,7 @@
     var order = S.players.map(function (p, i) { return { idx: i, name: p.name, score: S.scores[i] }; })
       .sort(function (a, b) { return b.score - a.score; });
     var ranking = order.map(function (o) {
-      return { idx: o.idx, name: o.name, score: o.score, scoreText: t('ddakji.flips', { n: o.score }) };
+      return { idx: o.idx, name: o.name, score: o.score, scoreKind: 'flips' };
     });
     setTimeout(function () { if (S && S.ctx) S.ctx.finish(ranking, {}); }, 500);
   }
