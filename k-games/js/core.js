@@ -706,6 +706,8 @@
     function paintLang() {
       document.getElementById('lang-label').textContent = KG.i18n.lang === 'ko' ? 'KO' : 'EN';
       langBtn.setAttribute('aria-label', KG.i18n.lang === 'ko' ? 'Switch to English' : '한국어로 전환');
+      var back = document.getElementById('btn-back');
+      if (back) back.setAttribute('aria-label', t('common.back'));
     }
     function paintSound() {
       soundBtn.classList.toggle('is-muted', KG.audio.isMuted());
@@ -744,6 +746,7 @@
   /* ---------------- boot ---------------- */
 
   function boot() {
+    KG.i18n.apply(document);   // 헤더 등 정적 마크업도 현재 언어로
     initTopbar();
     renderLobby();
     showScreen('lobby');
