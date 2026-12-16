@@ -333,8 +333,8 @@
           '<div class="ddk-arena" id="ddk-arena">' +
             '<div class="ddk-floor"></div>' +
             '<div class="ddk-item" id="ddk-item">' +
-              '<div class="ddk-face front"><span class="stamp">딱지</span></div>' +
-              '<div class="ddk-face back"><span class="stamp">뒤</span></div>' +
+              '<div class="ddk-face front"><span class="stamp">' + t('ddakji.stampFront') + '</span></div>' +
+              '<div class="ddk-face back"><span class="stamp">' + t('ddakji.stampBack') + '</span></div>' +
             '</div>' +
             '<div class="ddk-hand" id="ddk-hand" aria-hidden="true">' + HAND_SVG + '</div>' +
           '</div>' +
@@ -405,6 +405,11 @@
       R.powerLabel.textContent = t('ddakji.power');
       R.accLabel.textContent = t('ddakji.accuracy');
       if (S.phase === 'idle') msg(t('ddakji.charge'));
+      var stamps = R.root.querySelectorAll('.ddk-face .stamp');
+      if (stamps.length >= 2) {
+        stamps[0].textContent = t('ddakji.stampFront');
+        stamps[1].textContent = t('ddakji.stampBack');
+      }
     },
     destroy: function () {
       if (S) S.destroyed = true;

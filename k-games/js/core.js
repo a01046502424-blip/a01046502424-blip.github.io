@@ -187,6 +187,26 @@
     });
   }
 
+  /* 로비 하단 "준비 중" 섹션 — 영문 모드에서는 비워서 깔끔하게 보여 준다 */
+  function storeBlock() {
+    if (KG.i18n.lang === 'en') return '';
+    return (
+      '<div class="section-title">' + t('lobby.storeTitle') + '<small>' + t('lobby.storeSub') + '</small></div>' +
+      '<div class="store-card">' +
+        '<span class="store-icon" aria-hidden="true">📘</span>' +
+        '<div class="store-body"><h4>' + t('lobby.ebook') + ' <span class="soon">' + t('lobby.soon') + '</span></h4><p>' + t('lobby.ebookDesc') + '</p></div>' +
+      '</div>' +
+      '<div class="store-card">' +
+        '<span class="store-icon" aria-hidden="true">🎁</span>' +
+        '<div class="store-body"><h4>' + t('lobby.kit') + ' <span class="soon">' + t('lobby.soon') + '</span></h4><p>' + t('lobby.kitDesc') + '</p></div>' +
+      '</div>' +
+      '<div class="store-card">' +
+        '<span class="store-icon" aria-hidden="true">🤝</span>' +
+        '<div class="store-body"><h4>' + t('lobby.ad') + ' <span class="soon">' + t('lobby.soon') + '</span></h4><p>' + t('lobby.adDesc') + '</p></div>' +
+      '</div>'
+    );
+  }
+
   function renderLobby() {
     var sec = document.getElementById('screen-lobby');
     var cards = GAME_LIST.map(function (g) {
@@ -228,19 +248,8 @@
           '<li><b>3</b>' + t('lobby.how3') + '</li>' +
         '</ol>' +
 
-        '<div class="section-title">' + t('lobby.storeTitle') + '<small>' + t('lobby.storeSub') + '</small></div>' +
-        '<div class="store-card">' +
-          '<span class="store-icon" aria-hidden="true">📘</span>' +
-          '<div class="store-body"><h4>' + t('lobby.ebook') + ' <span class="soon">' + t('lobby.soon') + '</span></h4><p>' + t('lobby.ebookDesc') + '</p></div>' +
-        '</div>' +
-        '<div class="store-card">' +
-          '<span class="store-icon" aria-hidden="true">🎁</span>' +
-          '<div class="store-body"><h4>' + t('lobby.kit') + ' <span class="soon">' + t('lobby.soon') + '</span></h4><p>' + t('lobby.kitDesc') + '</p></div>' +
-        '</div>' +
-        '<div class="store-card">' +
-          '<span class="store-icon" aria-hidden="true">🤝</span>' +
-          '<div class="store-body"><h4>' + t('lobby.ad') + ' <span class="soon">' + t('lobby.soon') + '</span></h4><p>' + t('lobby.adDesc') + '</p></div>' +
-        '</div>' +
+        storeBlock() +
+
         '<div class="btn-row mt16"><button class="btn btn-ghost btn-sm" id="open-missions">' + t('result.addOwn') + '</button></div>' +
         '<div class="site-foot"><b>' + t('lobby.foot') + '</b><br>' + t('lobby.foot2') + '</div>' +
       '</div>';
@@ -383,7 +392,7 @@
 
   function startGame(gameId) {
     var game = KG.games[gameId];
-    if (!game) { toast('준비 중이에요'); return; }
+    if (!game) { toast(t('common.notReady')); return; }
     state.currentGame = gameId;
     var root = document.getElementById('game-root');
     root.innerHTML = '';
@@ -410,7 +419,7 @@
       game.start(root, ctx);
     } catch (e) {
       console.error(e);
-      toast('게임을 시작하지 못했어요');
+      toast(t('common.startFail'));
       showScreen('lobby');
     }
   }

@@ -6,6 +6,9 @@
     ko: {
       'app.title': 'K-전통놀이 아케이드',
       'app.sub': '온 가족이 함께, 폰으로 즐기는 우리 놀이',
+      'app.docTitle': 'K-전통놀이 아케이드 | 윷놀이 · 딱지 · 공기 · 제기',
+      'common.notReady': '준비 중이에요',
+      'common.startFail': '게임을 시작하지 못했어요',
       'common.back': '뒤로',
       'common.close': '닫기',
       'common.cancel': '취소',
@@ -150,6 +153,8 @@
       'ddakji.weak': '힘이 약했어요',
       'ddakji.off': '타이밍이 어긋났어요',
       'ddakji.tapAny': '화면을 탭',
+      'ddakji.stampFront': '딱지',
+      'ddakji.stampBack': '뒤',
       'ddakji.flips': '{n}개 뒤집음',
       'ddakji.myTurn': '내 차례예요 — 준비되면 탭',
 
@@ -254,6 +259,9 @@
     en: {
       'app.title': 'K-Traditional Games',
       'app.sub': "Korea's classic games, right in your pocket",
+      'app.docTitle': 'K-Traditional Games | Yutnori · Ddakji · Gonggi · Jegichagi',
+      'common.notReady': 'Coming soon',
+      'common.startFail': 'Could not start the game',
       'common.back': 'Back',
       'common.close': 'Close',
       'common.cancel': 'Cancel',
@@ -398,6 +406,8 @@
       'ddakji.weak': 'Not enough power',
       'ddakji.off': 'Timing was off',
       'ddakji.tapAny': 'Tap the screen',
+      'ddakji.stampFront': 'Ddakji',
+      'ddakji.stampBack': 'Flip',
       'ddakji.flips': '{n} flipped',
       'ddakji.myTurn': 'Your turn — tap when ready',
 
@@ -502,6 +512,7 @@
 
   var i18n = {
     lang: 'ko',
+    fromQuery: false,
     dict: DICT,
     t: function (key, vars) {
       var table = DICT[this.lang] || DICT.ko;
@@ -524,10 +535,26 @@
       this.lang = lang === 'en' ? 'en' : 'ko';
       try { localStorage.setItem('kg.lang', this.lang); } catch (e) {}
       document.documentElement.lang = this.lang;
+      this.setTitle();
       this.apply(document);
+      if (this.fromQuery) this.syncUrl();
       if (!opts || !opts.silent) {
         document.dispatchEvent(new CustomEvent('kg:lang', { detail: { lang: this.lang } }));
       }
+    },
+    setTitle: function () {
+      var v = this.t('app.docTitle');
+      if (v) { try { document.title = v; } catch (e) {} }
+    },
+    /* URL의 ?lang=... 값을 현재 언어로 맞춰 둔다 (?lang= 링크로 들어온 경우 새로고침해도 선택이 유지되도록) */
+    syncUrl: function () {
+      try {
+        if (!global.history || !global.history.replaceState) return;
+        var href = global.location.href;
+        if (!/[?&]lang=/i.test(href)) return;
+        var next = href.replace(/([?&]lang=)[^&#]*/i, '$1' + this.lang);
+        global.history.replaceState(null, '', next);
+      } catch (e) {}
     },
     apply: function (root) {
       var self = this;
@@ -547,9 +574,36 @@
   global.KG.i18n = i18n;
   global.KG.t = function (k, v) { return i18n.t(k, v); };
 
-  try {
-    var saved = localStorage.getItem('kg.lang');
-    if (saved === 'en' || saved === 'ko') i18n.lang = saved;
-  } catch (e) {}
+  /* 언어 결정 순서: ?lang= 쿼리 → 저장된 선택 → 브라우저 언어(ko* → 한국어, 그 외 → 영어) */
+  function langFromQuery() {
+    try {
+      var m = /[?&]lang=([^&#]*)/i.exec(global.location.search || '');
+      if (!m) return null;
+      var v = decodeURIComponent(m[1] || '').toLowerCase().replace(/_/g, '-');
+      if (v === 'ko' || v.indexOf('ko-') === 0 || v === 'kr') return 'ko';
+      if (v === 'en' || v.indexOf('en-') === 0) return 'en';
+    } catch (e) {}
+    return null;
+  }
+
+  var resolved = langFromQuery();
+  if (resolved) {
+    i18n.fromQuery = true;
+  } else {
+    try {
+      var saved = localStorage.getItem('kg.lang');
+      if (saved === 'en' || saved === 'ko') resolved = saved;
+    } catch (e) {}
+  }
+  if (!resolved) {
+    var nav = '';
+    try {
+      nav = String((navigator.languages && navigator.languages[0]) || navigator.language || navigator.userLanguage || '');
+    } catch (e) { nav = ''; }
+    // 브라우저 언어를 알 수 없으면 기존 기본값(한국어)을 유지
+    resolved = (nav === '' || /^ko\b/i.test(nav)) ? 'ko' : 'en';
+  }
+  i18n.lang = resolved;
   document.documentElement.lang = i18n.lang;
+  i18n.setTitle();
 })(window);
