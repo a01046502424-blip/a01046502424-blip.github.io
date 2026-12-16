@@ -326,6 +326,8 @@
       hud(); progress();
       var rb = R.root.querySelector('#gg-rules');
       if (rb) rb.textContent = '📖 ' + t('common.rules');
+      var title = R.root.querySelector('.game-head h2');
+      if (title) title.textContent = '🪨 ' + t('gonggi.name');
       var note = R.root.querySelector('.hint');
       if (note) note.textContent = t('gonggi.ruleNote');
     },

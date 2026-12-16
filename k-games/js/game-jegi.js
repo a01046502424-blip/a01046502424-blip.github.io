@@ -306,6 +306,8 @@
       setCombo(S.combo);
       var rb = R.root.querySelector('#jg-rules');
       if (rb) rb.textContent = '📖 ' + t('common.rules');
+      var title = R.root.querySelector('.game-head h2');
+      if (title) title.textContent = '🪶 ' + t('jegi.name');
       var note = R.root.querySelector('.hint');
       if (note) note.textContent = t('jegi.ruleNote');
       if (R.hint) R.hint.textContent = t('jegi.tapHint');

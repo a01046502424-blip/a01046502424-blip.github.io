@@ -671,6 +671,8 @@
       renderFinish();
       var rb = R.root.querySelector('#yut-rules');
       if (rb) rb.textContent = '📖 ' + t('common.rules');
+      var title = R.root.querySelector('.game-head h2');
+      if (title) title.textContent = '🎲 ' + t('yut.name');
       var legend = R.root.querySelector('.hint');
       if (legend) legend.textContent = t('yut.legend');
       var pc = R.root.querySelector('#yut-pieces');

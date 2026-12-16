@@ -402,6 +402,10 @@
       hud();
       var rb = R.root.querySelector('#ddk-rules');
       if (rb) rb.textContent = '📖 ' + t('common.rules');
+      var title = R.root.querySelector('.game-head h2');
+      if (title) title.textContent = '🟦 ' + t('ddakji.name');
+      var note = R.root.querySelector('.hint');
+      if (note) note.textContent = t('ddakji.ruleNote');
       R.powerLabel.textContent = t('ddakji.power');
       R.accLabel.textContent = t('ddakji.accuracy');
       if (S.phase === 'idle') msg(t('ddakji.charge'));
