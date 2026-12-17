@@ -168,7 +168,8 @@
       unitBtns[i].classList.toggle("is-on", on);
       unitBtns[i].setAttribute("aria-pressed", on ? "true" : "false");
     }
-    document.getElementById("unitLabel").textContent = unit;
+    var unitLabel = document.getElementById("unitLabel");
+    if (unitLabel) unitLabel.textContent = unit;
     calc();
   }
 
