@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ==========================================================================
+     Deployed at https://a01046502424-blip.github.io/dog-food-safety/
+     Canonical, og:url and both JSON-LD @id/url blocks already point at that URL.
+     If the site ever moves, change those 4 places and nothing else.
+     ========================================================================== -->
+<title>Can My Dog Eat This? Food Safety &amp; Calorie Calculator</title>
+<meta name="description" content="Is it safe for your dog? Check 119 human foods in one second — grapes, chocolate, xylitol — plus a daily calorie (RER/MER) and portion calculator in lb or kg.">
+<link rel="canonical" href="https://a01046502424-blip.github.io/dog-food-safety/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0f7a4f">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Can My Dog Eat This?">
+<meta property="og:title" content="Can My Dog Eat This? — 1-second dog food safety checker">
+<meta property="og:description" content="Search 119 foods and get SAFE, CAUTION or TOXIC with the reason, the portion and what to do. Plus a free RER/MER calorie and portion calculator in lb or kg.">
+<meta property="og:url" content="https://a01046502424-blip.github.io/dog-food-safety/">
+<!-- <meta property="og:image" content="https://a01046502424-blip.github.io/dog-food-safety/og-image.png"> -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Can My Dog Eat This? — dog food safety checker">
+<meta name="twitter:description" content="119 foods, three verdicts, one second. Free tool: safe-or-toxic lookup plus a calorie and portion calculator.">
+
+<!-- Structured data: the free web app -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://a01046502424-blip.github.io/dog-food-safety/#app",
+  "name": "Can My Dog Eat This? — Dog Food Safety Checker & Calorie Calculator",
+  "url": "https://a01046502424-blip.github.io/dog-food-safety/",
+  "applicationCategory": "HealthApplication",
+  "applicationSubCategory": "Pet care",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "description": "Search 119 everyday human foods for dogs and see instantly whether each one is safe, only in moderation, or toxic — with the reason, a portion guide, and the first thing to do in an emergency. The same page calculates resting and daily energy requirements (RER/MER), daily food in grams and cups, and the 10% treat budget, in lb or kg.",
+  "featureList": [
+    "119-food safe / caution / toxic lookup with instant filtering",
+    "Category filters and popular search chips",
+    "RER and MER calorie calculator",
+    "Daily food amount in grams and cups, lb or kg",
+    "10% treat budget and treats per day",
+    "Works offline, no account, no tracking"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Pickleio"
+  }
+}
+</script>
+
+<!-- Structured data: FAQ (the same questions are visible on the page) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can my dog eat grapes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Grapes, raisins, currants and sultanas can cause sudden kidney failure in dogs, and no safe amount is known — even one grape has harmed some dogs. Call your vet or an animal poison control centre straight away instead of waiting for symptoms."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much chocolate is dangerous for a dog?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any amount is worth a phone call. Chocolate contains theobromine and caffeine; dark chocolate and baking chocolate are the most dangerous because they are the most concentrated. Signs include vomiting, restlessness, a racing heart, tremors and seizures, usually 6 to 12 hours after eating."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is peanut butter safe for dogs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, if it is natural peanut butter with no xylitol (also sold as birch sugar), no salt and no added sugar. Xylitol causes low blood sugar, seizures and liver failure, so read the label every time — recipes change."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many calories should my dog eat a day?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start with the resting energy requirement (RER = 70 × body weight in kg^0.75), then multiply by a life-stage factor: about 1.6 for a neutered adult, 1.8 for an intact adult, 2.0 for an active adult, 1.4 for a senior or low-activity dog, and 3.0 or 2.0 for a puppy. That gives daily calories (MER). The calculator on this page does the maths in lb or kg."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much food is that in grams or cups?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide 90% of the daily calories by the calories in your dog's food. At 360 kcal per 100 g, a 10 kg neutered dog needs about 567 kcal from meals, which is about 157 g of food a day. Kibble weight per cup varies by brand, so weigh one cup once with a kitchen scale."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many treats can my dog have a day?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No more than 10% of daily calories. For a 10 kg neutered dog that is about 63 kcal — roughly two or three small treats, depending on the treat. Count every chew, training reward and table scrap."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which foods are toxic to dogs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The most dangerous everyday foods are grapes and raisins, chocolate, xylitol (sugar-free gum, candy and some peanut butters), onions, garlic, leeks and chives, macadamia nuts, alcohol, caffeine, raw bread dough, wild mushrooms, moldy food and rhubarb. Cooked bones, raw potato and green skin, and too much salt are dangerous too."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this veterinary advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. This is an educational reference. Every dog is different, so ask your vet before changing your dog's diet — especially for puppies, senior dogs, pregnant or nursing dogs, and dogs with allergies or medical conditions. If you think your dog ate something toxic, contact your vet or an animal poison control centre immediately."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="styles.css">
+
+<!-- ===== GOOGLE ADSENSE: paste your AdSense loader here, once =====
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+     and add <meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX">
+     The two ad units themselves go in the AD SLOT blocks further down.
+     ================================================================== -->
+</head>
+
+<body>
+<a class="skip" href="#tool">Skip to the tool</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="./">🐶 <span>Can My Dog Eat This?</span></a>
+    <nav class="head-nav">
+      <button class="nav-btn" data-open-tab="food" type="button">Food checker</button>
+      <button class="nav-btn" data-open-tab="calc" type="button">Calorie calculator</button>
+    </nav>
+  </div>
+</header>
+
+<a class="topbanner" href="https://1513327927271.gumroad.com/l/homemade-dog-treat-safety-kit" target="_blank" rel="noopener">
+  <strong>Want this on the fridge?</strong>
+  <span>Homemade Dog Treat &amp; Nutrition Safety Kit — 22 printable pages + offline calculator, $16.99</span>
+  <span class="topbanner-cta">See the kit →</span>
+</a>
+
+<main>
+  <section class="hero wrap">
+    <h1>Can my dog eat this?</h1>
+    <p class="lede">Type any food and get a straight answer in one second — <strong>safe</strong>,
+      <strong>only in moderation</strong>, or <strong>toxic</strong> — with the reason, how much is too much,
+      and what to do if it already happened. Then work out exactly how much to feed, in lb or kg.</p>
+    <p class="hero-facts"><span>119 foods</span><span>lb &amp; kg</span><span>free · no sign-up · works offline</span></p>
+  </section>
+
+  <section id="tool" class="wrap tool">
+    <div class="tabs" role="tablist" aria-label="Tools">
+      <button id="tabFoodBtn" class="tab is-on" role="tab" aria-selected="true" aria-controls="panelFood" type="button">
+        🔍 Is it safe?
+      </button>
+      <button id="tabCalcBtn" class="tab" role="tab" aria-selected="false" aria-controls="panelCalc" type="button">
+        🍚 How much to feed
+      </button>
+    </div>
+
+    <!-- ---------------- PANEL 1: FOOD CHECKER ---------------- -->
+    <div id="panelFood" class="panel" role="tabpanel" aria-labelledby="tabFoodBtn">
+      <div class="searchbox">
+        <label class="visually-hidden" for="foodSearch">Search a food</label>
+        <input id="foodSearch" type="search" autocomplete="off" spellcheck="false"
+               placeholder="Try “grapes”, “chocolate”, “peanut butter”…" enterkeyhint="search">
+        <span class="search-ico" aria-hidden="true">🔍</span>
+      </div>
+
+      <div class="chips" aria-label="Popular searches">
+        <button class="chip" type="button" data-q="Grapes">Grapes</button>
+        <button class="chip" type="button" data-q="Chocolate">Chocolate</button>
+        <button class="chip" type="button" data-q="Avocado">Avocado</button>
+        <button class="chip" type="button" data-q="Onion">Onion</button>
+        <button class="chip" type="button" data-q="Peanut Butter">Peanut Butter</button>
+        <button class="chip" type="button" data-q="Apple">Apple</button>
+        <button class="chip" type="button" data-q="Salmon">Salmon</button>
+        <button class="chip" type="button" data-q="Xylitol">Xylitol</button>
+      </div>
+
+      <div class="cats" aria-label="Filter by category">
+        <button class="cat-chip is-on" type="button" data-cat="all" aria-pressed="true">All</button>
+        <button class="cat-chip" type="button" data-cat="fruit" aria-pressed="false">Fruit</button>
+        <button class="cat-chip" type="button" data-cat="veg" aria-pressed="false">Vegetables</button>
+        <button class="cat-chip" type="button" data-cat="meat" aria-pressed="false">Meat, fish &amp; eggs</button>
+        <button class="cat-chip" type="button" data-cat="dairy" aria-pressed="false">Dairy</button>
+        <button class="cat-chip" type="button" data-cat="nuts" aria-pressed="false">Nuts &amp; seeds</button>
+        <button class="cat-chip" type="button" data-cat="drinks" aria-pressed="false">Drinks &amp; seasonings</button>
+        <button class="cat-chip" type="button" data-cat="processed" aria-pressed="false">Processed &amp; grains</button>
+      </div>
+
+      <p class="legend">
+        <span class="badge badge-safe"><span class="dot"></span>SAFE</span>
+        <span class="badge badge-caution"><span class="dot"></span>CAUTION</span>
+        <span class="badge badge-toxic"><span class="dot"></span>TOXIC</span>
+        <span class="legend-note">Safe = fine in a sensible portion · Caution = small amounts, prepared right · Toxic = don't feed</span>
+      </p>
+
+      <p id="foodCount" class="count" role="status" aria-live="polite">Loading…</p>
+
+      <div id="foodGrid" class="grid"></div>
+
+      <noscript>
+        <p class="noscript">The instant search needs JavaScript. The quick-reference table and the FAQ
+          further down this page still work, and every food is listed there in plain text.</p>
+      </noscript>
+
+      <div id="foodEmpty" class="empty" hidden>
+        <p><strong>Not in the list yet.</strong> Try one word — “grape”, “chocolate”, “cheese” — or pick a
+          category above. If the food isn't here, treat it as unknown and ask your vet before feeding it.</p>
+      </div>
+
+      <aside class="promo promo-inline">
+        <div class="promo-copy">
+          <p class="promo-eyebrow">Printable version</p>
+          <h3>Homemade Dog Treat &amp; Nutrition Safety Kit — $16.99</h3>
+          <p>22 printable pages: the full 119-food A–Z chart for the fridge, 20 five-ingredient treat
+            recipes, calorie and portion tables, a symptom log and emergency numbers to fill in —
+            plus the offline calculator.</p>
+        </div>
+        <a class="btn-buy" href="https://1513327927271.gumroad.com/l/homemade-dog-treat-safety-kit"
+           target="_blank" rel="noopener">Get the kit →</a>
+      </aside>
+    </div>
+
+    <!-- ---------------- PANEL 2: CALCULATOR ---------------- -->
+    <div id="panelCalc" class="panel" role="tabpanel" aria-labelledby="tabCalcBtn" hidden>
+      <div class="calc">
+        <form class="calc-form" onsubmit="return false;">
+          <div class="field">
+            <label for="dogWeight">Your dog's weight</label>
+            <div class="weight-row">
+              <input id="dogWeight" type="number" inputmode="decimal" min="0" step="0.1" value="10" placeholder="10">
+              <div class="unit-toggle" role="group" aria-label="Weight unit">
+                <button class="unit-btn" type="button" data-unit="lb" aria-pressed="false">lb</button>
+                <button class="unit-btn is-on" type="button" data-unit="kg" aria-pressed="true">kg</button>
+              </div>
+            </div>
+            <p class="field-hint">Weigh your dog, or use the vet's scale — guessing low is the usual mistake.</p>
+          </div>
+
+          <div class="field">
+            <label for="dogStage">Life stage &amp; activity</label>
+            <select id="dogStage">
+              <option value="puppy_0_4">Puppy, 0–4 months (× 3.0)</option>
+              <option value="puppy_4_12">Puppy, 4–12 months (× 2.0)</option>
+              <option value="intact_adult">Intact adult, not neutered (× 1.8)</option>
+              <option value="neutered_adult" selected>Neutered adult (× 1.6)</option>
+              <option value="active_adult">Active adult — long walks, sport, work (× 2.0)</option>
+              <option value="senior">Senior / low activity (× 1.4)</option>
+              <option value="weight_loss">Weight loss, overweight (× 1.0)</option>
+            </select>
+            <p class="field-hint" id="stageNote">Neutered or less active dogs sit at × 1.4–1.6; very active dogs at × 2 or more.</p>
+          </div>
+
+          <div class="field">
+            <label for="foodKcal">Calories in your dog's food</label>
+            <div class="kcal-row">
+              <div class="mode-toggle" role="group" aria-label="Calorie unit">
+                <button class="mode-btn" type="button" data-mode="cup" aria-pressed="false">per cup</button>
+                <button class="mode-btn is-on" type="button" data-mode="100g" aria-pressed="true">per 100 g</button>
+              </div>
+              <input id="foodKcal" type="number" inputmode="decimal" min="1" step="1" value="360">
+              <span class="kcal-unit" id="kcalUnitLabel">kcal per 100 g</span>
+            </div>
+            <p class="field-hint">On the bag, look for “kcal ME / kg” — 3,600 kcal/kg is 360 kcal per 100 g. Typical dry food is 340–420.</p>
+          </div>
+
+          <div class="field" id="gpcRow">
+            <label for="gramsPerCup">Grams in one cup of your food <span class="opt">(optional)</span></label>
+            <input id="gramsPerCup" type="number" inputmode="decimal" min="10" step="1" value="100">
+            <p class="field-hint">Kibble is about 90–120 g per 8-oz cup. Weigh one cup once and use that number.</p>
+          </div>
+
+          <div class="field">
+            <label for="treatKcal">Calories in one treat <span class="opt">(optional)</span></label>
+            <input id="treatKcal" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 25">
+            <p class="field-hint">Leave blank if you are not counting treats; the 10% budget is still shown.</p>
+          </div>
+        </form>
+
+        <div class="calc-out">
+          <div class="result-card">
+            <p class="result-eyebrow">Daily calories</p>
+            <p class="result-big"><span id="outMer">—</span><small>MER · maintenance</small></p>
+            <p class="result-sub">RER <span id="outRer">—</span> <span class="result-factor">(× <span id="outFactor">—</span>)</span></p>
+
+            <div class="result-grid">
+              <div class="rbox">
+                <p class="rlabel">Meals (90%)</p>
+                <p class="rvalue" id="outMeals">—</p>
+              </div>
+              <div class="rbox">
+                <p class="rlabel">Treats (10% max)</p>
+                <p class="rvalue" id="outTreat">—</p>
+              </div>
+              <div class="rbox">
+                <p class="rlabel">Food per day</p>
+                <p class="rvalue" id="outGrams">—</p>
+              </div>
+              <div class="rbox">
+                <p class="rlabel">In cups</p>
+                <p class="rvalue" id="outCups">—</p>
+              </div>
+            </div>
+
+            <p class="result-treats" id="outTreatCount">Enter kcal per treat to see the count</p>
+            <p class="calc-hint" id="calcHint">Enter your dog's weight to see the numbers.</p>
+            <p class="result-meta">Weight used: <span id="outKg">—</span></p>
+
+            <details class="formula">
+              <summary>How this is calculated</summary>
+              <p>RER (resting energy) = 70 × body weight in kg<sup>0.75</sup>. MER (daily energy) = RER × the
+                life-stage factor. Treats are capped at 10% of MER, so meals get the other 90%. Food weight =
+                meal calories ÷ the calories per gram of your food. These are standard starting values used by
+                veterinary nutrition references (WSAVA / AAHA); your dog's real need depends on body condition,
+                so adjust with your vet.</p>
+            </details>
+
+            <p class="vet-note">Estimates for a healthy dog. Puppies, pregnant or nursing dogs, and dogs with
+              medical conditions need a plan from a vet.</p>
+          </div>
+
+          <aside class="promo promo-result">
+            <div class="promo-copy">
+              <p class="promo-eyebrow">Take the numbers to the kitchen</p>
+              <h3>Homemade Dog Treat &amp; Nutrition Safety Kit</h3>
+              <p>20 treat recipes with 5 ingredients or fewer, each with kcal per treat, storage life and a
+                portion tip — plus the printable 119-food chart and a weekly symptom log.</p>
+              <ul class="promo-list">
+                <li>22-page printable PDF (US Letter)</li>
+                <li>Offline calculator — same maths, no browser needed</li>
+                <li>Fridge sheet with poison-control numbers</li>
+              </ul>
+            </div>
+            <a class="btn-buy" href="https://1513327927271.gumroad.com/l/homemade-dog-treat-safety-kit"
+               target="_blank" rel="noopener">Get the kit — $16.99 →</a>
+            <p class="promo-fine">Instant download · PDF + HTML · Educational reference, not veterinary advice</p>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AD SLOT 1 (below the tool, above the reference) ================= -->
+  <div class="wrap">
+    <div class="ad-slot">
+      <!-- Paste your first AdSense <ins class="adsbygoogle"> unit inside this div.
+           Keep it inside .ad-slot: the reserved min-height keeps the page from
+           jumping when it loads, and the dashed frame disappears on its own once
+           the unit is there. Delete nothing else. -->
+    </div>
+  </div>
+  <!-- ================================================================================ -->
+
+  <section class="wrap section" id="quick-reference">
+    <h2>The 40 foods people search most</h2>
+    <p class="section-lede">The full list is 119 foods — use the search above for anything that isn't here.
+      This table is plain text, so it works even with JavaScript turned off.</p>
+    <div class="table-wrap">
+      <table class="quick">
+        <thead>
+          <tr><th scope="col">Food</th><th scope="col">Verdict</th><th scope="col">Why</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Grapes</td><td><span class="badge badge-toxic"><span class="dot"></span>TOXIC</span></td><td>Even a few grapes can cause sudden kidney failure. No safe amount is known — avoid raisins, currants and sultanas too.</td></tr>
+          <tr><td>Chocolate (milk, dark, baking)</td><td><span class="badge badge-toxic"><span class="dot"></span>TOXIC</span></td><td>Contains theobromine and caffeine; dark and baking chocolate are the most dangerous.</td></tr>
+          <tr><td>Xylitol (sugar-free sweetener)</td><td><span class="badge badge-toxic"><span class="dot"></span>TOXIC</span></td><td>Causes a rapid insulin release — low blood sugar, seizures and liver failure.</td></tr>
+          <tr><td>Onions</td><td><span class="badge badge-toxic"><span class="dot"></span>TOXIC</span></td><td>Allium family. Damages red blood cells and causes anemia — toxic fresh, cooked, dried or powdered.</td></tr>
+          <tr><td>Garlic</td><td><span class="badge badge-toxic"><span class="dot"></span>TOXIC</span></td><td>Allium family. Damages red blood cells and can cause anemia — toxic fresh, dried, powdered or cooked.</td></tr>
+          <tr><td>Raisins &amp; currants</td><td><span class="badge badge-toxic"><span class="dot"></span>TOXIC</span></td><td>Concentrated grapes — can cause kidney failure. Even a small handful is an emergency.</td></tr>
+          <tr><td>Macadamia nuts</td><td><span class="badge badge-toxic"><span class="dot"></span>TOXIC</span></td><td>Cause weakness, vomiting, tremors and overheating, usually within 12 hours.</td></tr>
+          <tr><td>Alcohol (beer, wine, spirits)</td><td><span class="badge badge-toxic"><span class="dot"></span>TOXIC</span></td><td>Ethanol causes vomiting, incoordination, low blood sugar, breathing trouble and coma.</td></tr>
+          <tr><td>Avocado</td><td><span class="badge badge-caution"><span class="dot"></span>CAUTION</span></td><td>Flesh is usually OK in tiny amounts but is very fatty; the pit is a choking/blockage risk and leaves/skin can upset the stomach.</td></tr>
+          <tr><td>Peanut butter (natural, xylitol-free)</td><td><span class="badge badge-safe"><span class="dot"></span>SAFE</span></td><td>Natural peanut butter with no xylitol, salt or sugar is a classic treat — in small amounts (high fat).</td></tr>
+          <tr><td>Apple slices (no seeds or core)</td><td><span class="badge badge-safe"><span class="dot"></span>SAFE</span></td><td>Crunchy fiber and vitamin C. Remove seeds, stem and core; cut thin slices to prevent choking.</td></tr>
+          <tr><td>Salmon (cooked)</td><td><span class="badge badge-safe"><span class="dot"></span>SAFE</span></td><td>Cooked, boneless salmon is rich in omega-3s; never raw.</td></tr>
+          <tr><td>Banana</td><td><span class="badge badge-safe"><span class="dot"></span>SAFE</span></td><td>Fiber and potassium. Small slices or mashed; keep portions small because of the sugar.</td></tr>
+          <tr><td>Carrots</td><td><span class="badge badge-safe"><span class="dot"></span>SAFE</span></td><td>Crunchy and low-calorie. Cut into small strips for small dogs; cook for a gentler option.</td></tr>
+          <tr><td>Cheese (small piece, plain)</td><td><span class="badge badge-caution"><span class="dot"></span>CAUTION</span></td><td>Small pieces of plain cheese are usually fine, but it is high in fat, salt and lactose — keep it occasional.</td></tr>
+          <tr><td>Milk</td><td><span class="badge badge-caution"><span class="dot"></span>CAUTION</span></td><td>Most dogs are lactose intolerant — milk can cause gas and diarrhea.</td></tr>
+          <tr><td>Blueberries</td><td><span class="badge badge-safe"><span class="dot"></span>SAFE</span></td><td>Antioxidants and fiber. Fresh or frozen; cut large berries in half for small dogs.</td></tr>
+          <tr><td>Strawberries</td><td><span class="badge badge-safe"><span class="dot"></span>SAFE</span></td><td>Antioxidants and vitamin C. Remove tops and slice; small amounts only.</td></tr>
+          <tr><td>Watermelon</td><td><span class="badge badge-safe"><span class="dot"></span>SAFE</span></td><td>Refreshing and low-calorie; remove rind and seeds, cut into small cubes.</td></tr>
+          <tr><td>Pineapple</td><td><span class="badge badge-safe"><span class="dot"></span>SAFE</span></td><td>Small pieces of fresh pineapple are fine; remove spikes and skin.</td></tr>
+          <tr><td>Cucumber</td><td><span class="badge badge-safe"><span class="dot"></span>SAFE</span></td><td>Hydrating and low-calorie; peel for sensitive stomachs and cut small.</td></tr>
+          <tr><td>Broccoli (cooked, small amounts)</td><td><span class="badge badge-safe"><span class="dot"></span>SAFE</span></td><td>Small steamed florets are fine; large amounts can cause gas and stomach upset.</td></tr>
+          <tr><td>Sweet potato (cooked)</td><td><span class="badge badge-safe"><span class="dot"></span>SAFE</span></td><td>Steamed, boiled or baked plain and mashed — a gentle, fiber-rich treat.</td></tr>
+          <tr><td>Pumpkin (plain puree)</td><td><span class="badge badge-safe"><span class="dot"></span>SAFE</span></td><td>Plain canned pumpkin is a great fiber source for digestion.</td></tr>
+          <tr><td>Rice (cooked, plain)</td><td><span class="badge badge-safe"><span class="dot"></span>SAFE</span></td><td>Plain white or brown rice is gentle on the stomach and a great base for bland meals.</td></tr>
+          <tr><td>Egg (cooked, plain)</td><td><span class="badge badge-safe"><span class="dot"></span>SAFE</span></td><td>Scrambled or hard-boiled egg with no seasoning is a protein-packed treat.</td></tr>
+          <tr><td>Chicken (cooked, plain)</td><td><span class="badge badge-safe"><span class="dot"></span>SAFE</span></td><td>Lean protein. Boil or bake plain, remove skin and bones, and cut into bite-size pieces.</td></tr>
+          <tr><td>Beef (cooked, plain, lean)</td><td><span class="badge badge-safe"><span class="dot"></span>SAFE</span></td><td>Plain cooked lean beef with no seasoning, onion or garlic.</td></tr>
+          <tr><td>Turkey (cooked, plain)</td><td><span class="badge badge-safe"><span class="dot"></span>SAFE</span></td><td>Lean protein — make sure there is no onion, garlic, stuffing, skin or seasoning.</td></tr>
+          <tr><td>Tuna (canned in water)</td><td><span class="badge badge-caution"><span class="dot"></span>CAUTION</span></td><td>Small amounts of plain tuna in water are fine, but limit due to mercury; skip oil-packed or seasoned tuna.</td></tr>
+          <tr><td>Bones (cooked)</td><td><span class="badge badge-toxic"><span class="dot"></span>TOXIC</span></td><td>Cooked bones splinter easily and can pierce the mouth, throat, stomach or intestines.</td></tr>
+          <tr><td>Bread dough (raw, yeast)</td><td><span class="badge badge-toxic"><span class="dot"></span>TOXIC</span></td><td>Rising dough expands in the stomach and ferments into alcohol — can cause bloat, pain and ethanol poisoning.</td></tr>
+          <tr><td>Caffeine (coffee, tea, soda, energy drinks)</td><td><span class="badge badge-toxic"><span class="dot"></span>TOXIC</span></td><td>A stimulant that causes restlessness, racing heart, vomiting, tremors and seizures.</td></tr>
+          <tr><td>Salt (excess)</td><td><span class="badge badge-toxic"><span class="dot"></span>TOXIC</span></td><td>Large amounts cause sodium poisoning (vomiting, tremors, seizures).</td></tr>
+          <tr><td>Nuts (mixed, roasted or salted)</td><td><span class="badge badge-caution"><span class="dot"></span>CAUTION</span></td><td>High in fat, salt and choking risk. Never feed macadamia nuts (toxic).</td></tr>
+          <tr><td>Peanuts (unsalted, roasted)</td><td><span class="badge badge-caution"><span class="dot"></span>CAUTION</span></td><td>Not toxic like macadamia, but high in fat and a choking risk.</td></tr>
+          <tr><td>Tomatoes (ripe, small amounts)</td><td><span class="badge badge-caution"><span class="dot"></span>CAUTION</span></td><td>Ripe tomato flesh in small amounts is OK; green parts and leaves contain solanine and are toxic.</td></tr>
+          <tr><td>Potato (raw) &amp; green skin</td><td><span class="badge badge-toxic"><span class="dot"></span>TOXIC</span></td><td>Raw potato, green skin and sprouts contain solanine — can cause vomiting, diarrhea and neurological signs.</td></tr>
+          <tr><td>Cherries</td><td><span class="badge badge-caution"><span class="dot"></span>CAUTION</span></td><td>Flesh is OK in small amounts, but pits and stems are toxic and a choking hazard.</td></tr>
+          <tr><td>Ice cream</td><td><span class="badge badge-caution"><span class="dot"></span>CAUTION</span></td><td>High sugar and fat; many contain chocolate, xylitol or dairy.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap section" id="faq">
+    <h2>Questions people ask at 11pm</h2>
+
+    <details class="faq" open>
+      <summary>Can my dog eat grapes?</summary>
+      <p>No. Grapes, raisins, currants and sultanas can cause sudden kidney failure in dogs, and no safe amount
+        is known — even one grape has harmed some dogs. Call your vet or an animal poison control centre straight
+        away instead of waiting for symptoms.</p>
+    </details>
+
+    <details class="faq">
+      <summary>How much chocolate is dangerous for a dog?</summary>
+      <p>Any amount is worth a phone call. Chocolate contains theobromine and caffeine; dark chocolate and baking
+        chocolate are the most dangerous because they are the most concentrated. Signs include vomiting,
+        restlessness, a racing heart, tremors and seizures, usually 6 to 12 hours after eating.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Is peanut butter safe for dogs?</summary>
+      <p>Yes, if it is natural peanut butter with no xylitol (also sold as birch sugar), no salt and no added
+        sugar. Xylitol causes low blood sugar, seizures and liver failure, so read the label every time —
+        recipes change.</p>
+    </details>
+
+    <details class="faq">
+      <summary>How many calories should my dog eat a day?</summary>
+      <p>Start with the resting energy requirement (RER = 70 × body weight in kg<sup>0.75</sup>), then multiply by
+        a life-stage factor: about 1.6 for a neutered adult, 1.8 for an intact adult, 2.0 for an active adult,
+        1.4 for a senior or low-activity dog, and 3.0 or 2.0 for a puppy. That gives daily calories (MER). The
+        calculator on this page does the maths in lb or kg.</p>
+    </details>
+
+    <details class="faq">
+      <summary>How much food is that in grams or cups?</summary>
+      <p>Divide 90% of the daily calories by the calories in your dog's food. At 360 kcal per 100 g, a 10 kg
+        neutered dog needs about 567 kcal from meals, which is about 157 g of food a day. Kibble weight per cup
+        varies by brand, so weigh one cup once with a kitchen scale.</p>
+    </details>
+
+    <details class="faq">
+      <summary>How many treats can my dog have a day?</summary>
+      <p>No more than 10% of daily calories. For a 10 kg neutered dog that is about 63 kcal — roughly two or three
+        small treats, depending on the treat. Count every chew, training reward and table scrap.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Which foods are toxic to dogs?</summary>
+      <p>The most dangerous everyday foods are grapes and raisins, chocolate, xylitol (sugar-free gum, candy and
+        some peanut butters), onions, garlic, leeks and chives, macadamia nuts, alcohol, caffeine, raw bread
+        dough, wild mushrooms, moldy food and rhubarb. Cooked bones, raw potato and green skin, and too much salt
+        are dangerous too.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Is this veterinary advice?</summary>
+      <p>No. This is an educational reference. Every dog is different, so ask your vet before changing your dog's
+        diet — especially for puppies, senior dogs, pregnant or nursing dogs, and dogs with allergies or medical
+        conditions. If you think your dog ate something toxic, contact your vet or an animal poison control
+        centre immediately.</p>
+    </details>
+  </section>
+
+  <!-- ================= AD SLOT 2 (after the FAQ) ================= -->
+  <div class="wrap">
+    <div class="ad-slot">
+      <!-- Paste your second AdSense <ins class="adsbygoogle"> unit inside this div. -->
+    </div>
+  </div>
+  <!-- ============================================================= -->
+
+  <section class="wrap section emergency" id="emergency">
+    <h2>If your dog has already eaten something</h2>
+    <ol class="steps">
+      <li><strong>Call before you wait for symptoms.</strong> Poison control can tell you whether the amount your
+        dog ate is dangerous, and treatment started early is far more effective.</li>
+      <li><strong>Have three things ready:</strong> what it ate, how much, and when — plus your dog's weight.</li>
+      <li><strong>Do not induce vomiting</strong> unless a vet or poison control tells you to. It is harmful with
+        some substances, such as sharp objects or petroleum products.</li>
+      <li><strong>Go straight to an emergency vet</strong> if your dog is having a seizure, struggling to breathe,
+        has collapsed, or has a painfully swollen belly.</li>
+    </ol>
+    <div class="phone-row">
+      <div class="phone">
+        <p class="phone-name">ASPCA Animal Poison Control Center (US)</p>
+        <p class="phone-num">(888) 426-4435</p>
+        <p class="phone-fine">24 hours · a consultation fee may apply</p>
+      </div>
+      <div class="phone">
+        <p class="phone-name">Pet Poison Helpline (US &amp; Canada)</p>
+        <p class="phone-num">(855) 764-7661</p>
+        <p class="phone-fine">24 hours · a consultation fee may apply</p>
+      </div>
+      <div class="phone">
+        <p class="phone-name">Outside North America</p>
+        <p class="phone-num">Your vet, or your local poison centre</p>
+        <p class="phone-fine">Keep the number on your fridge before you need it</p>
+      </div>
+    </div>
+    <p class="fine">This tool is an educational reference, not veterinary medical advice, and it is not affiliated
+      with the ASPCA, the Pet Poison Helpline, the AKC, the Merck Veterinary Manual or any food brand. Food
+      tolerance varies with breed, size, age and health. When in doubt, ask your vet.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div>
+      <p class="foot-brand">🐶 Can My Dog Eat This?</p>
+      <p class="foot-note">A free tool from Pickleio. 119 foods, checked against ASPCA APCC, Pet Poison Helpline,
+        Merck Veterinary Manual and FDA guidance. No accounts, no tracking, no cookies.</p>
+    </div>
+    <div class="foot-links">
+      <a href="#tool">Food checker</a>
+      <a href="#quick-reference">Quick reference</a>
+      <a href="#faq">FAQ</a>
+      <a href="#emergency">Emergency</a>
+      <a href="https://1513327927271.gumroad.com/l/homemade-dog-treat-safety-kit" target="_blank" rel="noopener">Printable kit</a>
+    </div>
+  </div>
+  <p class="wrap foot-fine">Educational reference only — not veterinary advice. © 2026 Pickleio.</p>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
