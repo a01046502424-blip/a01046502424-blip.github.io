@@ -26,3 +26,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://a01046502424-blip.github.io/marvel-express/sitemap.xml
+Sitemap: https://a01046502424-blip.github.io/sitemap.xml
