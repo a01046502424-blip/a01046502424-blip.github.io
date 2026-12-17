@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>부모님 지원금 수첩</title>
+<title>지원금 수첩 · 조건별 지원금 필터 · 환급금 체크리스트</title>
+<meta name="description" content="부모님 지원금 수첩과 조건별 지원금 필터(연령·주거·가구·소득), 놓치기 쉬운 환급금 10종 체크리스트를 한 곳에 담은 무료 안내 도구. 2026년 12월 18일 확인 기준.">
 <style>
 :root{
   color-scheme:light dark;
@@ -356,21 +357,194 @@ dd a{text-decoration:underline;text-underline-offset:2px}
 .notice p+p{margin-top:7px}
 .notice .strong{font-size:16.5px;font-weight:800;color:var(--ink)}
 </style>
+<style id="welfare-v2-style">.bf-app{
+  --bf-navy:#1B3A5B; --bf-navy-2:#2C5A87; --bf-navy-soft:#EAF1F8; --bf-navy-border:#CFE0EF;
+  --bf-orange:#FFB020; --bf-orange-dark:#B45309; --bf-orange-soft:#FFF4DC;
+  --bf-bg:#F4F6F9; --bf-card:#FFFFFF; --bf-text:#1F2937; --bf-text-strong:#102A43; --bf-muted:#6B7280;
+  --bf-border:#E3E9F0; --bf-border-strong:#D2DBE5;
+  --bf-green:#15803D; --bf-green-soft:#E7F6EC; --bf-red:#DC2626; --bf-red-soft:#FDECEC;
+  --bf-gray-soft:#EEF1F4; --bf-radius:16px;
+  --bf-shadow:0 1px 2px rgba(16,24,40,.05), 0 6px 18px rgba(16,24,40,.04);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+.bf-app{
+  color-scheme:light;
+  margin:0 auto; max-width:760px; padding:6px 14px 34px;
+  background:var(--bf-bg); color:var(--bf-text); border-radius:20px;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;
+  font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  word-break:keep-all; overflow-wrap:anywhere;
+}
+.bf-app h1,.bf-app h2,.bf-app h3{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;letter-spacing:-.01em;}
+button,input{font-family:inherit}
+
+/* common */
+.bf-card{background:var(--bf-card); border:1px solid var(--bf-border); border-radius:var(--bf-radius); padding:16px; margin-bottom:14px; box-shadow:var(--bf-shadow);}
+.section-title{display:flex; align-items:center; gap:8px; margin:0 0 4px; font-size:17px; font-weight:800; color:var(--bf-text-strong); letter-spacing:-.01em; line-height:1.35;}
+.section-title .ico{font-size:19px; flex:0 0 auto;}
+.section-desc{margin:0 0 12px; font-size:13px; color:var(--bf-muted); line-height:1.55;}
+.btn-ghost{appearance:none; -webkit-appearance:none; font-size:12.5px; font-weight:700; color:#59697C; background:#F4F7FA; border:1px solid var(--bf-border-strong); border-radius:10px; padding:8px 12px; cursor:pointer; min-height:36px;}
+.btn-ghost:hover{background:#EAF1F8;}
+.btn-ghost:focus-visible{outline:2px solid var(--bf-navy-2); outline-offset:2px;}
+.btn-danger{appearance:none; -webkit-appearance:none; font-size:12.5px; font-weight:800; color:#fff; background:var(--bf-red); border:none; border-radius:10px; padding:8px 12px; cursor:pointer; min-height:36px;}
+.btn-plain{appearance:none; -webkit-appearance:none; font-size:12.5px; font-weight:700; color:#4B5B6E; background:#fff; border:1px solid var(--bf-border-strong); border-radius:10px; padding:8px 12px; cursor:pointer; min-height:36px;}
+.link-btn{display:inline-flex; align-items:center; gap:4px; font-size:12.5px; font-weight:700; color:var(--bf-navy); text-decoration:none; border:1px solid var(--bf-navy-border); background:var(--bf-navy-soft); padding:8px 12px; border-radius:10px; min-height:36px; line-height:1.3;}
+.link-btn:hover{background:#DCE9F5;}
+.link-btn:focus-visible{outline:2px solid var(--bf-navy-2); outline-offset:2px;}
+
+/* ============ module 1: benefit filter ============ */
+.filter-card{padding-bottom:12px;}
+.filter-group{padding:11px 0 12px; border-top:1px dashed var(--bf-border-strong);}
+.filter-group:first-child{border-top:0; padding-top:2px;}
+.filter-group:last-child{padding-bottom:2px;}
+.filter-label{display:flex; align-items:center; gap:6px; margin:0 0 8px; font-size:13px; font-weight:800; color:#33475E;}
+.fnum{display:inline-flex; align-items:center; justify-content:center; width:19px; height:19px; border-radius:50%; background:var(--bf-navy-soft); color:var(--bf-navy); font-size:11px; font-weight:800; flex:0 0 auto;}
+.fchips{display:flex; flex-wrap:wrap; gap:7px;}
+.fchip{
+  appearance:none; -webkit-appearance:none; border:1.5px solid var(--bf-border-strong); background:#fff; color:#4B5B6E;
+  border-radius:999px; padding:8px 13px; font-size:13px; font-weight:700; cursor:pointer; min-height:38px; line-height:1.2;
+  transition:background .15s, border-color .15s, color .15s, box-shadow .15s;
+}
+.fchip:hover{background:#F1F6FB; border-color:#B9CCE0;}
+.fchip[aria-pressed="true"]{background:var(--bf-navy); border-color:var(--bf-navy); color:#fff; box-shadow:0 3px 10px rgba(27,58,91,.22);}
+.fchip[aria-pressed="true"]::before{content:"✓"; margin-right:4px; font-weight:800;}
+.fchip:focus-visible{outline:2px solid var(--bf-navy-2); outline-offset:2px;}
+.filter-foot{display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:12px; padding-top:11px; border-top:1px solid var(--bf-border);}
+.filter-hint{margin:0; font-size:11.5px; color:var(--bf-muted); line-height:1.45;}
+
+.result-head{display:flex; flex-direction:column; gap:2px; margin:4px 4px 10px;}
+.result-title{margin:0; font-size:18px; font-weight:800; color:var(--bf-text-strong); letter-spacing:-.01em; line-height:1.35;}
+.result-title strong{color:var(--bf-navy); font-size:21px; padding:0 1px;}
+.result-sub{margin:0; font-size:12.5px; color:#5B7388; line-height:1.5;}
+
+.benefit-list{display:block;}
+.benefit-card{background:#fff; border:1px solid var(--bf-border); border-left:5px solid var(--bf-navy); border-radius:15px; padding:14px 14px 12px; margin-bottom:12px; box-shadow:var(--bf-shadow);}
+.benefit-card.is-open{border-left-color:#2E9E6B;}
+.benefit-card.is-soon{border-left-color:var(--bf-orange);}
+.benefit-card.is-var{border-left-color:var(--bf-navy-2);}
+.bc-head{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:6px 8px;}
+.bc-name{margin:0; font-size:16.5px; font-weight:800; color:var(--bf-text-strong); line-height:1.35; letter-spacing:-.01em;}
+.bc-org{margin:2px 0 0; font-size:12px; color:var(--bf-muted); font-weight:600;}
+.status-chip{flex:0 0 auto; font-size:11px; font-weight:800; padding:4px 8px; border-radius:999px; line-height:1.3;}
+.status-open{background:var(--bf-green-soft); color:var(--bf-green);}
+.status-soon{background:var(--bf-orange-soft); color:var(--bf-orange-dark);}
+.status-var{background:var(--bf-navy-soft); color:var(--bf-navy);}
+.bc-amount{margin:10px 0 0; font-size:19px; font-weight:800; color:var(--bf-navy); letter-spacing:-.01em; line-height:1.3;}
+.bc-amount small{display:block; font-size:12px; font-weight:600; color:#5B7388; margin-top:2px; letter-spacing:0; line-height:1.45;}
+.bc-conds{list-style:none; margin:10px 0 0; padding:0; display:grid; gap:5px;}
+.bc-conds li{position:relative; padding-left:12px; font-size:13px; color:#3B4A5C; line-height:1.5;}
+.bc-conds li::before{content:""; position:absolute; left:0; top:7px; width:4px; height:4px; border-radius:50%; background:#9FB2C5;}
+.bc-check{margin:10px 0 0; padding:9px 11px; border-radius:10px; background:#FFF7E6; border:1px solid #F5D9A8; font-size:12.5px; color:#6B4A12; line-height:1.55;}
+.bc-check b{display:block; font-size:11.5px; letter-spacing:.02em; color:#8A4B00; margin-bottom:2px;}
+.bc-check span{display:block;}
+.bc-foot{margin-top:10px; display:flex; justify-content:flex-end;}
+
+.empty-state{margin:0 0 14px; padding:18px 16px; border-radius:14px; border:1px dashed var(--bf-border-strong); background:#fff; text-align:center;}
+.empty-state p{margin:0 0 10px; font-size:13.5px; color:#5B6B7E; line-height:1.55;}
+
+.notice-list{list-style:none; margin:8px 0 0; padding:0; display:grid; gap:7px;}
+.notice-list li{position:relative; padding-left:12px; font-size:12.5px; color:#3B4A5C; line-height:1.55;}
+.notice-list li::before{content:""; position:absolute; left:0; top:7px; width:4px; height:4px; border-radius:50%; background:#9FB2C5;}
+.notice-list b{color:var(--bf-text-strong);}
+.data-note{margin:10px 0 0; font-size:11.5px; color:#6B8095; line-height:1.55;}
+
+/* ============ module 2: refund checklist ============ */
+.progress-wrap{margin-top:12px;}
+.progress-head{display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:6px; font-size:12.5px; color:var(--bf-muted);}
+.progress-head strong{color:var(--bf-text-strong); font-size:13px; font-weight:800;}
+.progress-bar{height:10px; background:#E4EAF1; border-radius:999px; overflow:hidden;}
+.progress-fill{height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,#15803D,#3FAE6E); transition:width .25s ease;}
+.reset-row{margin-top:12px; display:flex; align-items:center; flex-wrap:wrap; gap:8px;}
+.reset-confirm{display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; color:#7A2E2E; background:var(--bf-red-soft); padding:5px 6px 5px 12px; border-radius:10px; flex-wrap:wrap;}
+.complete-msg{margin:12px 0 0; padding:10px 12px; border-radius:10px; background:var(--bf-green-soft); border:1px solid #9AD3AE; color:#14532D; font-size:13px; font-weight:700; line-height:1.5;}
+.order-tip{margin:10px 0 0; font-size:12.5px; color:#4B5B6E; line-height:1.55; background:#F6F9FC; border:1px solid var(--bf-border); border-radius:10px; padding:9px 11px;}
+.order-tip b{color:var(--bf-navy);}
+
+.refund-list{display:grid; gap:12px; margin-bottom:14px;}
+.refund-item{background:#fff; border:1px solid var(--bf-border); border-radius:15px; padding:14px; box-shadow:var(--bf-shadow); transition:background .15s, border-color .15s;}
+.refund-item.done{border-color:#9AD3AE; background:#F5FBF7;}
+.refund-top{display:flex; align-items:flex-start; justify-content:space-between; gap:8px;}
+.refund-check-label{display:flex; align-items:flex-start; gap:10px; cursor:pointer; flex:1; min-width:0;}
+.refund-checkbox{position:absolute; opacity:0; width:1px; height:1px; margin:0;}
+.refund-box{position:relative; flex:0 0 auto; width:24px; height:24px; border-radius:8px; border:2px solid #B9C7D6; background:#fff; margin-top:1px; transition:background .15s, border-color .15s;}
+.refund-checkbox:checked + .refund-box{background:var(--bf-green); border-color:var(--bf-green);}
+.refund-checkbox:checked + .refund-box::after{content:""; position:absolute; left:6px; top:2px; width:6px; height:12px; border:solid #fff; border-width:0 2.5px 2.5px 0; transform:rotate(45deg);}
+.refund-checkbox:focus-visible + .refund-box{outline:2px solid var(--bf-navy-2); outline-offset:2px;}
+.refund-title{font-size:15.5px; font-weight:800; color:var(--bf-text-strong); line-height:1.4;}
+.refund-num{display:inline-block; min-width:22px; color:var(--bf-navy-2); font-weight:800; font-size:13px;}
+.refund-badge{flex:0 0 auto; font-size:11px; font-weight:800; color:#8A4B00; background:var(--bf-orange-soft); border-radius:999px; padding:4px 8px; white-space:nowrap;}
+.refund-org{margin:4px 0 0 34px; font-size:12px; color:var(--bf-muted); font-weight:600;}
+.refund-where{margin:9px 0 0; font-size:13px; line-height:1.55; color:#243B53; background:var(--bf-navy-soft); border:1px solid var(--bf-navy-border); border-radius:10px; padding:8px 10px;}
+.refund-where b{display:block; font-size:11.5px; color:var(--bf-navy); margin-bottom:1px; letter-spacing:.01em;}
+.refund-guide{margin:7px 0 0; font-size:13px; color:#3B4A5C; line-height:1.55;}
+.refund-tip{margin:7px 0 0; font-size:12.5px; color:#6B4A12; line-height:1.55;}
+.refund-tip b{color:#8A4B00;}
+.refund-foot{margin-top:10px; display:flex; justify-content:flex-end;}
+
+/* footer */
+.site-footer{margin-top:6px; padding:0 6px; color:#7A8898; font-size:11.5px; line-height:1.6;}
+.site-footer p{margin:0 0 4px;}
+.footer-meta{color:#93A0AE;}
+
+noscript{display:block; margin:12px 0; padding:12px;}
+.noscript-box{background:var(--bf-orange-soft); border:1px solid #F5D9A8; color:#6B4A12; border-radius:12px; padding:12px 14px; font-size:13px; line-height:1.55;}
+
+@media (min-width:640px){
+  .benefit-card{padding:16px 16px 14px;}
+  .bc-amount{font-size:21px;}
+  .refund-item{padding:16px;}
+}
+
+/* ============ shared 3-tab bar (merged) ============ */
+.wf-tabs{
+  position:sticky; top:0; z-index:50;
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px;
+  margin:0 6px 4px; padding:8px 4px 9px;
+  background:var(--paper);
+  border-bottom:1px solid var(--line-soft);
+  box-shadow:0 2px 10px rgba(10,46,29,.07);
+  border-radius:0 0 16px 16px;
+}
+.wf-tab{
+  appearance:none; -webkit-appearance:none; min-width:0; min-height:48px;
+  display:flex; align-items:center; justify-content:center; gap:5px;
+  padding:7px 4px; border:2px solid var(--line); border-radius:12px;
+  background:var(--paper2); color:var(--ink);
+  font-family:inherit; font-size:clamp(12.5px,3.5vw,14.5px); font-weight:800; line-height:1.2;
+  cursor:pointer; -webkit-tap-highlight-color:transparent;
+}
+.wf-tab-ico{font-size:16px; line-height:1}
+.wf-tab.active{background:var(--accent); border-color:var(--accent-deep); color:var(--on-accent); box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.30);}
+.wf-tab:focus-visible{outline:2px solid var(--accent-deep); outline-offset:2px;}
+.wf-tab:active{transform:translateY(1px)}
+@media (prefers-reduced-motion:reduce){.wf-tab:active{transform:none}}
+.wf-panel[hidden],.tab-panel[hidden]{display:none !important}
+@media (max-width:360px){.wf-tab{font-size:12px; gap:3px}.wf-tab-ico{font-size:14px}}
+
+</style>
 </head>
 <body>
 <div class="shell">
 
   <header class="cover">
     <div class="cover-text">
-      <p class="kicker">2026년 12월 16일 · 공식 원문 확인</p>
-      <h1>부모님 지원금 수첩</h1>
-      <p class="cover-sub">조건 세 가지만 고르시면, 지금 받으실 수 있는 것만 추려서 보여 드립니다.</p>
+      <p class="kicker">2026년 12월 18일 · 공식 원문 확인</p>
+      <h1>지원금 수첩</h1>
+      <p class="cover-sub">부모님 지원금 수첩 · 조건별 지원금 필터 · 놓치기 쉬운 환급금 체크리스트를 한 곳에서 확인하세요.</p>
     </div>
     <div class="seal" aria-hidden="true">
       <span>12·31</span><b id="sealDay">D-15</b><span>마감</span>
     </div>
   </header>
 
+  <nav class="wf-tabs" role="tablist" aria-label="지원금 수첩 메뉴">
+    <button type="button" class="wf-tab active" id="tab-notebook" role="tab" aria-selected="true" aria-controls="panel-notebook" data-tab="notebook" tabindex="0"><span class="wf-tab-ico" aria-hidden="true">📒</span><span>부모님 수첩</span></button>
+    <button type="button" class="wf-tab" id="tab-filter" role="tab" aria-selected="false" aria-controls="panel-filter" data-tab="filter" tabindex="-1"><span class="wf-tab-ico" aria-hidden="true">🔍</span><span>지원금 필터</span></button>
+    <button type="button" class="wf-tab" id="tab-refund" role="tab" aria-selected="false" aria-controls="panel-refund" data-tab="refund" tabindex="-1"><span class="wf-tab-ico" aria-hidden="true">💸</span><span>환급금 체크</span></button>
+  </nav>
+
+  <div class="wf-panel" id="panel-notebook" role="tabpanel" aria-labelledby="tab-notebook">
   <main class="layout">
 
     <section class="panel" aria-label="내 조건 고르기">
@@ -462,6 +636,82 @@ dd a{text-decoration:underline;text-underline-offset:2px}
       <p>기준일 2026년 12월 16일. 예산 소진이나 조례 개정으로 조건이 바뀔 수 있으니, 신청 전에 기관에 한 번 더 확인하세요. 자격 판정과 접수는 해당 기관이 합니다.</p>
     </div>
   </footer>
+  </div><!-- /panel-notebook -->
+
+  <div class="bf-app" id="bf-app">
+    <noscript><div class="noscript-box">지원금 필터와 환급금 체크리스트는 브라우저에서 계산하므로 JavaScript가 필요합니다. 브라우저 설정에서 JavaScript를 켠 뒤 다시 열어 주세요.</div></noscript>
+
+<section class="tab-panel" id="panel-filter" data-panel="filter" role="tabpanel" aria-labelledby="tab-filter">
+      <div class="bf-card filter-card">
+        <h2 class="section-title"><span class="ico" aria-hidden="true">🔍</span> 조건별 지원금 1분 필터</h2>
+        <p class="section-desc">내 상황에 맞는 버튼을 누르세요. 누를 때마다 맞는 지원금 카드만 바로 추려집니다. (각 줄에서 하나씩 선택 · 다시 누르면 해제)</p>
+        <div id="filterGroups"></div>
+        <div class="filter-foot">
+          <button type="button" class="btn-ghost" id="filterReset">조건 초기화</button>
+          <p class="filter-hint">고른 조건이 하나도 없으면 전체 지원금을 보여줘요.</p>
+        </div>
+      </div>
+
+      <div class="result-head">
+        <h2 class="result-title" id="resultCount">조건에 맞는 지원금 <strong>14</strong>개</h2>
+        <p class="result-sub" id="resultSub">조건을 고르면 해당하는 지원금만 골라 드립니다.</p>
+      </div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <p>고른 조건에 모두 맞는 지원금이 없습니다. 조건을 하나씩 풀어 보세요.</p>
+        <button type="button" class="btn-ghost" id="emptyReset">조건 초기화</button>
+      </div>
+
+      <div class="benefit-list" id="benefitList"></div>
+
+      <div class="bf-card">
+        <h2 class="section-title"><span class="ico" aria-hidden="true">⚠️</span> 신청 전 꼭 확인하세요</h2>
+        <ul class="notice-list">
+          <li><b>금액은 2026년 12월 18일 확인 기준</b>입니다. 소득 기준·금리·모집 일정은 매년 바뀌므로 신청 전 해당 기관 공고문을 다시 확인하세요.</li>
+          <li><b>제도마다 신청 창구가 다릅니다.</b> 정부24·복지로·주택도시기금·고용24·국세청 홈택스·지자체 포털 중 카드에 적힌 공식 기관에서 신청하세요.</li>
+          <li><b>모집 기간을 놓치면 그해에는 받을 수 없습니다.</b> 청년월세·지자체 이사비·근로·자녀장려금·에너지바우처는 접수 기간을 확인하세요.</li>
+          <li><b>2027년 개편 사항은 국회 통과·정부안 단계</b>인 항목이 있습니다. 카드에 그렇게 표시했으니 시행 전 공고를 확인하세요.</li>
+          <li><b>수수료를 요구하는 업체는 공식 창구가 아닙니다.</b> 지원금·환급금 조회와 신청은 모두 무료입니다.</li>
+        </ul>
+        <p class="data-note">기준일 2026.12.18. 정보 제공용이며 법률·세무 자문이 아닙니다.</p>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="panel-refund" data-panel="refund" role="tabpanel" aria-labelledby="tab-refund" hidden>
+      <div class="bf-card">
+        <h2 class="section-title"><span class="ico" aria-hidden="true">💸</span> 놓치기 쉬운 환급금 체크리스트</h2>
+        <p class="section-desc">수수료 없이 공식 경로로 직접 챙기는 대표 환급금 10종입니다. 확인한 항목을 체크하면 이 브라우저에 저장됩니다.</p>
+        <div class="progress-wrap">
+          <div class="progress-head">
+            <span id="refundProgressText">0 / 10개 확인 완료 · 0%</span>
+            <strong id="refundProgressPct">0%</strong>
+          </div>
+          <div class="progress-bar" id="refundProgressBar" role="progressbar" aria-label="환급금 체크리스트 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-fill" id="refundProgressFill"></div>
+          </div>
+        </div>
+        <div class="reset-row">
+          <button type="button" class="btn-ghost" id="refundResetBtn">체크 모두 지우기</button>
+          <span class="reset-confirm" id="refundResetConfirm" hidden>정말 지울까요? <button type="button" class="btn-danger" id="refundResetYes">지우기</button><button type="button" class="btn-plain" id="refundResetNo">취소</button></span>
+        </div>
+        <p class="complete-msg" id="refundComplete" hidden>10개 모두 확인했어요! 찾은 환급금은 본인 명의 계좌로 받고, 내년에도 한 번 더 조회해 보세요.</p>
+        <p class="order-tip"><b>1분 순서:</b> 정부24 미환급금 통합조회 → 카드포인트 → 숨은 보험금 → 휴면예금·잠자는 계좌 → 통신비 미환급금. 본인인증만 되면 각 1~2분이면 끝납니다.</p>
+      </div>
+
+      <div class="refund-list" id="refundList"></div>
+
+      <div class="bf-card">
+        <h2 class="section-title"><span class="ico" aria-hidden="true">🛡️</span> 안전하게 확인하는 법</h2>
+        <ul class="notice-list">
+          <li><b>문자로 온 링크는 누르지 마세요.</b> 환급금 안내 문자에 인터넷 주소가 있으면 사칭일 수 있습니다. 공식 사이트·앱에 직접 들어가 조회하세요.</li>
+          <li><b>조회·신청은 모두 무료입니다.</b> 수수료를 요구하거나 주민등록번호를 전화로 묻는 곳은 공식 기관이 아닙니다.</li>
+          <li><b>환급금은 본인 명의 계좌로만 받습니다.</b> 가족·타인 명의 계좌로 받으려면 해당 기관에 별도 서류를 내야 합니다.</li>
+          <li><b>기한이 있습니다.</b> 국세·지방세 환급금과 카드포인트는 보통 5년, 건강보험 환급금은 3년 등 기한이 지나면 잃을 수 있습니다.</li>
+        </ul>
+        <p class="data-note">기준일 2026.12.18. 기관 사정에 따라 메뉴 이름·이용 시간이 바뀔 수 있으니 조회 전 공식 안내를 확인하세요.</p>
+      </div>
+    </section>
+  </div><!-- /bf-app -->
 
 </div>
 
@@ -940,6 +1190,730 @@ dd a{text-decoration:underline;text-underline-offset:2px}
   syncButtons();
   render();
 
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+   * 1. 필터 정의 — key 4개는 BRIEF의 ①연령 ②주거 ③가구 ④소득·상황
+   * ------------------------------------------------------------------ */
+  var FILTERS = [
+    { key: 'age', mark: '①', label: '연령', options: [
+      { value: 'youth', label: '청년 19~34세' },
+      { value: 'mid', label: '중장년 35~64세' },
+      { value: 'senior', label: '65세 이상' }
+    ]},
+    { key: 'housing', mark: '②', label: '주거', options: [
+      { value: 'monthly', label: '월세' },
+      { value: 'jeonse', label: '전세' },
+      { value: 'own', label: '자가' }
+    ]},
+    { key: 'household', mark: '③', label: '가구', options: [
+      { value: 'single', label: '1인' },
+      { value: 'couple', label: '신혼·부부' },
+      { value: 'family', label: '자녀·신생아' }
+    ]},
+    { key: 'income', mark: '④', label: '소득·상황', options: [
+      { value: 'worker', label: '직장인·사업자' },
+      { value: 'jobseeker', label: '구직·프리랜서' },
+      { value: 'lowincome', label: '저소득·기초수급 참고' }
+    ]}
+  ];
+  var DIMS = ['age', 'housing', 'household', 'income'];
+  var OPTION_LABELS = {};
+  FILTERS.forEach(function (g) {
+    OPTION_LABELS[g.key] = {};
+    g.options.forEach(function (o) { OPTION_LABELS[g.key][o.value] = o.label; });
+  });
+
+  /* ------------------------------------------------------------------
+   * 2. 지원금 데이터 (2026.12.18 확인 기준)
+   *    tags: 필터 값 배열. 4개 차원 모두 가져야 함.
+   * ------------------------------------------------------------------ */
+  var TONE_CLASS = { open: 'status-open', soon: 'status-soon', var: 'status-var' };
+
+  var BENEFITS = [
+    {
+      id: 'youth-monthly',
+      name: '청년월세 지원사업',
+      org: '국토교통부 · 복지로 / 행정복지센터',
+      tone: 'soon',
+      status: '2026년 접수 마감 · 2027년 예정',
+      amount: '월 최대 20만원 × 최대 24개월',
+      amountSub: '생애 1회 · 총 480만원',
+      conditions: [
+        '만 19~34세(2026년 1991~2007년생), 부모와 따로 사는 무주택 청년',
+        '청년가구 중위소득 60% 이하(2026년 1인 월 1,538,543원) · 원가구 100% 이하(월 2,564,238원)',
+        '임차보증금 5천만원 + 월세 60만원 이하 (월세가 60만원을 넘어도 환산해 합쳐 70만원 이하면 가능)'
+      ],
+      checkpoints: [
+        '2026년 신규 접수(3.30~5.29)는 마감 — 2027년 모집(3월 예정, 정부안)은 복지로 공지사항에서 확인',
+        '최근 3개월 월세 이체 내역·확정일자 계약서 준비, 주거급여 수급자는 월차임분 차감'
+      ],
+      link: { label: '복지로 공지사항 확인', url: 'https://www.bokjiro.go.kr' },
+      tags: { age: ['youth'], housing: ['monthly'], household: ['single'], income: ['worker', 'jobseeker', 'lowincome'] }
+    },
+    {
+      id: 'beotimmok',
+      name: '버팀목 전세자금대출',
+      org: '주택도시기금 (국토교통부)',
+      tone: 'open',
+      status: '연중 상시',
+      amount: '최대 1억 2,000만원',
+      amountSub: '청년전용 1.5억 · 신혼전용 2.5억 · 연 2.5~3.5%(청년 2.2~3.3%)',
+      conditions: [
+        '무주택 세대주, 부부합산 연소득 5천만원 이하(신혼 7,500만원 이하)',
+        '수도권 최대 1.2억원(그 외 8천만원) · 청년전용 1.5억원 · 신혼전용 2.5억원',
+        '보증금의 70%(청년·신혼 80%) 이내 · 순자산 3억 4,500만원 이하(2026년 기준)'
+      ],
+      checkpoints: [
+        '대출희망일은 접수일부터 30일 이후로만 지정 가능 — 이사 5~6주 전 기금e든든·수탁은행 접수',
+        '보증금 5% 이상 지급·확정일자 후 신청, 세대원 전원 무주택이어야 하며 기존 전세대출은 원칙적으로 불가'
+      ],
+      link: { label: '주택도시기금 안내 확인', url: 'https://nhuf.molit.go.kr' },
+      tags: { age: ['youth', 'mid', 'senior'], housing: ['jeonse'], household: ['single', 'couple', 'family'], income: ['worker', 'jobseeker', 'lowincome'] }
+    },
+    {
+      id: 'newlywed-jeonse',
+      name: '신혼부부전용 전세자금대출',
+      org: '주택도시기금 (국토교통부)',
+      tone: 'open',
+      status: '연중 상시',
+      amount: '최대 2억 5,000만원',
+      amountSub: '수도권 기준 · 연 1.9~3.3%',
+      conditions: [
+        '혼인 7년 이내(3개월 내 결혼 예정 포함) 무주택 세대주',
+        '부부합산 연소득 7,500만원 이하 · 순자산 3억 4,500만원 이하(2026년 기준)',
+        '임차보증금 수도권 4억원·그 외 3억원 이하, 보증금의 80% 이내'
+      ],
+      checkpoints: [
+        '2025.6.27 이후 체결한 계약은 상향 한도(수도권 2.5억원) 적용',
+        '청년전용 버팀목(한도 1.5억원·연 2.2~3.3%)과 비교 후 신청 — 신청 절차는 기금e든든·수탁은행'
+      ],
+      link: { label: '주택도시기금 안내 확인', url: 'https://nhuf.molit.go.kr' },
+      tags: { age: ['youth', 'mid'], housing: ['jeonse'], household: ['couple'], income: ['worker', 'jobseeker'] }
+    },
+    {
+      id: 'newborn-jeonse',
+      name: '신생아 특례 버팀목대출',
+      org: '주택도시기금 (국토교통부)',
+      tone: 'open',
+      status: '연중 상시',
+      amount: '최대 2억 4,000만원',
+      amountSub: '연 1.3~4.3% · 특례금리 최장 12년',
+      conditions: [
+        '대출 접수일 기준 2년 내 출산·입양한 무주택 세대주',
+        '부부합산 1억 3,000만원 이하(맞벌이 2억원) · 순자산 3억 4,500만원 이하(2026년 기준)',
+        '임차보증금 수도권 5억원·그 외 4억원 이하, 전용 85㎡ 이하'
+      ],
+      checkpoints: [
+        '특례금리 기본 4년, 추가 출산 시 4년씩 최장 12년',
+        '버팀목과 같은 절차 — 보증금 5% 이상 지급·확정일자 후 기금e든든·수탁은행 접수'
+      ],
+      link: { label: '주택도시기금 안내 확인', url: 'https://nhuf.molit.go.kr' },
+      tags: { age: ['youth', 'mid'], housing: ['jeonse'], household: ['couple', 'family'], income: ['worker', 'jobseeker'] }
+    },
+    {
+      id: 'local-moving',
+      name: '지자체 이사비·중개보수 지원',
+      org: '거주지 시·군·구 (지자체)',
+      tone: 'var',
+      status: '지자체별 상이 · 서울 마감',
+      amount: '실비 최대 40만원',
+      amountSub: '생애 1회 · 지자체별 상이',
+      conditions: [
+        '해당 지자체로 전입·이사한 만 19~39세 청년 (지자체별 소득·연령 기준 상이)',
+        '예: 서울시 만 19~39세, 거래금액 2억원 이하 전·월세, 중위소득 150% 이하',
+        '포장·반포장 이사비, 용달, 사다리차, 입주청소비(지자체별) 실비 지원'
+      ],
+      checkpoints: [
+        '간이영수증 불인정 — 카드영수증·세금계산서·계좌이체확인증 보관',
+        '2026년 서울 상·하반기 마감, 2027년 공고는 2월·8월 전후 → 1월부터 거주지 공고 확인'
+      ],
+      link: { label: '서울 청년몽땅정보통 확인', url: 'https://youth.seoul.go.kr' },
+      tags: { age: ['youth'], housing: ['monthly', 'jeonse'], household: ['single', 'couple', 'family'], income: ['worker', 'jobseeker', 'lowincome'] }
+    },
+    {
+      id: 'seoul-deposit',
+      name: '서울시 청년 임차보증금 이자지원',
+      org: '서울특별시 · 하나은행',
+      tone: 'open',
+      status: '상시 모집',
+      amount: '최대 2억원 대출',
+      amountSub: '서울시가 연 2.0% 이자 지원',
+      conditions: [
+        '서울 소재 주택·주거용 오피스텔, 만 19~39세 무주택 세대주',
+        '연소득 5천만원 이하(기혼 6천만원) · 임차보증금 3억원 이하, 월세 90만원 이하',
+        '보증금의 90% 이내 · 생애 1회'
+      ],
+      checkpoints: [
+        '전액 상환 후 재신청 불가, 증액 불가',
+        '하나은행 취급 — 기타 요건은 서울주거포털 공고 확인'
+      ],
+      link: { label: '서울주거포털 확인', url: 'https://housing.seoul.go.kr' },
+      tags: { age: ['youth'], housing: ['jeonse'], household: ['single', 'couple'], income: ['worker', 'jobseeker'] }
+    },
+    {
+      id: 'housing-benefit',
+      name: '주거급여 (임차급여·수선유지급여)',
+      org: '국토교통부 · 주민센터 / 복지로',
+      tone: 'open',
+      status: '연중 상시',
+      amount: '서울 1인 월 최대 36만 9,000원',
+      amountSub: '임차급여 기준임대료(2026년) · 자가 수선유지급여 별도',
+      conditions: [
+        '소득인정액 기준 중위소득 48% 이하(2026년 1인 월 1,230,834원), 부양의무자 기준 없음',
+        '임차급여 = 기준임대료와 실제 임차료 중 작은 금액 − 자기부담분 (최저 1만원)',
+        '자가 거주자는 주택 개보수를 지원하는 수선유지급여 대상 여부 확인'
+      ],
+      checkpoints: [
+        '청년월세와 중복 시 주거급여 월차임분은 차감, 이사하면 변경신청',
+        '보증금은 연 4%로 월 환산 · 주민센터 또는 복지로 신청 후 매년 재조사'
+      ],
+      link: { label: '복지로 확인', url: 'https://www.bokjiro.go.kr' },
+      tags: { age: ['youth', 'mid', 'senior'], housing: ['monthly', 'jeonse', 'own'], household: ['single', 'couple', 'family'], income: ['lowincome'] }
+    },
+    {
+      id: 'monthly-tax-credit',
+      name: '월세 세액공제',
+      org: '국세청 · 연말정산',
+      tone: 'open',
+      status: '2026년 귀속 연말정산',
+      amount: '연 최대 170만원',
+      amountSub: '총급여 5,500만원 이하 17% · 월세 연 1,000만원 한도',
+      conditions: [
+        '12월 31일 현재 무주택 세대주(세대주가 받지 않으면 세대원), 총급여 8,000만원 이하 근로자',
+        '총급여 5,500만원 이하(종합소득 4,500만원 이하) 17% · 5,500만원 초과~8,000만원 이하 15%',
+        '전용 85㎡ 이하 또는 기준시가 4억원 이하 주택(주거용 오피스텔·고시원 포함)'
+      ],
+      checkpoints: [
+        '계약서 주소 = 주민등록 주소(전입신고 필수), 간소화에 월세가 안 떠도 계약서·이체내역으로 제출',
+        '청년월세 지원금은 월세액에서 차감 · 2027년 지급분부터 한도 연 1,400만원(국회 통과, 시행령 확인 필요)'
+      ],
+      link: { label: '국세청 연말정산 안내 확인', url: 'https://www.nts.go.kr' },
+      tags: { age: ['youth', 'mid', 'senior'], housing: ['monthly'], household: ['single', 'couple', 'family'], income: ['worker'] }
+    },
+    {
+      id: 'jeonse-loan-deduction',
+      name: '전세자금대출 원리금 소득공제',
+      org: '국세청 · 연말정산',
+      tone: 'open',
+      status: '2026년 귀속 연말정산',
+      amount: '원리금 상환액의 40% 소득공제',
+      amountSub: '연 400만원 한도 (청약저축 소득공제와 합산)',
+      conditions: [
+        '12월 31일 현재 무주택 세대주, 전용 85㎡ 이하 주택(수도권 외 읍·면 100㎡)',
+        '금융기관 대출이 임대인 계좌로 직접 입금 · 소득 상한 없음',
+        '입주일·전입일 중 빠른 날부터 전후 3개월 이내 실행한 대출'
+      ],
+      checkpoints: [
+        '청약저축 소득공제(연 최대 120만원)와 400만원 합산 한도 — 중복 계산 주의',
+        '2027년 1월 1일 시행분부터 주거를 달리하는 무주택 부부 각각 공제(국회 통과, 공포 확인 필요)'
+      ],
+      link: { label: '국세청 연말정산 안내 확인', url: 'https://www.nts.go.kr' },
+      tags: { age: ['youth', 'mid', 'senior'], housing: ['jeonse'], household: ['single', 'couple', 'family'], income: ['worker'] }
+    },
+    {
+      id: 'eitc',
+      name: '근로·자녀장려금',
+      org: '국세청 · 홈택스 / 손택스',
+      tone: 'soon',
+      status: '2026년 신청 마감 · 2027년 5월 예정',
+      amount: '최대 330만원',
+      amountSub: '근로장려금(맞벌이) + 자녀 1명당 최대 100만원',
+      conditions: [
+        '2025년 부부합산 총소득 단독 2,200만 / 홑벌이 3,200만 / 맞벌이 4,400만원 미만',
+        '자녀장려금은 18세 미만 부양자녀가 있는 가구, 총소득 7,000만원 미만',
+        '가구원 전체 재산 2.4억원 미만(2025.6.1 기준 · 부채는 차감하지 않음)'
+      ],
+      checkpoints: [
+        '2026년 정기신청(5.1~6.1)은 마감 — 기한 후 신청은 95%만 지급, 다음 정기신청은 2027년 5월',
+        '재산 1.7억~2.4억원은 50%만 지급 · 근로장려금 단독 최대 165만원, 홑벌이 최대 285만원'
+      ],
+      link: { label: '국세청 장려금 안내 확인', url: 'https://www.nts.go.kr' },
+      tags: { age: ['youth', 'mid', 'senior'], housing: ['monthly', 'jeonse', 'own'], household: ['single', 'couple', 'family'], income: ['worker', 'jobseeker', 'lowincome'] }
+    },
+    {
+      id: 'job-program',
+      name: '국민취업지원제도',
+      org: '고용노동부 · 고용24 / 고용센터',
+      tone: 'open',
+      status: '상시 신청',
+      amount: '구직촉진수당 월 60만원 × 6개월',
+      amountSub: 'Ⅰ유형 · 취업성공수당 최대 150만원',
+      conditions: [
+        '15~69세 구직자 — Ⅰ유형 요건심사형: 중위소득 60% 이하, 재산 4억원(청년 5억원) 이하, 최근 2년 이내 취업 100일 이상',
+        'Ⅰ유형 선발형(청년특례): 15~34세, 중위소득 120% 이하·재산 5억원 이하 (예산 범위 내 선발)',
+        'Ⅱ유형: 중위소득 100% 이하(청년은 소득 무관) — 참여수당 등 취업활동비용 최대 35만원'
+      ],
+      checkpoints: [
+        '가족수당: 미성년·70세 이상·중증장애인 부양 1인당 월 10만원 추가(최대 40만원)',
+        '고용24 또는 거주지 고용센터 신청 — 취업활동계획(IAP) 이행 후 매월 지급, 취업 시 신고'
+      ],
+      link: { label: '고용24 확인', url: 'https://www.work24.go.kr' },
+      tags: { age: ['youth', 'mid'], housing: ['monthly', 'jeonse', 'own'], household: ['single', 'couple', 'family'], income: ['jobseeker', 'lowincome'] }
+    },
+    {
+      id: 'learning-card',
+      name: '국민내일배움카드',
+      org: '고용노동부 · 고용24 / 고용센터',
+      tone: 'open',
+      status: '상시 신청',
+      amount: '5년간 300만원',
+      amountSub: '최대 500만원(+200만원) · 훈련비의 45~100% 지원',
+      conditions: [
+        '직업훈련이 필요한 국민 누구나 — 실업자·재직자 모두 가능 (75세 미만)',
+        '제외: 공무원·사립학교 교직원, 생계급여 수급자, 대규모기업 45세 미만 월 300만원 이상 등',
+        '본인부담 0~55% (저소득층·장애인·한부모가족 등은 낮거나 없음)'
+      ],
+      checkpoints: [
+        '고용24 또는 고용센터에서 발급 — 카드 유효기간 5년, 지나면 잔액 소멸',
+        '월소득 500만원 이상 프리랜서, 1년 미만 사업자, 매출 4억원 이상 자영업자 등은 지원 제외'
+      ],
+      link: { label: '고용24 확인', url: 'https://www.work24.go.kr' },
+      tags: { age: ['youth', 'mid', 'senior'], housing: ['monthly', 'jeonse', 'own'], household: ['single', 'couple', 'family'], income: ['worker', 'jobseeker', 'lowincome'] }
+    },
+    {
+      id: 'energy-voucher',
+      name: '에너지바우처',
+      org: '한국에너지공단 · 산업통상자원부',
+      tone: 'open',
+      status: '2026년 신청 12.31까지',
+      amount: '1인 295,200원 ~ 4인 이상 701,300원',
+      amountSub: '2026년 총 지원금액 · 사용 2026.7.1~2027.5.31',
+      conditions: [
+        '생계·의료·주거·교육급여 중 하나 이상 수급 + 세대원 특성 기준 충족',
+        '세대원 특성: 65세 이상 노인, 7세 이하 영유아, 장애인, 임산부, 중증·희귀·중증난치질환자, 한부모가족, 소년소녀가정, 다자녀(19세 미만 2명 이상)',
+        '세대원 수 기준 차등: 1인 295,200 / 2인 407,500 / 3인 532,700 / 4인 이상 701,300원'
+      ],
+      checkpoints: [
+        '2026년 신청은 12월 31일까지 — 읍·면·동 행정복지센터 또는 복지로',
+        '동절기에는 전기·도시가스·지역난방 요금 차감(가상카드) 또는 국민행복카드(실물카드) 중 선택'
+      ],
+      link: { label: '에너지바우처 안내 확인', url: 'https://www.energyv.or.kr' },
+      tags: { age: ['youth', 'mid', 'senior'], housing: ['monthly', 'jeonse', 'own'], household: ['single', 'couple', 'family'], income: ['lowincome'] }
+    },
+    {
+      id: 'basic-pension',
+      name: '기초연금',
+      org: '보건복지부 · 국민연금공단 / 주민센터',
+      tone: 'open',
+      status: '연중 상시',
+      amount: '단독 월 최대 34만 9,700원',
+      amountSub: '부부 합계 최대 55만 9,520원 (2026년)',
+      conditions: [
+        '만 65세 이상, 소득인정액 선정기준액 이하 (2026년 단독 247만원 · 부부 395.2만원)',
+        '국민연금 가입기간·급여액, 가구 유형, 소득인정액 수준에 따라 감액될 수 있음',
+        '자녀 소득은 보지 않음 — 집이 있어도 소득인정액 기준만 넘지 않으면 가능'
+      ],
+      checkpoints: [
+        '만 65세 생일이 속한 달의 1개월 전부터 신청 — 국민연금공단·주민센터·복지로',
+        '반드시 신청해야 지급 · 수급자는 매년 소득·재산 확인'
+      ],
+      link: { label: '복지로 확인', url: 'https://www.bokjiro.go.kr' },
+      tags: { age: ['senior'], housing: ['monthly', 'jeonse', 'own'], household: ['single', 'couple'], income: ['lowincome'] }
+    }
+  ];
+
+  /* ------------------------------------------------------------------
+   * 3. 환급금 체크리스트 데이터 (공식 경로 · 2026.12.18 확인)
+   * ------------------------------------------------------------------ */
+  var REFUNDS = [
+    {
+      id: 'gov24',
+      name: '정부24 미환급금 통합조회',
+      org: '행정안전부 정부24',
+      badge: '가장 먼저',
+      where: "정부24(gov.kr)·앱 로그인 → 검색창에 '미환급금' → 7종 한 번에 조회",
+      guide: '국세·지방세·보관금/송달료·건강보험·국민연금·유료방송·통신 7종 미환급금을 한 번에 조회. 국세·건강보험·국민연금은 그 자리에서 환급 신청까지 됩니다.',
+      tip: "지방세·통신·유료방송은 조회만 되니 안내된 기관에 따로 신청하세요. 같은 곳에서 '보조금24' 맞춤 혜택도 확인할 수 있습니다.",
+      link: { label: '정부24 미환급금 조회', url: 'https://www.gov.kr' }
+    },
+    {
+      id: 'nts-refund',
+      name: '국세 미수령 환급금',
+      org: '국세청 홈택스 · 손택스',
+      where: "홈택스·손택스 앱 → '국세환급금 찾기'(미수령 환급금) → 본인 계좌 입력 후 신청",
+      guide: '종합소득세·부가가치세 신고나 근로·자녀장려금 환급이 결정됐는데 계좌 오류·주소 변경 등으로 받지 못한 돈.',
+      tip: '환급 결정일부터 5년이 지나면 찾을 수 없습니다. 홈택스에 환급 계좌를 미리 등록해 두면 다음부터 자동 입금됩니다.',
+      link: { label: '국세청 홈택스', url: 'https://www.hometax.go.kr' }
+    },
+    {
+      id: 'nhis-cap',
+      name: '본인부담상한제 환급금',
+      org: '국민건강보험공단',
+      where: "NHIS 누리집·'The건강보험' 앱 → 민원여기요 → 환급금 조회·신청 → '본인부담상한액 초과금' 조회",
+      guide: '한 해(1.1~12.31) 낸 건강보험 본인부담금이 소득 구간별 상한액(2026년 90만~843만원)을 넘으면 초과분을 돌려받습니다. 보통 다음 해 8월 말쯤 안내됩니다.',
+      tip: '비급여·선별급여·전액본인부담 등은 계산에서 빠집니다. 온라인 신청은 본인 명의 계좌로만 가능하고, 정부24 미환급금에서도 조회됩니다.',
+      link: { label: '국민건강보험공단', url: 'https://www.nhis.or.kr' }
+    },
+    {
+      id: 'nhis-premium',
+      name: '건강보험료 환급금 (국민연금 과오납 포함)',
+      org: '국민건강보험공단',
+      where: "NHIS 누리집·'The건강보험' 앱 → 민원여기요 → '보험료 환급금 조회/신청'",
+      guide: '보험료를 두 번 냈거나 잘못 냈을 때, 자격이 거슬러 없어지거나 보험료가 조정됐을 때 생기는 환급금. 국민연금 보험료 과오납금도 정부24에서 조회·신청할 수 있습니다.',
+      tip: '인터넷 조회는 최근 3년 내 최종 세대주 1명만 가능. 체납 보험료가 있으면 먼저 충당돼 실제 입금액이 줄 수 있습니다.',
+      link: { label: '국민건강보험공단', url: 'https://www.nhis.or.kr' }
+    },
+    {
+      id: 'wetax',
+      name: '지방세 환급금',
+      org: '행정안전부 위택스 · 스마트위택스',
+      where: "위택스(wetax.go.kr) 또는 스마트위택스 앱 → '환급' → 환급금 간단조회 → 로그인 후 환급 신청",
+      guide: '자동차세를 미리 냈다가 차량을 팔거나 말소한 경우 같은 과오납 지방세를 돌려받습니다.',
+      tip: "정부24 미환급금에서도 조회됩니다. '환급 계좌 사전등록'을 해 두면 앞으로 별도 신청 없이 자동으로 받습니다.",
+      link: { label: '위택스', url: 'https://www.wetax.go.kr' }
+    },
+    {
+      id: 'telecom',
+      name: '통신비 미환급금',
+      org: '한국통신사업자연합회 · 스마트초이스',
+      where: "스마트초이스(smartchoice.or.kr) → 환급/혜택 → '통신 미환급액 조회' → 해지한 통신사 선택 후 조회",
+      guide: '휴대폰·인터넷을 해지(번호이동 포함)한 뒤 과오납 요금·설비보증금·할부보증보험료가 남아 있는지 확인. KT·SK텔레콤·LG유플러스·SK브로드밴드를 조회할 수 있습니다.',
+      tip: '회원가입 없이 조회되고, 있으면 가입 후 본인 명의 계좌로 신청합니다(입금까지 약 1주일). 조회는 09:00~20:00, 일요일·공휴일 제외.',
+      link: { label: '스마트초이스', url: 'https://www.smartchoice.or.kr' }
+    },
+    {
+      id: 'paidtv',
+      name: '유료방송 미환급금',
+      org: '한국정보통신진흥협회(KAIT)',
+      where: "유료방송 미환급액 정보조회(kait-tvrefund.kr) → 본인인증 → 조회 후 환급·기부 신청",
+      guide: 'IPTV·케이블TV를 해지한 뒤 남은 과오납 방송요금. 스마트초이스의 통신 미환급액 조회에는 나오지 않습니다.',
+      tip: '문의 1577-4278. 정부24 미환급금에서도 조회됩니다.',
+      link: { label: '유료방송 미환급액 조회', url: 'https://www.kait-tvrefund.kr' }
+    },
+    {
+      id: 'cardpoint',
+      name: '카드포인트 통합조회·현금화',
+      org: '여신금융협회 · 금융결제원',
+      badge: '1포인트부터',
+      where: "카드포인트 통합조회(cardpoint.or.kr) → '통합조회/계좌입금' → 본인인증 → 내 계좌로 입금 신청",
+      guide: '카드사마다 흩어진 포인트를 한 번에 조회하고 1포인트=1원으로 본인 계좌에 입금할 수 있습니다. 1포인트부터 신청 가능.',
+      tip: '카드사별 1일 1회, 입금 가능시간 00:30~23:30. 포인트는 보통 적립 후 5년이면 소멸합니다. 어카운트인포 앱에서도 가능합니다.',
+      link: { label: '카드포인트 통합조회', url: 'https://www.cardpoint.or.kr' }
+    },
+    {
+      id: 'hidden-insurance',
+      name: '숨은 보험금 찾기',
+      org: '생명보험협회 · 손해보험협회 내보험찾아줌',
+      badge: '금액이 큰 경우 많음',
+      where: "내보험찾아줌(cont.insure.or.kr) → 회원가입 없이 본인인증 → 숨은 보험금 조회 → 일괄 청구",
+      guide: '중도·만기·휴면 보험금, 배당금처럼 지급 사유는 생겼는데 청구하지 않은 보험금. 가입한 보험 내역도 함께 조회됩니다.',
+      tip: '1,000만원 이하 소액 보험금은 청구 후 3영업일 이내 자동 지급. 지급 사유 발생 후 3년이 지나면 소멸시효가 완성돼 휴면보험금으로 넘어갑니다.',
+      link: { label: '내보험찾아줌', url: 'https://cont.insure.or.kr' }
+    },
+    {
+      id: 'dormant',
+      name: '휴면예금 · 잠자는 계좌',
+      org: '금융결제원 어카운트인포 · 서민금융진흥원',
+      where: '어카운트인포(payinfo.or.kr·앱) → 본인인증 → 휴면예금 조회·지급신청 / 잠자는 계좌 정리',
+      guide: '오래 쓰지 않은 은행·증권·보험 계좌와, 소멸시효가 지나 서민금융진흥원에 넘어간 휴면예금·휴면보험금을 한 번에 조회합니다.',
+      tip: "1년 이상 거래 없는 100만원 이하 계좌는 잔고이전·해지 가능, 1천만원 이하 휴면예금은 신청 후 10분 내 입금. '휴면예금 찾아줌'(1397)에서도 조회됩니다.",
+      link: { label: '어카운트인포', url: 'https://www.payinfo.or.kr' }
+    }
+  ];
+
+  var STORAGE_KEY = 'benefitFilter.refunds.v1';
+
+  /* ------------------------------------------------------------------
+   * 4. 유틸 · 상태
+   * ------------------------------------------------------------------ */
+  function byId(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function safeGet(key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } }
+  function safeSet(key, value) { try { window.localStorage.setItem(key, value); return true; } catch (e) { return false; } }
+  function safeRemove(key) { try { window.localStorage.removeItem(key); return true; } catch (e) { return false; } }
+
+  var filterState = { age: null, housing: null, household: null, income: null };
+
+  /* ------------------------------------------------------------------
+   * 5. 필터 엔진
+   * ------------------------------------------------------------------ */
+  function matches(benefit, state) {
+    for (var i = 0; i < DIMS.length; i++) {
+      var dim = DIMS[i];
+      var picked = state ? state[dim] : null;
+      if (!picked) continue;
+      var tags = benefit.tags && benefit.tags[dim];
+      if (!tags || tags.indexOf(picked) === -1) return false;
+    }
+    return true;
+  }
+  function filterBenefits(state) {
+    return BENEFITS.filter(function (b) { return matches(b, state); });
+  }
+  function getFilterState() {
+    return { age: filterState.age, housing: filterState.housing, household: filterState.household, income: filterState.income };
+  }
+  function setFilter(dim, value) {
+    if (!Object.prototype.hasOwnProperty.call(filterState, dim)) return;
+    filterState[dim] = (filterState[dim] === value) ? null : value;
+    applyFilters();
+  }
+  function resetFilters() {
+    DIMS.forEach(function (d) { filterState[d] = null; });
+    applyFilters();
+  }
+
+  /* ------------------------------------------------------------------
+   * 6. 렌더링 — 필터 · 지원금 카드
+   * ------------------------------------------------------------------ */
+  function renderFilterGroups() {
+    var host = byId('filterGroups');
+    host.innerHTML = FILTERS.map(function (g) {
+      return '<div class="filter-group" role="group" aria-labelledby="fg-' + g.key + '-label">' +
+        '<p class="filter-label" id="fg-' + g.key + '-label"><span class="fnum" aria-hidden="true">' + g.mark + '</span>' + esc(g.label) + '</p>' +
+        '<div class="fchips">' + g.options.map(function (o) {
+          return '<button type="button" class="fchip" data-dim="' + g.key + '" data-value="' + o.value + '" aria-pressed="false">' + esc(o.label) + '</button>';
+        }).join('') + '</div>' +
+      '</div>';
+    }).join('');
+    host.addEventListener('click', function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest('.fchip') : null;
+      if (!btn) return;
+      setFilter(btn.getAttribute('data-dim'), btn.getAttribute('data-value'));
+    });
+  }
+
+  function renderBenefits() {
+    var host = byId('benefitList');
+    host.innerHTML = BENEFITS.map(function (b) {
+      return '<article class="benefit-card is-' + b.tone + '" data-benefit-id="' + b.id + '">' +
+        '<header class="bc-head">' +
+          '<div>' +
+            '<h3 class="bc-name">' + esc(b.name) + '</h3>' +
+            '<p class="bc-org">' + esc(b.org) + '</p>' +
+          '</div>' +
+          '<span class="status-chip ' + TONE_CLASS[b.tone] + '">' + esc(b.status) + '</span>' +
+        '</header>' +
+        '<p class="bc-amount">' + esc(b.amount) + '<small>' + esc(b.amountSub) + '</small></p>' +
+        '<ul class="bc-conds">' + b.conditions.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' +
+        '<div class="bc-check"><b>체크 포인트</b>' + b.checkpoints.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div>' +
+        '<div class="bc-foot"><a class="link-btn" href="' + b.link.url + '" target="_blank" rel="noopener noreferrer">' + esc(b.link.label) + ' →</a></div>' +
+      '</article>';
+    }).join('');
+  }
+
+  function syncFilterButtons() {
+    var chips = document.querySelectorAll('#filterGroups .fchip');
+    Array.prototype.forEach.call(chips, function (chip) {
+      var dim = chip.getAttribute('data-dim');
+      var val = chip.getAttribute('data-value');
+      chip.setAttribute('aria-pressed', filterState[dim] === val ? 'true' : 'false');
+    });
+  }
+
+  function applyFilters() {
+    syncFilterButtons();
+    var matched = filterBenefits(filterState);
+    var idSet = {};
+    matched.forEach(function (b) { idSet[b.id] = true; });
+    var cards = document.querySelectorAll('#benefitList .benefit-card');
+    Array.prototype.forEach.call(cards, function (card) {
+      var id = card.getAttribute('data-benefit-id');
+      if (idSet[id]) card.removeAttribute('hidden');
+      else card.setAttribute('hidden', '');
+    });
+
+    var countEl = byId('resultCount');
+    countEl.innerHTML = '조건에 맞는 지원금 <strong>' + matched.length + '</strong>개';
+
+    var picked = DIMS.filter(function (d) { return !!filterState[d]; }).map(function (d) { return OPTION_LABELS[d][filterState[d]]; });
+    var subEl = byId('resultSub');
+    if (!picked.length) {
+      subEl.textContent = '조건을 고르면 해당하는 지원금만 골라 드립니다. 고른 조건이 없으면 전체 ' + BENEFITS.length + '개를 보여줘요.';
+    } else {
+      subEl.textContent = '고른 조건: ' + picked.join(' · ');
+    }
+
+    var empty = byId('emptyState');
+    if (matched.length === 0) empty.removeAttribute('hidden');
+    else empty.setAttribute('hidden', '');
+    return matched;
+  }
+
+  /* ------------------------------------------------------------------
+   * 7. 렌더링 — 환급금 체크리스트 · 저장 · 진행률
+   * ------------------------------------------------------------------ */
+  function renderRefunds() {
+    var host = byId('refundList');
+    host.innerHTML = REFUNDS.map(function (r, i) {
+      return '<article class="refund-item" data-refund-card="' + r.id + '">' +
+        '<div class="refund-top">' +
+          '<label class="refund-check-label">' +
+            '<input type="checkbox" class="refund-checkbox" id="refund-' + r.id + '" data-refund="' + r.id + '">' +
+            '<span class="refund-box" aria-hidden="true"></span>' +
+            '<span class="refund-title"><span class="refund-num">' + (i + 1) + '</span>' + esc(r.name) + '</span>' +
+          '</label>' +
+          (r.badge ? '<span class="refund-badge">' + esc(r.badge) + '</span>' : '') +
+        '</div>' +
+        '<p class="refund-org">' + esc(r.org) + '</p>' +
+        '<p class="refund-where"><b>1분 확인 경로</b>' + esc(r.where) + '</p>' +
+        '<p class="refund-guide">' + esc(r.guide) + '</p>' +
+        '<p class="refund-tip"><b>팁</b> ' + esc(r.tip) + '</p>' +
+        '<div class="refund-foot"><a class="link-btn" href="' + r.link.url + '" target="_blank" rel="noopener noreferrer">' + esc(r.link.label) + ' →</a></div>' +
+      '</article>';
+    }).join('');
+    host.addEventListener('change', function (ev) {
+      if (!ev.target || ev.target.getAttribute('data-refund') === null) return;
+      onRefundChange();
+    });
+  }
+
+  function getRefundBoxes() {
+    return Array.prototype.slice.call(document.querySelectorAll('#refundList input[data-refund]'));
+  }
+  function getCheckedRefundIds() {
+    return getRefundBoxes().filter(function (b) { return b.checked; }).map(function (b) { return b.getAttribute('data-refund'); });
+  }
+
+  function syncRefundUI() {
+    var boxes = getRefundBoxes();
+    var total = REFUNDS.length;
+    var done = boxes.filter(function (b) { return b.checked; }).length;
+    var pct = total ? Math.round(done / total * 100) : 0;
+
+    byId('refundProgressText').textContent = done + ' / ' + total + '개 확인 완료 · ' + pct + '%';
+    byId('refundProgressPct').textContent = pct + '%';
+    byId('refundProgressFill').style.width = pct + '%';
+    byId('refundProgressBar').setAttribute('aria-valuenow', String(pct));
+
+    boxes.forEach(function (b) {
+      var card = b.closest ? b.closest('.refund-item') : null;
+      if (card) {
+        if (b.checked) card.classList.add('done');
+        else card.classList.remove('done');
+      }
+    });
+
+    var complete = byId('refundComplete');
+    if (total > 0 && done === total) complete.removeAttribute('hidden');
+    else complete.setAttribute('hidden', '');
+  }
+
+  function onRefundChange() {
+    var ids = getCheckedRefundIds();
+    if (ids.length) safeSet(STORAGE_KEY, JSON.stringify(ids));
+    else safeRemove(STORAGE_KEY);
+    syncRefundUI();
+  }
+
+  function loadRefunds() {
+    var raw = safeGet(STORAGE_KEY);
+    var ids = [];
+    if (raw) {
+      try {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) ids = parsed;
+      } catch (e) { ids = []; }
+    }
+    var known = {};
+    REFUNDS.forEach(function (r) { known[r.id] = true; });
+    getRefundBoxes().forEach(function (box) {
+      var id = box.getAttribute('data-refund');
+      box.checked = ids.indexOf(id) !== -1 && !!known[id];
+    });
+    syncRefundUI();
+  }
+
+  function resetRefunds() {
+    getRefundBoxes().forEach(function (b) { b.checked = false; });
+    safeRemove(STORAGE_KEY);
+    syncRefundUI();
+  }
+
+  /* ------------------------------------------------------------------
+   * 8. 탭 전환 (키보드 ArrowLeft/Right/Home/End)
+   * ------------------------------------------------------------------ */
+  var TAB_NAMES = ['notebook', 'filter', 'refund'];
+  function activateTab(name, focusTab) {
+    if (TAB_NAMES.indexOf(name) === -1) return;
+    TAB_NAMES.forEach(function (t) {
+      var btn = byId('tab-' + t);
+      var panel = byId('panel-' + t);
+      var on = t === name;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      btn.setAttribute('tabindex', on ? '0' : '-1');
+      if (on) panel.removeAttribute('hidden');
+      else panel.setAttribute('hidden', '');
+      if (on && focusTab) btn.focus();
+    });
+    var tabsEl = document.querySelector('.wf-tabs');
+    if (tabsEl && window.pageYOffset > 0) {
+      var ty = tabsEl.getBoundingClientRect().top + window.pageYOffset;
+      if (window.pageYOffset > ty + 4) window.scrollTo(0, ty);
+    }
+  }
+  function setupTabs() {
+    TAB_NAMES.forEach(function (t, idx) {
+      var btn = byId('tab-' + t);
+      btn.addEventListener('click', function () { activateTab(t, false); });
+      btn.addEventListener('keydown', function (ev) {
+        var next = null;
+        if (ev.key === 'ArrowRight') next = TAB_NAMES[(idx + 1) % TAB_NAMES.length];
+        else if (ev.key === 'ArrowLeft') next = TAB_NAMES[(idx - 1 + TAB_NAMES.length) % TAB_NAMES.length];
+        else if (ev.key === 'Home') next = TAB_NAMES[0];
+        else if (ev.key === 'End') next = TAB_NAMES[TAB_NAMES.length - 1];
+        if (!next) return;
+        ev.preventDefault();
+        activateTab(next, true);
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------
+   * 9. 초기화
+   * ------------------------------------------------------------------ */
+  function init() {
+    renderFilterGroups();
+    renderBenefits();
+    renderRefunds();
+    setupTabs();
+    activateTab('notebook', false);
+    applyFilters();
+    loadRefunds();
+
+    byId('filterReset').addEventListener('click', resetFilters);
+    byId('emptyReset').addEventListener('click', resetFilters);
+
+    byId('refundResetBtn').addEventListener('click', function () {
+      byId('refundResetBtn').setAttribute('hidden', '');
+      byId('refundResetConfirm').removeAttribute('hidden');
+    });
+    byId('refundResetNo').addEventListener('click', function () {
+      byId('refundResetConfirm').setAttribute('hidden', '');
+      byId('refundResetBtn').removeAttribute('hidden');
+    });
+    byId('refundResetYes').addEventListener('click', function () {
+      resetRefunds();
+      byId('refundResetConfirm').setAttribute('hidden', '');
+      byId('refundResetBtn').removeAttribute('hidden');
+    });
+  }
+
+  init();
+
+  /* 이식·검증용 공개 API */
+  window.BenefitModule = {
+    FILTERS: FILTERS,
+    BENEFITS: BENEFITS,
+    REFUNDS: REFUNDS,
+    STORAGE_KEY: STORAGE_KEY,
+    matches: matches,
+    filterBenefits: filterBenefits,
+    getFilterState: getFilterState,
+    setFilter: setFilter,
+    resetFilters: resetFilters,
+    getCheckedRefundIds: getCheckedRefundIds
+  };
 })();
 </script>
 </body>
