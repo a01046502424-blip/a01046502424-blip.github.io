@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://a01046502424-blip.github.io/adhd-focus-timer/sitemap.xml

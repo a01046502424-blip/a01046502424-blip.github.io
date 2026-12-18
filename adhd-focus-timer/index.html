@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15-Minute Focus Timer &amp; Quick Dopamine Reset — Free, No Sign-Up</title>
+<meta name="description" content="A free 15-minute focus timer for brains that start slowly: one sprint, one visible action, a gentle dopamine reset when you get stuck, and a link to work alongside a friend. No account, no install.">
+<link rel="canonical" href="https://a01046502424-blip.github.io/adhd-focus-timer/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#26324b">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Daily Reset &amp; Focus">
+<meta property="og:title" content="15-Minute Focus Timer &amp; Quick Dopamine Reset">
+<meta property="og:description" content="One sprint, one visible action, one gentle reset. A free timer for days when starting is the hard part.">
+<meta property="og:url" content="https://a01046502424-blip.github.io/adhd-focus-timer/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="15-Minute Focus Timer &amp; Quick Dopamine Reset">
+<meta name="twitter:description" content="A free timer for brains that start slowly. No account, no install, nothing to set up.">
+
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2326324b'/%3E%3Cpath d='M35 12 20 36h10l-3 16 17-26H33l2-14z' fill='%23d9713c'/%3E%3C/svg%3E">
+
+<!--
+  ADSENSE — two slots are placed on this page (see #ad-top and #ad-bottom).
+  The loader stays commented out on purpose: with a placeholder publisher id the
+  script would only produce a console error. Replace ca-pub-XXXXXXXXXXXXXXXX below
+  and in both <ins> units with your own id, then uncomment this block:
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "15-Minute Focus Timer & Quick Dopamine Reset",
+      "url": "https://a01046502424-blip.github.io/adhd-focus-timer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any browser",
+      "browserRequirements": "Requires JavaScript",
+      "description": "A free 15-minute and 25-minute focus timer with a sprint counter, a quick dopamine reset picker and a shared start link for working alongside someone.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is body doubling?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Body doubling means doing a task while someone else is nearby, in the room or on a call, also working. Many people find it easier to start and stay with a task when another person is quietly present. This page lets you share a start link so two people run the same fifteen minutes in different places."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is fifteen minutes really enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fifteen minutes is short enough that refusing it feels silly, and long enough to get past the first uncomfortable minute. Most of the difficulty is in starting; the timer only has to carry you across that line."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need an account or an install?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No account, no install, no email. The page runs in your browser and your sprint count is stored on your own device. Nothing you type is sent anywhere."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a dopamine menu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A short written list of things that actually give you a hit, sorted by size: appetizers take two to ten minutes, entrees thirty to ninety, sides ride along with dull work, and desserts are chosen and finished. The reset button here picks an appetizer for you."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#timer">Skip to the timer</a>
+
+<header class="site-head">
+  <div class="shell head-inner">
+    <a class="logo" href="./">
+      <span class="bolt" aria-hidden="true"></span>
+      <span>Daily Reset &amp; Focus</span>
+    </a>
+    <nav class="head-nav" aria-label="Main">
+      <a href="#timer">Timer</a>
+      <a href="#reset">Reset</a>
+      <a href="#kit">The kit</a>
+      <a class="cta cta-small" href="https://1513327927271.gumroad.com/l/adhd-focus-reset-kit" rel="noopener">Get the kit — $14.99</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="shell hero-inner">
+      <p class="eyebrow">FREE · NO SIGN-UP · NOTHING TO INSTALL</p>
+      <h1>The 15-minute focus timer<br>for brains that start slowly</h1>
+      <p class="sub">One sprint, one visible action, a timer you can see. When you get stuck, take a two-minute reset. When you want company, send a friend the same fifteen minutes.</p>
+      <p class="hero-note">Runs in this tab. Your sprint count stays on your own device.</p>
+    </div>
+  </section>
+
+  <section class="timer-section" id="timer">
+    <div class="shell">
+      <div class="timer-card" role="group" aria-labelledby="timer-heading">
+        <h2 id="timer-heading" class="sr">Focus timer</h2>
+
+        <label for="task">What am I starting?</label>
+        <input type="text" id="task" placeholder="the folder called receipts" autocomplete="off">
+
+        <div class="modes" role="group" aria-label="Sprint length">
+          <button type="button" class="mode is-on" data-min="15" aria-pressed="true">15 minutes</button>
+          <button type="button" class="mode" data-min="25" aria-pressed="false">25 minutes</button>
+        </div>
+
+        <div class="clock" id="clock" role="timer">15:00</div>
+        <p class="status" id="status" aria-live="polite">ready when you are</p>
+
+        <div class="controls">
+          <button type="button" class="btn btn-primary" id="start">Start</button>
+          <button type="button" class="btn" id="pause" disabled>Pause</button>
+          <button type="button" class="btn" id="reset">Reset</button>
+        </div>
+
+        <div class="sprint-row">
+          <p class="sprints"><b id="count">0</b> sprints finished today</p>
+          <button type="button" class="link-btn" id="sync">Send someone the same 15 minutes</button>
+        </div>
+        <p class="sync-note" id="sync-note" hidden></p>
+      </div>
+    </div>
+    <p class="after-timer">The timer is one page of a 24-page printable workbook.
+      <a class="cta cta-small" href="https://1513327927271.gumroad.com/l/adhd-focus-reset-kit" rel="noopener">Get the kit — $14.99</a></p>
+  </section>
+
+  <div class="shell">
+    <div class="ad-slot" id="ad-top">
+      <!-- AdSense slot 1 of 2. Replace ca-pub-XXXXXXXXXXXXXXXX and data-ad-slot, then uncomment the loader in <head>. -->
+      <span class="ad-label">Advertisement</span>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1111111111" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+  </div>
+
+  <section class="reset-section" id="reset">
+    <div class="shell reset-grid">
+      <div class="reset-copy">
+        <p class="eyebrow">WHEN YOU ARE STUCK</p>
+        <h2>A two-minute reset, not a lecture</h2>
+        <p>Appetizers are the smallest things that change the channel: cold water, one song standing up, sixty seconds outside. Press the button, do the thing, come back to the timer. Nothing to decide.</p>
+        <p class="small">Ten picks from your own list beat a thousand from a feed. The full kit has a page for building that list properly.</p>
+      </div>
+      <div class="reset-card">
+        <p class="reset-course" id="reset-course">ready</p>
+        <p class="reset-item" id="reset-item">Press "Give me one" and do it without negotiating.</p>
+        <p class="reset-meta" id="reset-meta"></p>
+        <button type="button" class="btn btn-accent" id="pick">Give me one</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="double-section">
+    <div class="shell">
+      <p class="eyebrow">BODY DOUBLING</p>
+      <h2>Work next to someone, even when nobody is in the room</h2>
+      <div class="double-grid">
+        <div>
+          <h3>What it means</h3>
+          <p>Body doubling is doing a task while another person is quietly present — in the room, on a call, or on the same clock in another city. Starting alone is the hard part; a second person makes the start feel witnessed.</p>
+        </div>
+        <div>
+          <h3>How to do it here</h3>
+          <p>Press <strong>Send someone the same 15 minutes</strong> and paste the link into a message. You both open it and press Start. Same sprint, different rooms, no call needed.</p>
+        </div>
+        <div>
+          <h3>If nobody is around</h3>
+          <p>Use the same start time every hour, on the hour. The clock becomes the companion. Say the task out loud before you press Start — it counts as being witnessed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="kit-section" id="kit">
+    <div class="shell kit-grid">
+      <div class="kit-copy">
+        <p class="eyebrow">IF THE TIMER IS NOT ENOUGH</p>
+        <h2>The 24-page kit behind this page</h2>
+        <p>This timer is one page of a printable workbook for days that do not fit a timer: a dopamine menu you build yourself, a sprint tracker, a brain dump that turns into three anchors, and three reset plans for low, medium and high energy days.</p>
+        <ul class="kit-list">
+          <li><strong>24 printable pages</strong> — US Letter and A4, print at 100%</li>
+          <li><strong>Dopamine menu</strong> — four courses and a one-page cut-out card</li>
+          <li><strong>Sprint tracker</strong> — a week of fifteen-minute starts</li>
+          <li><strong>Top-3 anchor sheets</strong> — today and the whole week</li>
+          <li><strong>Three energy plans</strong> — a day for low, medium and high fuel</li>
+          <li><strong>Offline dashboard</strong> — the same timer as one file on your own device</li>
+        </ul>
+        <a class="cta" href="https://1513327927271.gumroad.com/l/adhd-focus-reset-kit" rel="noopener">Get the full kit — $14.99</a>
+        <p class="small">Instant download. One ZIP: the PDF, the offline dashboard and a start-here note.</p>
+      </div>
+      <div class="kit-side">
+        <div class="kit-quote">
+          <p>“Fifteen minutes of starting beats two hours of getting ready.”</p>
+          <span>page 11 of the kit</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="shell">
+    <div class="ad-slot" id="ad-bottom">
+      <!-- AdSense slot 2 of 2. Same replacement as above. -->
+      <span class="ad-label">Advertisement</span>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="2222222222" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+  </div>
+
+  <section class="faq-section">
+    <div class="shell">
+      <p class="eyebrow">QUESTIONS</p>
+      <h2>Short answers</h2>
+      <div class="faq">
+        <details>
+          <summary>What is body doubling?</summary>
+          <p>Doing a task while someone else is nearby and also working — in the room or on a call. Many people find starting easier when another person is quietly present. The sync link above lets two people run the same fifteen minutes in different places.</p>
+        </details>
+        <details>
+          <summary>Is fifteen minutes really enough?</summary>
+          <p>It is short enough that refusing it feels silly, and long enough to get past the first uncomfortable minute. The timer only has to carry you across the starting line.</p>
+        </details>
+        <details>
+          <summary>Do I need an account or an install?</summary>
+          <p>No account, no install, no email. The page runs in your browser and your sprint count is stored on your own device. Nothing you type is sent anywhere.</p>
+        </details>
+        <details>
+          <summary>What is a dopamine menu?</summary>
+          <p>A short written list of things that actually give you a hit, sorted by size: appetizers take two to ten minutes, entrees thirty to ninety, sides ride along with dull work, and desserts are chosen and finished. The reset button here picks an appetizer for you.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="shell foot-grid">
+    <div>
+      <p class="foot-brand">Daily Reset &amp; Focus</p>
+      <p class="small">A free timer, made to be small on purpose. The printable kit is a separate download.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="#timer">Timer</a>
+      <a href="#reset">Reset</a>
+      <a href="#kit">The kit</a>
+      <a class="cta cta-small" href="https://1513327927271.gumroad.com/l/adhd-focus-reset-kit" rel="noopener">Get the kit — $14.99</a>
+    </nav>
+  </div>
+  <div class="shell">
+    <p class="disclaimer">This page is a self-management and productivity tool. It is not medical advice, diagnosis or treatment, and it makes no claim to prevent, treat or cure anything. If a day is too heavy for a timer, that is not a failure of the timer.</p>
+    <p class="tiny">© <span id="year">2026</span> Daily Reset &amp; Focus. Free to use, free to share the link.
+      Written and built by the seller; AI tools helped with drafting and layout, and everything was reviewed
+      before release.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
