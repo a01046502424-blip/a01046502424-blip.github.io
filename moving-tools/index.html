@@ -292,6 +292,23 @@ button,input{font-family:inherit}
 
 .site-footer{margin-top:22px; padding:0 6px; text-align:center; font-size:11.5px; color:#8494A6; line-height:1.65;}
 .site-footer .footer-meta{margin-top:4px; color:#9AA8B7;}
+.site-footer .affiliate-note{margin:0 0 10px; padding:10px 12px; border-radius:10px; background:#FBF7EE; border:1px solid #EFE3C8; color:#6B5A36; font-size:11.5px; line-height:1.6; text-align:left;}
+.site-footer .affiliate-note b{color:#5A4A26;}
+
+/* affiliate cta */
+.cpa-box{margin-top:10px; padding:12px 13px; border-radius:12px; background:#FFF9EC; border:1px solid #F0DDB4; display:flex; flex-direction:column; gap:6px;}
+.cpa-head{display:flex; align-items:flex-start; gap:6px; margin:0; font-size:13.5px; font-weight:800; color:var(--text-strong); line-height:1.45;}
+.cpa-tag{flex:0 0 auto; display:inline-block; margin-top:1px; font-size:10.5px; font-weight:800; color:#7A4A00; background:#FFE2A8; border-radius:999px; padding:2px 7px; line-height:1.4; letter-spacing:.02em;}
+.cpa-btn{display:inline-flex; align-items:center; justify-content:center; gap:4px; align-self:flex-start; font-size:13px; font-weight:800; color:#fff; background:var(--navy); text-decoration:none; padding:9px 14px; border-radius:10px; min-height:40px; line-height:1.3;}
+.cpa-btn:hover{background:var(--navy-2);}
+.cpa-btn:focus-visible{outline:2px solid var(--orange); outline-offset:2px;}
+.cpa-note{margin:0; font-size:11.5px; color:#7C6337; line-height:1.5;}
+.cpa-list{margin:0; padding:0; list-style:none; display:grid; gap:8px;}
+.cpa-item{background:#F8FAFC; border:1px solid var(--border); border-radius:12px; padding:11px 12px; display:flex; flex-direction:column; gap:5px;}
+.cpa-item-title{display:flex; align-items:center; gap:6px; font-size:13.5px; font-weight:800; color:var(--text-strong); line-height:1.4;}
+.cpa-item-title .cpa-tag{margin-top:0;}
+.cpa-item-sub{margin:0; font-size:12.5px; color:#40556B; line-height:1.5;}
+.cpa-item .cpa-btn{margin-top:2px;}
 
 @media (min-width:600px){
   .app{padding:20px 20px 52px;}
@@ -384,6 +401,12 @@ button,input{font-family:inherit}
         <div class="phase-body">
           <label class="task"><input type="checkbox" data-task="d30-1"><span>이사 날짜와 전체 예산 정하기 (중개보수·이사비·입주청소비 포함)</span></label>
           <label class="task"><input type="checkbox" data-task="d30-2"><span>이사 업체 2곳 이상에서 견적 받아 비교하기</span></label>
+          <!-- 제휴 CTA: 포장이사(알바리치 24번가, moving_tools_web) -->
+          <div class="cpa-box" data-cpa="move">
+            <p class="cpa-head"><span class="cpa-tag">제휴</span><span>포장이사 견적, 여러 업체를 한 번에 비교해 보세요</span></p>
+            <a class="cpa-btn" href="https://www.albarich.net/pt/NbkG3MewYk" target="_blank" rel="sponsored noopener noreferrer">무료 비교 견적 받기 →</a>
+            <p class="cpa-note">이 링크를 통해 상담 신청하시면 저희가 수수료를 받습니다. 이용자에게 추가 비용은 없습니다.</p>
+          </div>
           <label class="task"><input type="checkbox" data-task="d30-3"><span>계약할 집의 등기부등본·건축물대장 확인하기</span></label>
           <label class="task"><input type="checkbox" data-task="d30-4"><span>전·월세 계약 시 보증금 5% 이상 지급하고 확정일자 받기</span></label>
           <label class="task"><input type="checkbox" data-task="d30-5"><span>전세자금대출(버팀목 등) 사전 상담하기 — 대출희망일은 접수 30일 이후</span></label>
@@ -659,6 +682,12 @@ button,input{font-family:inherit}
           <span class="rec-label">추천 이사 방식</span>
           <strong id="volumeRecommend">—</strong>
         </div>
+        <!-- 제휴 CTA: 포장이사(알바리치 24번가, moving_tools_web) — 2.5톤 이상 구간에서 표시 -->
+        <div class="cpa-box" id="volumeCpa" data-cpa="move_volume" hidden>
+          <p class="cpa-head"><span class="cpa-tag">제휴</span><span id="volumeCpaTitle">계산한 짐량 그대로 포장이사 비교 견적 받아보기</span></p>
+          <a class="cpa-btn" href="https://www.albarich.net/pt/NbkG3MewYk" target="_blank" rel="sponsored noopener noreferrer">무료 비교 견적 받기 →</a>
+          <p class="cpa-note">이 링크를 통해 상담 신청하시면 저희가 수수료를 받습니다. 이용자에게 추가 비용은 없습니다.</p>
+        </div>
         <ul class="tips" id="volumeTips"></ul>
         <p class="vehicle-note">차량 적재 기준(1톤 6 CBM · 2.5톤 13 CBM · 5톤 25 CBM)은 일반적인 추정치로, 차량 길이와 업체 적재 방식에 따라 달라질 수 있습니다. 계단·사다리차 여부에 따라 차량이나 인원이 달라질 수 있습니다.</p>
       </div>
@@ -909,6 +938,30 @@ button,input{font-family:inherit}
       </ul>
     </div>
 
+    <!-- 제휴 CTA: 입주청소(알바리치 24번가 청소, moving_tools_web_clean) · 인테리어(디비디비딥 집닥(가정), moving_tools_web_interior) · 커튼·블라인드(디비디비딥 커튼명장, moving_tools_web_curtain) -->
+    <div class="card" id="movingCpaCard">
+      <h2 class="section-title"><span class="ico" aria-hidden="true">🏠</span> 새 집 입주 때 함께 챙길 것</h2>
+      <p class="section-desc">이사·입주 준비와 함께 미리 견적을 비교해 두면 좋은 항목을 모았습니다. 아래 링크는 제휴 링크입니다.</p>
+      <ul class="cpa-list">
+        <li class="cpa-item" data-cpa="clean">
+          <span class="cpa-item-title"><span class="cpa-tag">제휴</span> 입주청소 비교 견적</span>
+          <span class="cpa-item-sub">이사 전후 집 전체 청소, 여러 업체 견적을 비교해 보세요.</span>
+          <a class="cpa-btn" href="https://www.albarich.net/pt/HmZOPg7cAw" target="_blank" rel="sponsored noopener noreferrer">무료 비교 견적 받기 →</a>
+        </li>
+        <li class="cpa-item" data-cpa="interior">
+          <span class="cpa-item-title"><span class="cpa-tag">제휴</span> 인테리어 견적 신청</span>
+          <span class="cpa-item-sub">입주 전 아파트·빌라·주택 인테리어가 필요하다면 견적을 신청해 보세요.</span>
+          <a class="cpa-btn" href="https://dbdbdeep.com/ma/link.php?lncd=S00269797CC06156098U" target="_blank" rel="sponsored noopener noreferrer">인테리어 견적 신청하기 →</a>
+        </li>
+        <li class="cpa-item" data-cpa="curtain">
+          <span class="cpa-item-title"><span class="cpa-tag">제휴</span> 커튼·블라인드 맞춤 견적</span>
+          <span class="cpa-item-sub">거실·침실 창문에 맞는 커튼·블라인드 견적을 받아 보세요.</span>
+          <a class="cpa-btn" href="https://dbdbdeep.com/ma/link.php?lncd=S00281518OC06156084S" target="_blank" rel="sponsored noopener noreferrer">무료 견적 신청하기 →</a>
+        </li>
+      </ul>
+      <p class="cpa-note" style="margin-top:8px;">이 링크를 통해 상담·견적 신청을 하시면 저희가 수수료를 받습니다. 이용자에게 추가 비용은 없습니다.</p>
+    </div>
+
     <div class="card">
       <h2 class="section-title"><span class="ico" aria-hidden="true">⚠️</span> 신청 전 꼭 확인하세요</h2>
       <ul class="notice-list">
@@ -925,6 +978,7 @@ button,input{font-family:inherit}
   </main>
 
   <footer class="site-footer">
+    <p class="affiliate-note"><b>제휴 안내</b> · 이 페이지에는 제휴마케팅 링크가 포함되어 있으며, 링크를 통한 상담 신청 시 일정 수수료를 받습니다. 이용자에게 추가 비용은 없습니다. 도구의 계산 결과는 제휴 링크와 무관합니다.</p>
     <p>이 도구는 참고용입니다. 중개보수 요율·대출·지원금 조건은 법령과 공고에 따라 달라질 수 있으니 실제 계약·신청 전 해당 기관의 최신 공고를 확인하세요.</p>
     <p class="footer-meta">기준일 2026년 12월 18일 · 외부 프로그램 없이 브라우저에서 바로 동작합니다.</p>
   </footer>
@@ -1581,6 +1635,8 @@ button,input{font-family:inherit}
   var volumeTips = $('#volumeTips');
   var volumeMeter = $('#volumeMeter');
   var volumeStickyText = $('#volumeStickyText');
+  var volumeCpa = $('#volumeCpa');
+  var volumeCpaTitle = $('#volumeCpaTitle');
   var volPresetHint = $('#volPresetHint');
   var volTypeButtons = $all('.vol-type-btn');
 
@@ -1667,6 +1723,7 @@ button,input{font-family:inherit}
       volumeRecommend.textContent = '—';
       volumeTips.innerHTML = '';
       volumeStickyText.textContent = '예상 0 CBM · 수량을 선택하세요';
+      if (volumeCpa) volumeCpa.hidden = true;
       return;
     }
 
@@ -1681,6 +1738,15 @@ button,input{font-family:inherit}
     volumeTips.innerHTML = tipsHtml;
 
     volumeStickyText.textContent = '예상 ' + formatCbm(res.cbm) + ' CBM · 추천 ' + res.tier.name;
+
+    /* 제휴 CTA: 1톤(소형·원룸) 구간은 캠페인 취소 DB 기준에 해당해 숨김, 2.5톤 이상에서 표시 */
+    if (volumeCpa) {
+      var showCpa = res.tierIndex >= 1;
+      volumeCpa.hidden = !showCpa;
+      if (showCpa && volumeCpaTitle) {
+        volumeCpaTitle.textContent = '계산한 ' + formatCbm(res.cbm) + ' CBM 그대로 포장이사 비교 견적 받아보기';
+      }
+    }
   }
 
   function applyPreset(key) {
