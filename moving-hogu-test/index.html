@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ff5a1f">
+<meta name="color-scheme" content="light dark">
+<title>이사·자취 호구 지수 테스트 | 10초 만에 내 방어력 체크!</title>
+<meta name="description" content="10문항 10초! 이사·자취 현장에서 돈 새는 순간, 당신의 방어력은 몇 점일까요? 결과 카드 저장·공유형 무료 테스트. 유형 5종 수집 도전!">
+<style>
+:root{
+  --bg:#fff7ee;
+  --bg-2:#ffe9d4;
+  --surface:#ffffff;
+  --surface-2:#fff1e3;
+  --ink:#231a13;
+  --text:#2a1f17;
+  --muted:#7d6a59;
+  --border:#ecd9c4;
+  --line:#1f1710;
+  --primary:#ff5a1f;
+  --primary-dark:#b83908;
+  --primary-soft:#ffe1d2;
+  --accent:#0f9d7a;
+  --accent-soft:#d9f5ec;
+  --good:#0f8a55;
+  --good-soft:#dcf4e4;
+  --mid:#a86b00;
+  --mid-soft:#fdecc8;
+  --bad:#c93636;
+  --bad-soft:#fde0dc;
+  --yellow:#ffcf3f;
+  --pink:#ff9fbb;
+  --mint:#8ee6c8;
+  --shadow:0 4px 0 rgba(35,26,19,.13);
+  --shadow-lg:0 14px 40px rgba(35,26,19,.12);
+  --radius:22px;
+  --font:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","맑은 고딕",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16110d;
+    --bg-2:#2a1c12;
+    --surface:#201914;
+    --surface-2:#2b221b;
+    --ink:#f8ecdf;
+    --text:#f3e7da;
+    --muted:#b6a390;
+    --border:#3d3026;
+    --line:#f3e7da;
+    --primary:#ff7a45;
+    --primary-dark:#c9491a;
+    --primary-soft:#3b2115;
+    --accent:#3fd3a8;
+    --accent-soft:#14382d;
+    --good:#4bd68f;
+    --good-soft:#163827;
+    --mid:#f2b544;
+    --mid-soft:#3b2c12;
+    --bad:#ff7a6e;
+    --bad-soft:#3d1e1a;
+    --shadow:0 4px 0 rgba(0,0,0,.45);
+    --shadow-lg:0 14px 40px rgba(0,0,0,.5);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16110d;
+  --bg-2:#2a1c12;
+  --surface:#201914;
+  --surface-2:#2b221b;
+  --ink:#f8ecdf;
+  --text:#f3e7da;
+  --muted:#b6a390;
+  --border:#3d3026;
+  --line:#f3e7da;
+  --primary:#ff7a45;
+  --primary-dark:#c9491a;
+  --primary-soft:#3b2115;
+  --accent:#3fd3a8;
+  --accent-soft:#14382d;
+  --good:#4bd68f;
+  --good-soft:#163827;
+  --mid:#f2b544;
+  --mid-soft:#3b2c12;
+  --bad:#ff7a6e;
+  --bad-soft:#3d1e1a;
+  --shadow:0 4px 0 rgba(0,0,0,.45);
+  --shadow-lg:0 14px 40px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+:root[data-theme="light"]{color-scheme:light}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{
+  margin:0;min-height:100vh;position:relative;
+  color:var(--text);font-family:var(--font);font-size:16px;line-height:1.6;
+  word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(900px 500px at 100% -10%, var(--bg-2), transparent 65%),
+    radial-gradient(700px 420px at -10% 30%, var(--bg-2), transparent 60%),
+    var(--bg);
+  transition:background-color .25s ease,color .25s ease;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(var(--border) 1px, transparent 1px),linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 0%, rgba(0,0,0,.55), transparent 72%);
+  mask-image:radial-gradient(ellipse at 50% 0%, rgba(0,0,0,.55), transparent 72%);
+}
+button,input,textarea{font-family:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px;border-radius:8px}
+::selection{background:var(--yellow);color:#231a13}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;z-index:99}
+.skip:focus{left:8px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  max-width:1040px;margin:0 auto;padding:12px 16px;
+  background:transparent;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1.5px solid transparent;
+}
+.topbar.is-scrolled{background:var(--bg);background:color-mix(in srgb, var(--bg) 88%, transparent);border-bottom-color:var(--border)}
+.brand{
+  display:inline-flex;align-items:center;gap:8px;background:none;border:0;cursor:pointer;
+  font-weight:900;font-size:15px;letter-spacing:-.02em;color:var(--ink);padding:8px 6px;min-height:44px;
+}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw}
+.theme-btn{
+  border:2px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:999px;padding:8px 14px;min-height:40px;font-weight:800;font-size:13.5px;cursor:pointer;
+  box-shadow:var(--shadow);white-space:nowrap;transition:transform .12s ease;
+}
+.theme-btn:active{transform:translateY(2px)}
+
+.wrap{max-width:1040px;margin:0 auto;padding:8px 16px 40px}
+html[data-wide] .wrap,html[data-wide] .topbar,html[data-wide] .foot{max-width:1180px}
+.screen{animation:screen-in .32s ease both}
+@keyframes screen-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:52px;padding:12px 20px;border-radius:16px;
+  border:2px solid var(--line);background:var(--surface);color:var(--ink);
+  font-weight:800;font-size:16px;letter-spacing:-.01em;cursor:pointer;text-decoration:none;
+  box-shadow:var(--shadow);transition:transform .12s ease,box-shadow .12s ease,background-color .15s ease;
+  line-height:1.25;text-align:center;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(35,26,19,.16)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(35,26,19,.18)}
+.btn-primary{background:var(--primary);color:#fff;border-color:var(--line)}
+.btn-primary:hover{background:#ff6a33}
+:root[data-theme="dark"] .btn-primary{border-color:#ffb695}
+.btn-ghost{background:transparent;box-shadow:none}
+.btn-ghost:hover{background:var(--surface-2);box-shadow:none;transform:none}
+.btn-xl{min-height:64px;font-size:19px;padding:16px 30px;border-radius:20px}
+.btn-block{width:100%}
+
+/* ---------- intro ---------- */
+.intro-grid{display:grid;gap:22px;padding-top:12px}
+.kicker{
+  display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;
+  background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:6px 14px;
+  font-size:13.5px;font-weight:800;letter-spacing:-.01em;box-shadow:var(--shadow);
+}
+.hero-title{
+  margin:0 0 10px;font-size:clamp(38px, 10.4vw, 68px);line-height:1.06;font-weight:900;letter-spacing:-.045em;color:var(--ink);
+}
+.hero-title mark{
+  background:linear-gradient(180deg, transparent 52%, var(--yellow) 52%, var(--yellow) 92%, transparent 92%);
+  color:inherit;padding:0 4px;border-radius:4px;
+}
+.hero-sub{margin:0 0 12px;font-size:clamp(19px, 4.6vw, 26px);font-weight:900;color:var(--primary);letter-spacing:-.02em}
+.hero-desc{margin:0 0 22px;color:var(--muted);font-size:15.5px;font-weight:600;max-width:520px}
+.hero-cta{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.hero-note{margin:0;font-size:13.5px;font-weight:700;color:var(--muted)}
+
+.hero-art{position:relative;min-height:224px;display:flex;align-items:center;justify-content:center;padding:24px 0 12px}
+.art-stack{position:relative;width:270px;height:200px}
+.box{
+  position:absolute;display:flex;align-items:center;justify-content:center;
+  background:#d9a066;border:2.5px solid var(--line);border-radius:12px;
+  color:#3a2412;font-weight:900;font-size:15px;letter-spacing:-.02em;
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.box .tape{position:absolute;left:50%;top:-4px;bottom:-4px;width:30px;transform:translateX(-50%);background:#f6d9a8;border-left:2px solid var(--line);border-right:2px solid var(--line)}
+.box-label{position:relative;z-index:2;padding:1px 7px;border-radius:8px;background:rgba(255,248,238,.9);line-height:1.3}
+.box-a{left:50%;top:32px;width:122px;height:122px;transform:translateX(-50%) rotate(-4deg);background:#e1ab70}
+.box-a .box-label{background:transparent;padding:0;font-size:40px}
+.box-b{left:6px;bottom:0;width:98px;height:90px;transform:rotate(5deg);z-index:1;background:#c98f55}
+.box-c{right:4px;bottom:2px;width:104px;height:82px;transform:rotate(-6deg);z-index:3;background:#edbd86}
+.tag{
+  position:absolute;z-index:6;padding:6px 12px;border:2px solid var(--line);border-radius:10px;
+  font-size:12.5px;font-weight:900;letter-spacing:-.02em;box-shadow:var(--shadow);white-space:nowrap;
+}
+.tag-1{left:0;top:0;background:var(--yellow);transform:rotate(-4deg)}
+.tag-2{right:0;top:46px;background:var(--pink);transform:rotate(3deg);color:#3a1020}
+.tag-3{right:0;bottom:0;background:var(--mint);transform:rotate(-3deg);color:#0b2e24}
+
+.dex{margin-top:34px}
+.dex-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin-bottom:14px}
+.dex-head h2{margin:0;font-size:22px;font-weight:900;letter-spacing:-.03em;color:var(--ink)}
+.dex-count{display:inline-block;background:var(--primary);color:#fff;font-size:12.5px;font-weight:900;padding:2px 9px;border-radius:999px;vertical-align:middle;margin-left:4px}
+.dex-head p{margin:0;font-size:13.5px;color:var(--muted);font-weight:700}
+.dex-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:10px}
+.dex-card{
+  display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid var(--line);
+  border-radius:18px;padding:12px 14px;box-shadow:var(--shadow);
+}
+.dex-emoji{flex:0 0 auto;width:48px;height:48px;display:grid;place-items:center;font-size:26px;background:var(--surface-2);border-radius:14px;border:1.5px solid var(--border)}
+.dex-info{min-width:0;flex:1}
+.dex-name-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
+.dex-name{font-weight:900;font-size:16.5px;letter-spacing:-.02em;color:var(--ink)}
+.dex-range{font-size:11.5px;font-weight:900;color:var(--muted);background:var(--surface-2);border:1.5px solid var(--border);padding:1px 8px;border-radius:999px;white-space:nowrap}
+.dex-hook{margin:2px 0 0;font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.45}
+.dex-card.is-collected{border-color:var(--accent);background:linear-gradient(0deg, var(--accent-soft), var(--accent-soft)), var(--surface)}
+.dex-owned{margin-left:auto;font-size:11px;font-weight:900;color:var(--accent);white-space:nowrap}
+.intro-disc{margin:24px 0 0;font-size:12px;color:var(--muted);text-align:center;font-weight:600}
+
+/* ---------- quiz ---------- */
+.quiz-screen{max-width:720px;margin:0 auto;padding-top:14px}
+.quiz-top{display:flex;align-items:center;gap:10px;font-weight:900;font-size:14px;margin-bottom:10px}
+.quiz-step{background:var(--ink);color:var(--bg);padding:4px 12px;border-radius:999px;font-variant-numeric:tabular-nums}
+.quiz-scene{color:var(--primary);font-weight:900}
+.quiz-run{margin-left:auto;color:var(--muted);font-weight:800}
+.quiz-run b{color:var(--ink);font-size:17px;font-variant-numeric:tabular-nums}
+.tape-bar{
+  height:16px;border-radius:999px;border:2px solid var(--line);background:var(--surface);overflow:hidden;
+  box-shadow:var(--shadow);margin-bottom:16px;
+}
+.tape-fill{
+  height:100%;width:0%;border-radius:999px;
+  background:repeating-linear-gradient(-45deg, var(--primary) 0 12px, #ff8a5c 12px 24px);
+  transition:width .3s cubic-bezier(.22,1,.36,1);
+}
+.q-card{
+  background:var(--surface);border:2.5px solid var(--line);border-radius:26px;padding:22px 18px 18px;
+  box-shadow:var(--shadow-lg);position:relative;
+}
+.q-emoji{
+  width:62px;height:62px;display:grid;place-items:center;font-size:32px;
+  background:var(--surface-2);border:2px solid var(--line);border-radius:18px;margin-bottom:14px;
+}
+.q-prompt{margin:0 0 18px;font-size:clamp(19px, 4.9vw, 23px);line-height:1.42;font-weight:900;letter-spacing:-.025em;color:var(--ink)}
+.q-options{display:flex;flex-direction:column;gap:10px}
+.q-opt{
+  display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;
+  background:var(--surface-2);border:2px solid var(--line);border-radius:18px;
+  padding:14px 14px;min-height:58px;cursor:pointer;color:var(--ink);
+  font-size:15.5px;font-weight:700;line-height:1.45;letter-spacing:-.015em;
+  transition:transform .12s ease,background-color .15s ease,border-color .15s ease,opacity .2s ease;
+  box-shadow:0 3px 0 rgba(35,26,19,.12);
+}
+.q-opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--primary);background:var(--surface)}
+.q-opt:disabled{cursor:default}
+.opt-key{
+  flex:0 0 auto;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;
+  background:var(--ink);color:var(--bg);font-size:13px;font-weight:900;margin-top:1px;
+}
+.opt-txt{flex:1;min-width:0}
+.q-opt.is-chosen{transform:none}
+.q-opt.is-chosen.is-good{background:var(--good-soft);border-color:var(--good)}
+.q-opt.is-chosen.is-mid{background:var(--mid-soft);border-color:var(--mid)}
+.q-opt.is-chosen.is-bad{background:var(--bad-soft);border-color:var(--bad)}
+.q-opt.is-chosen.is-good .opt-key{background:var(--good);color:#fff}
+.q-opt.is-chosen.is-mid .opt-key{background:var(--mid);color:#fff}
+.q-opt.is-chosen.is-bad .opt-key{background:var(--bad);color:#fff}
+.q-opt.is-dim{opacity:.42}
+.q-feedback{
+  margin-top:14px;padding:12px 14px;border-radius:16px;border:2px solid var(--line);
+  font-size:14.5px;font-weight:800;line-height:1.45;letter-spacing:-.01em;
+  animation:pop-in .22s ease both;
+}
+.q-feedback.is-good{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.q-feedback.is-mid{background:var(--mid-soft);border-color:var(--mid);color:var(--mid)}
+.q-feedback.is-bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+@keyframes pop-in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.quiz-hint{margin:14px 0 0;text-align:center;font-size:12.5px;color:var(--muted);font-weight:700}
+kbd{display:inline-block;background:var(--surface);border:1.5px solid var(--line);border-radius:6px;padding:0 6px;font-size:11.5px;font-weight:900;box-shadow:0 2px 0 rgba(35,26,19,.14)}
+
+/* ---------- result ---------- */
+.result-grid{display:grid;gap:16px;padding-top:10px}
+.col-main,.col-side{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+.ticket{
+  background:var(--surface);border:2.5px solid var(--line);border-radius:26px;padding:18px 16px 16px;
+  box-shadow:var(--shadow-lg);position:relative;overflow:hidden;
+}
+.ticket::before,.ticket::after{
+  content:"";position:absolute;top:44px;width:22px;height:22px;border-radius:50%;
+  background:var(--bg);border:2.5px solid var(--line);
+}
+.ticket::before{left:-13px}
+.ticket::after{right:-13px}
+.ticket-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;font-weight:900;color:var(--muted);letter-spacing:-.01em;padding-bottom:12px;border-bottom:2px dashed var(--border)}
+.ticket-no{font-variant-numeric:tabular-nums}
+.ticket-body{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 0 6px;text-align:center}
+.ring-wrap{position:relative;width:190px;height:190px;flex:0 0 auto}
+.ring{width:100%;height:100%;display:block}
+.ring-bg{fill:none;stroke:var(--surface-2);stroke-width:17}
+.ring-fg{fill:none;stroke:var(--primary);stroke-width:17;stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.22,1,.36,1)}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-num{font-size:56px;font-weight:900;line-height:1;letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
+.ring-max{font-size:13px;font-weight:800;color:var(--muted);margin-top:2px}
+.ticket-type{min-width:0}
+.type-badge{
+  display:inline-flex;align-items:center;gap:8px;background:var(--primary-soft);border:2px solid var(--line);
+  border-radius:999px;padding:8px 16px 8px 10px;box-shadow:var(--shadow);max-width:100%;
+}
+.type-emoji{font-size:22px;line-height:1}
+.type-name{font-weight:900;font-size:clamp(19px, 5vw, 23px);letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+.type-nick{margin:10px 0 4px;font-weight:900;font-size:16.5px;color:var(--primary);letter-spacing:-.02em}
+.type-range{margin:0;display:inline-block;font-size:12px;font-weight:900;color:var(--muted);background:var(--surface-2);border:1.5px solid var(--border);border-radius:999px;padding:2px 10px}
+.ticket-dash{border-top:2px dashed var(--border);margin:14px 0 12px}
+.ticket-desc{margin:0 0 12px;font-size:14.5px;font-weight:600;line-height:1.62;color:var(--text)}
+.ticket-meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--muted)}
+.ticket-meta b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+.rcard{
+  background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:16px 16px 16px;
+  box-shadow:var(--shadow);
+}
+.rcard-h{margin:0 0 10px;font-size:17px;font-weight:900;letter-spacing:-.025em;color:var(--ink)}
+.res-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.res-list li{
+  position:relative;padding:10px 12px 10px 40px;background:var(--surface-2);border:1.5px solid var(--border);border-radius:14px;
+  font-size:14.5px;font-weight:700;line-height:1.5;letter-spacing:-.01em;
+}
+.res-list li::before{position:absolute;left:12px;top:10px;font-weight:900;font-size:14px}
+.weak-list li::before{content:"😵"}
+.tip-list{counter-reset:tip}
+.tip-list li{padding-left:44px}
+.tip-list li::before{counter-increment:tip;content:counter(tip);display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--primary);color:#fff;font-size:13px;top:10px;left:10px}
+
+.collect-card{background:linear-gradient(0deg, var(--surface-2), var(--surface-2)), var(--surface)}
+.collect-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.collect-count{font-size:14px;font-weight:900;color:var(--primary);font-variant-numeric:tabular-nums;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:2px 10px}
+.collect-badges{display:flex;gap:6px;margin:4px 0 10px}
+.collect-badge{
+  flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 6px;
+  border-radius:14px;border:1.5px solid var(--border);background:var(--surface);
+  opacity:.55;filter:grayscale(1);transition:transform .15s ease;
+}
+.collect-badge.is-collected{opacity:1;filter:none;border-color:var(--line);box-shadow:var(--shadow);transform:translateY(-2px)}
+.collect-badge .cb-emoji{font-size:20px;line-height:1.2}
+.collect-badge .cb-name{font-size:10.5px;font-weight:900;letter-spacing:-.03em;text-align:center;line-height:1.2;color:var(--ink);word-break:keep-all}
+.collect-badge.is-new::after{content:"NEW";font-size:8.5px;font-weight:900;color:#fff;background:var(--primary);border-radius:999px;padding:0 5px;line-height:1.5}
+.collect-msg{margin:0 0 10px;font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.5}
+
+.card-card .card-preview-wrap{
+  display:flex;justify-content:center;background:var(--surface-2);border:1.5px solid var(--border);border-radius:18px;padding:12px;margin-bottom:12px;
+}
+#cardImg{width:100%;max-width:300px;height:auto;border-radius:12px;border:2px solid var(--line);box-shadow:var(--shadow);display:block}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px}
+.btn-row .btn{flex:1 1 140px;min-height:48px;font-size:14.5px;padding:10px 14px}
+.card-hint{margin:10px 0 0;font-size:12px;color:var(--muted);font-weight:600}
+.share-details{margin-top:10px}
+.share-details summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--muted);padding:6px 0}
+#shareText{width:100%;margin-top:8px;border:1.5px solid var(--border);border-radius:14px;background:var(--surface-2);color:var(--text);font-size:13px;line-height:1.55;padding:10px 12px;resize:vertical;font-weight:600}
+
+.check-sub{margin:-4px 0 10px;font-size:13px;color:var(--muted);font-weight:700}
+.check-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.check-item{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:14px;
+  background:var(--surface-2);border:1.5px solid var(--border);cursor:pointer;font-weight:700;font-size:14.5px;line-height:1.45;
+}
+.check-item input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:22px;height:22px;margin:1px 0 0;border:2px solid var(--line);border-radius:7px;background:var(--surface);display:grid;place-items:center;cursor:pointer}
+.check-item input::after{content:"";width:11px;height:6px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translateY(-1px);opacity:0}
+.check-item input:checked{background:var(--accent);border-color:var(--accent)}
+.check-item input:checked::after{opacity:1}
+.check-item:has(input:checked){background:var(--accent-soft)}
+.check-item:has(input:checked) span{text-decoration:line-through;color:var(--muted)}
+
+.cta-block{display:flex;flex-direction:column;gap:8px}
+.cta-card{
+  display:flex;align-items:center;gap:12px;text-decoration:none;
+  background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:14px;
+  box-shadow:var(--shadow);transition:transform .12s ease;
+}
+.cta-card:hover{transform:translateY(-2px)}
+.cta-card.cta-cpa{background:linear-gradient(135deg, var(--primary) 0%, #ff8a4c 100%);color:#fff}
+.cta-card.cta-cpa .cta-ico{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.4)}
+.cta-card.cta-cpa .cta-txt span{color:rgba(255,255,255,.92)}
+.cta-card.cta-coupang{background:linear-gradient(135deg, #fff3d6 0%, #ffe3b8 100%);color:#2a1f17}
+:root[data-theme="dark"] .cta-card.cta-coupang{background:linear-gradient(135deg, #3a2c14 0%, #4a3518 100%);color:var(--text)}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .cta-card.cta-coupang{background:linear-gradient(135deg, #3a2c14 0%, #4a3518 100%);color:var(--text)}
+  :root:not([data-theme="light"]) .cta-card.cta-cpa .cta-ico{border-color:rgba(255,255,255,.4)}
+}
+.cta-ico{
+  flex:0 0 auto;width:46px;height:46px;display:grid;place-items:center;font-size:24px;
+  background:var(--surface-2);border:1.5px solid var(--border);border-radius:14px;
+}
+.cta-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cta-txt strong{font-weight:900;font-size:16px;letter-spacing:-.02em;line-height:1.3}
+.cta-txt span{font-size:12.5px;font-weight:600;line-height:1.42;color:var(--muted)}
+.cta-tag{font-style:normal;align-self:flex-start;margin-top:3px;font-size:10.5px;font-weight:900;background:var(--yellow);color:#231a13;border-radius:999px;padding:1px 8px}
+.cta-go{flex:0 0 auto;font-weight:900;font-size:18px}
+.disclosure{margin:0 2px 2px;font-size:11.5px;line-height:1.5;color:var(--muted);font-weight:600}
+.ad-slot{
+  margin-top:6px;display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:84px;border:2px dashed var(--border);border-radius:18px;background:var(--surface-2);
+  color:var(--muted);font-size:12.5px;font-weight:700;letter-spacing:.02em;
+}
+.ad-tag{font-size:10px;font-weight:900;border:1.5px solid var(--border);border-radius:6px;padding:1px 5px}
+.end-actions{display:flex;gap:8px}
+.end-actions .btn{flex:1}
+
+/* ---------- sheet (types modal) ---------- */
+.sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(20,14,10,.55);padding:0}
+.sheet-panel{
+  width:100%;max-width:640px;max-height:88vh;overflow:auto;background:var(--surface);
+  border:2.5px solid var(--line);border-radius:26px 26px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));
+  box-shadow:var(--shadow-lg);animation:sheet-up .26s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes sheet-up{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.sheet-head h2{margin:0;font-size:21px;font-weight:900;letter-spacing:-.03em;color:var(--ink)}
+.sheet-x{width:40px;height:40px;border-radius:12px;border:2px solid var(--line);background:var(--surface-2);color:var(--ink);font-size:18px;font-weight:900;cursor:pointer}
+.sheet-progress{margin:0 0 12px;font-size:13.5px;font-weight:800;color:var(--primary)}
+.sheet-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.sheet-item{border:2px solid var(--border);border-radius:18px;padding:12px 14px;background:var(--surface-2);opacity:.72}
+.sheet-item.is-collected{opacity:1;border-color:var(--line);background:var(--surface);box-shadow:var(--shadow)}
+.sheet-item-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sheet-item-emoji{font-size:26px}
+.sheet-item-name{font-weight:900;font-size:16.5px;letter-spacing:-.02em;color:var(--ink)}
+.sheet-item-range{font-size:11.5px;font-weight:900;color:var(--muted);background:var(--surface-2);border:1.5px solid var(--border);border-radius:999px;padding:1px 8px}
+.sheet-owned{margin-left:auto;font-size:11.5px;font-weight:900;padding:2px 9px;border-radius:999px;background:var(--surface-2);border:1.5px solid var(--border);color:var(--muted)}
+.sheet-item.is-collected .sheet-owned{background:var(--accent);border-color:var(--accent);color:#fff}
+.sheet-item-desc{margin:8px 0 0;font-size:13px;line-height:1.55;color:var(--muted);font-weight:600}
+.sheet-item.is-collected .sheet-item-desc{color:var(--text)}
+.sheet-foot{margin-top:14px}
+.sheet-foot .btn{width:100%}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%, 20px);
+  background:var(--ink);color:var(--bg);font-size:14px;font-weight:800;padding:12px 18px;border-radius:14px;
+  box-shadow:var(--shadow-lg);z-index:80;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
+  max-width:calc(100vw - 32px);text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%, 0)}
+
+.foot{max-width:1040px;margin:0 auto;padding:20px 16px calc(28px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:12px;font-weight:600}
+.foot p{margin:2px 0}
+
+/* ---------- responsive ---------- */
+@media (min-width:560px){
+  .dex-grid{grid-template-columns:1fr 1fr}
+}
+@media (min-width:760px){
+  .wrap{padding:12px 24px 48px}
+  .topbar{padding:14px 24px}
+  .q-card{padding:28px 26px 24px}
+  .sheet{align-items:center;padding:20px}
+  .sheet-panel{border-radius:26px;padding:22px 22px 20px}
+  .ticket{padding:22px 24px 20px}
+  .rcard{padding:20px}
+}
+@media (min-width:980px){
+  .intro-grid{grid-template-columns:1.15fr .85fr;align-items:center;padding-top:26px;gap:30px}
+  .hero-art{min-height:330px;padding:30px 0 16px}
+  .art-stack{transform:scale(1.32)}
+  .tag-1{left:5%;top:14px}
+  .tag-2{right:4%;top:76px}
+  .tag-3{right:7%;bottom:20px}
+  .dex-grid{grid-template-columns:repeat(5, 1fr)}
+  .dex-card{flex-direction:column;align-items:flex-start;gap:8px;padding:14px}
+  .dex-name-row{flex-direction:column;align-items:flex-start;gap:4px}
+  .dex-hook{font-size:12.5px}
+  .result-grid{grid-template-columns:1.02fr .98fr;align-items:start;gap:20px}
+  .ticket-body{flex-direction:row;text-align:left;gap:20px;align-items:center;padding:20px 0 8px}
+  .ring-wrap{width:200px;height:200px}
+  .ring-num{font-size:60px}
+  .btn-row .btn{flex:1 1 120px}
+  #cardImg{max-width:340px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="topbar" id="topbar">
+  <button type="button" class="brand" id="brandHome" aria-label="처음 화면으로 이동">
+    <span aria-hidden="true">📦</span><span>이사·자취 호구 지수 테스트</span>
+  </button>
+  <button type="button" class="theme-btn" id="themeToggle" aria-label="다크 모드로 바꾸기">🌙 다크</button>
+</header>
+
+<main class="wrap" id="main">
+
+  <!-- ================= INTRO ================= -->
+  <section id="screenIntro" class="screen" aria-labelledby="introTitle">
+    <div class="intro-grid">
+      <div class="hero">
+        <p class="kicker"><span aria-hidden="true">📦</span> 10문항 · 10초 · 결과 카드 공유</p>
+        <h1 id="introTitle" class="hero-title">이사·자취<br><mark>호구 지수</mark> 테스트</h1>
+        <p class="hero-sub">10초 만에 내 방어력 체크!</p>
+        <p class="hero-desc">이삿짐 싸다가 “현장에서 5만 원만요”에 지갑 연 적 있죠?<br>이사·자취 현장에서 호구 잡히기 쉬운 10가지 순간, 당신은 몇 점일까요?</p>
+        <div class="hero-cta">
+          <button type="button" id="btnStart" class="btn btn-primary btn-xl">테스트 시작하기 <span aria-hidden="true">→</span></button>
+          <p class="hero-note" id="introCollected" data-test="intro-collected">아직 모은 유형이 없어요 · 첫 유형을 뽑아 보세요!</p>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-stack">
+          <div class="box box-b"><span class="tape"></span><span class="box-label">이사 짐</span></div>
+          <div class="box box-a"><span class="tape"></span><span class="box-label">📦</span></div>
+          <div class="box box-c"><span class="tape"></span><span class="box-label">자취</span></div>
+        </div>
+        <span class="tag tag-1">“현장에서 5만 원만요”</span>
+        <span class="tag tag-2">“손 없는 날은 할증이요”</span>
+        <span class="tag tag-3">“창틀은 추가요~”</span>
+      </div>
+    </div>
+
+    <div class="dex">
+      <div class="dex-head">
+        <h2>유형 도감 <span class="dex-count">총 5종</span></h2>
+        <p>아래 5가지 중 당신은 어디에 속할까요?</p>
+      </div>
+      <ul class="dex-grid" id="introDex" data-test="intro-dex"></ul>
+    </div>
+    <p class="intro-disc">재미로 보는 테스트예요. 실제 견적·계약 내용은 반드시 서면으로 확인하세요. · 특정 업체와 무관한 정보 콘텐츠입니다.</p>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section id="screenQuiz" class="screen quiz-screen" aria-labelledby="qPrompt" hidden>
+    <div class="quiz-top">
+      <span class="quiz-step" id="qStep" data-test="q-step">1 / 10</span>
+      <span class="quiz-scene" id="qScene" data-test="q-scene">견적서 특약</span>
+      <span class="quiz-run">방어력 <b id="qRunning" data-test="q-running">0</b></span>
+    </div>
+    <div class="tape-bar" id="qBarWrap" role="progressbar" aria-label="테스트 진행률" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+      <div class="tape-fill" id="qBar"></div>
+    </div>
+    <div class="q-card" id="qCard" data-answered="false">
+      <div class="q-emoji" id="qEmoji" aria-hidden="true">📄</div>
+      <h2 class="q-prompt" id="qPrompt" data-test="q-prompt"></h2>
+      <div class="q-options" id="qOptions" role="group" aria-label="답변 선택"></div>
+      <div class="q-feedback" id="qFeedback" role="status" aria-live="polite" data-test="q-feedback" hidden></div>
+    </div>
+    <p class="quiz-hint">키보드 <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 으로도 고를 수 있어요 · 고르면 바로 다음 문제로!</p>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section id="screenResult" class="screen" aria-labelledby="resTypeName" hidden>
+    <div class="result-grid">
+      <div class="col-main">
+
+        <div class="ticket" data-test="res-ticket">
+          <div class="ticket-top"><span>🧾 이사·자취 방어력 영수증</span><span class="ticket-no">No. 2026·12·20</span></div>
+          <div class="ticket-body">
+            <div class="ring-wrap">
+              <svg class="ring" viewBox="0 0 220 220" aria-hidden="true">
+                <circle class="ring-bg" cx="110" cy="110" r="92"></circle>
+                <circle class="ring-fg" id="scoreRing" cx="110" cy="110" r="92" transform="rotate(-90 110 110)"></circle>
+              </svg>
+              <div class="ring-center">
+                <span class="ring-num" id="resScore" data-test="res-score">0</span>
+                <span class="ring-max">/ 100</span>
+              </div>
+            </div>
+            <div class="ticket-type">
+              <div class="type-badge" id="resTypeBadge"><span class="type-emoji" id="resEmoji" aria-hidden="true">🛡️</span><span class="type-name" id="resTypeName" data-test="res-type">철벽 이사 마스터</span></div>
+              <p class="type-nick" id="resNick" data-test="res-nick"></p>
+              <p class="type-range" id="resRange" data-test="res-range"></p>
+            </div>
+          </div>
+          <div class="ticket-dash" aria-hidden="true"></div>
+          <p class="ticket-desc" id="resDesc" data-test="res-desc"></p>
+          <div class="ticket-meta">
+            <span>호구 잔여 위험도 <b id="resRisk" data-test="res-risk">0</b>%</span>
+            <span>이번 테스트 <b>10문항</b></span>
+            <span>정답 <b id="resBest" data-test="res-best">0</b> / 10</span>
+          </div>
+        </div>
+
+        <div class="rcard">
+          <h3 class="rcard-h">😵 이 유형의 약점 2가지</h3>
+          <ul class="res-list weak-list" id="resWeak" data-test="res-weak"></ul>
+        </div>
+
+        <div class="rcard">
+          <h3 class="rcard-h">🛡️ 실전 방어 팁 3가지</h3>
+          <ol class="res-list tip-list" id="resTips" data-test="res-tips"></ol>
+        </div>
+
+        <div class="rcard collect-card">
+          <div class="collect-head">
+            <h3 class="rcard-h">🎖️ 유형 도감 수집</h3>
+            <span class="collect-count" id="collectCount" data-test="collect-count">1 / 5</span>
+          </div>
+          <div class="collect-badges" id="collectBadges" data-test="collect-badges"></div>
+          <p class="collect-msg" id="collectMsg" data-test="collect-msg"></p>
+          <button type="button" class="btn btn-ghost btn-block" id="btnShowTypes">🔍 5종 유형 다 보기</button>
+        </div>
+
+        <div class="rcard card-card" id="cardSection">
+          <h3 class="rcard-h">🖼️ 결과 카드 저장·공유</h3>
+          <div class="card-preview-wrap"><img id="cardImg" alt="이사·자취 호구 지수 결과 카드 미리보기" width="1080" height="1350"></div>
+          <div class="btn-row">
+            <a id="cardDownload" class="btn btn-primary" href="#" download="이사자취-호구지수.png">⬇️ PNG 이미지 저장</a>
+            <button type="button" id="btnShare" class="btn">📤 친구에게 공유하기</button>
+            <button type="button" id="btnCopy" class="btn">📋 공유 문구 복사</button>
+          </div>
+          <p class="card-hint">휴대폰에서는 카드를 길게 눌러서 저장할 수도 있어요. · 카톡·스레드에 카드와 문구를 함께 올려 보세요!</p>
+          <details class="share-details">
+            <summary>공유 문구 직접 보기</summary>
+            <textarea id="shareText" readonly rows="7" aria-label="공유 문구"></textarea>
+          </details>
+        </div>
+      </div>
+
+      <div class="col-side">
+        <div class="rcard check-card">
+          <h3 class="rcard-h">✅ 내 유형 맞춤 체크리스트</h3>
+          <p class="check-sub">이사 전에 이것만 체크해도 방어력이 올라가요!</p>
+          <ul class="check-list" id="checkList" data-test="res-checklist"></ul>
+        </div>
+
+        <section class="cta-block" aria-labelledby="ctaTitle">
+          <h3 class="rcard-h" id="ctaTitle">💡 방어력 더 올리기</h3>
+
+          <!-- [SLOT: cpa-quote-compare] 포장이사 무료 견적 비교 링크 슬롯
+               만수르피클 배포 시: 아래 #slotCpa 의 href="#" 를 알바리치 '포장이사 24번가' 또는 디비디비딥 '모두이사' 실링크로 교체.
+               · 한 화면에 한 캠페인 링크만 사용 권장 · rel="sponsored noopener noreferrer" 유지
+               · 알바리치 링크는 캠페인 규칙상 직접적 가격 명시·특정 매체 게재 제한 있음(배포 채널 확인) -->
+          <a class="cta-card cta-cpa" id="slotCpa" data-slot="cpa-quote-compare" href="https://dbdbdeep.com/ma/link.php?lncd=S00280362TC06156067R" target="_blank" rel="sponsored noopener noreferrer">
+            <span class="cta-ico" aria-hidden="true">🧾</span>
+            <span class="cta-txt">
+              <strong>포장이사 무료 견적 비교</strong>
+              <span>여러 업체 견적을 한 번에 비교하고 “추가비 없음” 조건으로 골라 보세요.</span>
+            </span>
+            <span class="cta-go" aria-hidden="true">→</span>
+          </a>
+          <p class="disclosure" id="cpaDisclosure">※ 위 제휴 링크를 통해 상담을 신청하시면, 저희는 일정액의 수수료를 제공받습니다.</p>
+
+          <a class="cta-card cta-tools" id="linkMovingTools" href="https://a01046502424-blip.github.io/moving-tools/" target="_blank" rel="noopener noreferrer">
+            <span class="cta-ico" aria-hidden="true">🧰</span>
+            <span class="cta-txt">
+              <strong>무료 이사·자취 올인원 도구</strong>
+              <span>이사 체크리스트 · 중개보수 계산기 · 짐량(톤수) 계산 · 지원금 7종</span>
+            </span>
+            <span class="cta-go" aria-hidden="true">→</span>
+          </a>
+
+          <!-- [SLOT: coupang-item] 쿠팡 파트너스 입주템 추천 링크 슬롯 (유형별 맞춤 1개)
+               만수르피클 배포 시: 아래 #slotCoupang 의 href="#" 를 해당 상품의 쿠팡 파트너스 링크로 교체.
+               상품명·한 줄 설명은 #coupangName / #coupangWhy 를 유지(유형별 자동 변경) 또는 실상품명으로 수정.
+               · rel="sponsored noopener noreferrer" 유지 · 아래 쿠팡 파트너스 고지 문구 삭제 금지 -->
+          <a class="cta-card cta-coupang" id="slotCoupang" data-slot="coupang-item" href="#" target="_blank" rel="sponsored noopener noreferrer">
+            <span class="cta-ico" id="coupangEmoji" aria-hidden="true">🕳️</span>
+            <span class="cta-txt">
+              <strong id="coupangName">하수구 냄새 차단 트랩</strong>
+              <span id="coupangWhy">철벽인 당신에겐 냄새도 철벽으로 막아야 직성이 풀리죠.</span>
+              <em class="cta-tag">이 유형 맞춤 입주템</em>
+            </span>
+            <span class="cta-go" aria-hidden="true">→</span>
+          </a>
+          <p class="disclosure" id="coupangDisclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+          <!-- [SLOT: adsense-bottom] 하단 애드센스 배너 예약 슬롯
+               배포 후 아래 div#adSlotBottom 를 애드센스 <ins class="adsbygoogle">로 교체하고 로더 스크립트를 </body> 앞에 1회 추가 -->
+          <div class="ad-slot" id="adSlotBottom" data-ad-slot="hogu-bottom" role="complementary" aria-label="광고 자리">
+            <span class="ad-tag">AD</span><span>광고 자리 · 애드센스 예약 슬롯</span>
+          </div>
+        </section>
+
+        <div class="end-actions">
+          <button type="button" class="btn btn-primary" id="btnRetry">🔄 다시 하기</button>
+          <button type="button" class="btn" id="btnHomeFromResult">🏠 처음으로</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>이사·자취 호구 지수 테스트 · 재미로 보는 정보 콘텐츠이며 특정 업체와 무관합니다.</p>
+  <p>실제 견적·계약 조건은 반드시 서면으로 확인하세요.</p>
+</footer>
+
+<!-- 유형 도감 시트 (모달) -->
+<div id="typeSheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-panel">
+    <div class="sheet-head">
+      <h2 id="sheetTitle">5종 유형 도감</h2>
+      <button type="button" class="sheet-x" id="sheetClose" aria-label="도감 닫기">✕</button>
+    </div>
+    <p class="sheet-progress" id="sheetProgress"></p>
+    <ul class="sheet-list" id="sheetList"></ul>
+    <div class="sheet-foot"><button type="button" class="btn btn-primary" id="sheetClose2">닫기</button></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<canvas id="cardCanvas" width="1080" height="1350" hidden aria-hidden="true"></canvas>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------ */
+  /* 설정                                                                */
+  /* ------------------------------------------------------------------ */
+  var SITE = { name: '이사·자취 호구 지수 테스트', url: 'https://a01046502424-blip.github.io/moving-hogu-test/' };
+  var KEY = { collected: 'moveHogu.v1.collected', theme: 'moveHogu.v1.theme', check: 'moveHogu.v1.check.' };
+
+  function storeGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function storeSet(k, v) { try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function loadJSON(k, fb) { try { var v = storeGet(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } }
+  function $(id) { return document.getElementById(id); }
+
+  /* ------------------------------------------------------------------ */
+  /* 유형 5종 (점수 높은 순)                                              */
+  /* ------------------------------------------------------------------ */
+  var TYPES = [
+    {
+      id: 'master', name: '철벽 이사 마스터', emoji: '🛡️', min: 85, max: 100, range: '85~100점',
+      short: '철벽이사마스터', file: '철벽이사마스터',
+      hook: '견적서 작은 글씨까지 읽는 철벽 수호신',
+      nickname: '이사계의 계약서 수호신',
+      desc: '특약 한 줄, 추가비 한 푼도 그냥 넘기지 않습니다. 구두 약속은 문자로 남기고, 현장 추가비엔 “그 항목 견적서에 없었죠”를 정중하게 말할 수 있는 사람. 이삿짐보다 지갑이 먼저 철벽으로 포장돼 있습니다.',
+      weaknesses: [
+        '너무 꼼꼼해서 견적 비교에 3일은 기본 — 주변 사람들이 먼저 지칩니다',
+        '“이 정도면 됐지” 하는 타협이 없어 동네 형님과는 상극'
+      ],
+      tips: [
+        '좋은 견적일수록 “추가비 없음” 문구를 특약에 못 박으세요.',
+        '이사 당일 집 상태와 짐 상태를 1분 영상으로 남겨 두세요.',
+        '잔금은 마지막 짐까지 다 풀린 뒤에 건네세요.'
+      ],
+      checklist: [
+        '견적서 특약 “추가비 없음” 재확인',
+        '현장 추가비는 문자·카톡으로 남기기',
+        '입주 전 하자 사진·영상 촬영',
+        '전입신고·확정일자 14일 안에'
+      ],
+      coupang: { emoji: '🕳️', name: '하수구 냄새 차단 트랩', why: '철벽인 당신에겐 냄새도 철벽으로 막아야 직성이 풀리죠.' },
+      bg: ['#0e3d2c', '#1c6b4f'], accent: '#8cf5c8',
+      cardWeak: ['너무 꼼꼼해서 견적 비교에 3일은 기본', '“이 정도면 됐지” 타협이 없는 게 상극'],
+      cardTip: '좋은 견적일수록 “추가비 없음” 문구를 특약에 못 박기'
+    },
+    {
+      id: 'pro', name: '눈치 9단 프로 자취러', emoji: '😎', min: 65, max: 84, range: '65~84점',
+      short: '프로자취러', file: '프로자취러',
+      hook: '큰 것만 딱 지키는 실전 자취 고수',
+      nickname: '알아서 잘 사는 자취 고수',
+      desc: '대충은 안 당하고, 큰 것만 딱 지키는 실전파. 남들보다 반 발짝 먼저 확인하지만, 가끔 “이쯤이면 됐지” 하고 넘긴 한 줄이 나중에 발목을 잡습니다. 조금만 더 챙기면 철벽 대열에 합류합니다.',
+      weaknesses: [
+        '아는 척하다 가끔 놓치는 세부 특약 한 줄',
+        '“이쯤이면 됐지” 하다가 잔금 타이밍을 놓침'
+      ],
+      tips: [
+        '추가비 구두 약속은 그 자리에서 문자로 남기세요.',
+        '이사 후 14일 안에 전입신고 + 확정일자까지 한 번에!',
+        '입주청소·가전 설치는 “포함 범위”를 견적서에 적어 두세요.'
+      ],
+      checklist: [
+        '추가비는 문자로 남겼는지 확인',
+        '이사 후 14일 안에 확정일자 챙기기',
+        '가전 설치 항목별 비용 적어 두기',
+        '입주청소 포함 범위 확인'
+      ],
+      coupang: { emoji: '🚿', name: '퀵클 세면대 클리너', why: '자취 고수는 새 집 세면대부터 뽀득하게 시작하니까요.' },
+      bg: ['#122f5e', '#2558a8'], accent: '#9fd0ff',
+      cardWeak: ['아는 척하다 놓치는 특약 한 줄', '“이쯤이면 됐지” 하다 잔금 타이밍 놓침'],
+      cardTip: '추가비 구두 약속은 그 자리에서 문자로 남기기'
+    },
+    {
+      id: 'mid', name: '반쯤 당하는 중급자', emoji: '🤔', min: 45, max: 64, range: '45~64점',
+      short: '반쯤중급자', file: '반쯤중급자',
+      hook: '당할 뻔하다 멈추는 반쯤 깨어난 사람',
+      nickname: '느슨하지만 깨어 있는 반호구',
+      desc: '당할 뻔하다가도 “어? 이거 이상한데?” 하고 멈추는 반쯤 깨어난 사람. 그런데 사장님이 웃으며 한 번 더 말하면 슬금슬금 지갑이 열립니다. 오늘부터 특약 읽는 습관 하나면 충분히 갑옷을 입습니다.',
+      weaknesses: [
+        '“부르는 게 값”이라는 말에 한 번씩 솔깃',
+        '눈치 보다가 지갑을 먼저 여는 버릇'
+      ],
+      tips: [
+        '“추가비는 현장에서”라는 말이 나오면 일단 견적서부터 펼치세요.',
+        '손 없는 날 할증은 보통 날로 바꾸는 것만으로 안 낼 수 있어요.',
+        '입주 전 하자 영상은 퇴거 때 보증금을 지켜 줍니다.'
+      ],
+      checklist: [
+        '견적서 특약 소리 내어 읽기',
+        '손 없는 날 대신 보통 날 검색',
+        '하수구·창틀 물샘 체크',
+        '이삿짐 풀기 전 하자 촬영'
+      ],
+      coupang: { emoji: '🧴', name: '실리콘 곰팡이 제거제', why: '“나중에 치워야지” 한 화장실 곰팡이, 오늘 끝내요.' },
+      bg: ['#4a3410', '#8a5a14'], accent: '#ffd27a',
+      cardWeak: ['“부르는 게 값”이라는 말에 한 번씩 솔깃', '눈치 보다가 지갑을 먼저 여는 버릇'],
+      cardTip: '추가비는 “현장에서” 말이 나오면 견적서부터 펼치기'
+    },
+    {
+      id: 'soft', name: '말랑한 호구 유망주', emoji: '🧸', min: 25, max: 44, range: '25~44점',
+      short: '말랑호구유망주', file: '말랑호구유망주',
+      hook: '친절한 말 한마디에 지갑이 열리는 사람',
+      nickname: '친절한 사장님 말엔 지갑이 절로 열림',
+      desc: '“사장님이 좋은 분 같아서요”가 입버릇. 말로 하는 약속엔 약하고, 눈치 보다가 추가비를 냅니다. 마음은 세상에서 제일 착한데, 이사만큼은 착함을 잠시 내려놓아도 괜찮아요.',
+      weaknesses: [
+        '“걱정 마세요~”라는 말 한마디에 마음이 풀림',
+        '“현장에서 5만 원만”에 이미 지갑 연손'
+      ],
+      tips: [
+        '약속은 말이 아니라 문자로! “문자로 한 번만 정리해 주세요”가 주문이에요.',
+        '계단·냉매·창틀 등 추가비 이름을 미리 검색해 두면 배움이 빨라요.',
+        '결제는 카드로! 영수증이 최고의 방어 아이템입니다.'
+      ],
+      checklist: [
+        '추가비 항목 미리 검색해 보기',
+        '“숨은 비용 없음” 문자로 받기',
+        '손 없는 날·할증 여부 확인',
+        '계약 전 특약 사진 찍어 두기'
+      ],
+      coupang: { emoji: '❄️', name: '창문 단열필름', why: '말랑한 지갑은 잠시 닫고, 창문 틈은 막아요.' },
+      bg: ['#4a1e12', '#8e3a1e'], accent: '#ffb38f',
+      cardWeak: ['“걱정 마세요~” 한마디에 마음이 풀림', '“현장에서 5만 원만”에 이미 지갑 연손'],
+      cardTip: '약속은 말이 아니라 문자로! 카드 결제로 영수증까지'
+    },
+    {
+      id: 'angel', name: '지갑 열린 천사형', emoji: '👼', min: 0, max: 24, range: '0~24점',
+      short: '지갑열린천사', file: '지갑열린천사',
+      hook: '호구력 만렙, 세상에서 제일 착한 사람',
+      nickname: '호구력 만렙, 세상에서 제일 착한 사람',
+      desc: '“어머, 기사님도 힘드시겠어요” 하면서 웃음과 함께 지갑을 여는 천사. 남은 잘 챙기는데 내 돈은 자꾸 새어 나갑니다. 호구라고 놀리기엔 너무 착하지만, 오늘부터 방어력은 조금 챙겨도 나쁘지 않아요.',
+      weaknesses: [
+        '남이 어렵다고 하면 내가 손해 보고도 챙겨 줌',
+        '“나중에 정산해 주세요”를 진심으로 믿음'
+      ],
+      tips: [
+        '결제 전 3초 멈춤! “이 항목 견적서에 있었나?”만 물어보세요.',
+        '현금·계좌이체 전에 꼭 “문자로 견적 다시 받기”.',
+        '가족·친구에게 견적서 보여 주고 한 번만 검증받기.'
+      ],
+      checklist: [
+        '결제 전 견적서 항목과 영수증 비교',
+        '모르는 추가비 이름 검색',
+        '신뢰하는 사람에게 견적서 한 번 보여 주기',
+        '카드 결제로 영수증 챙기기'
+      ],
+      coupang: { emoji: '🚪', name: '현관문 문풍지 테이프', why: '새는 돈도 막고, 현관 틈바람도 막고! 싼 템으로 집부터 지켜요.' },
+      bg: ['#451536', '#8a2b63'], accent: '#ffa8d6',
+      cardWeak: ['남이 어렵다 하면 내가 손해 보고도 챙겨 줌', '“나중에 정산해 주세요”를 진심으로 믿음'],
+      cardTip: '결제 전 3초 멈춤! “이 항목 견적서에 있었나?” 물어보기'
+    }
+  ];
+
+  /* ------------------------------------------------------------------ */
+  /* 문제 10개 (문항당 최대 10점 → 총 100점)                               */
+  /* ------------------------------------------------------------------ */
+  var QUESTIONS = [
+    {
+      scene: '견적서 특약', emoji: '📄',
+      prompt: '이사 견적서를 받았다. 맨 아래 특약에 “추가 비용은 현장 협의”라고 적혀 있다. 넌?',
+      options: [
+        { t: '읽긴 읽었는데 무슨 말인지 몰라서 일단 사인한다', pts: 3, r: '그 한 줄이 나중에 “현장에서 다 내라는 뜻”으로 바뀝니다…' },
+        { t: '“현장 협의”는 안 돼요. “추가비 없음”으로 특약 다시 써 주세요', pts: 10, r: '오~ 작은 글씨를 잡아냈다! 사장님도 두 번 보게 생겼는데요?' },
+        { t: '사장님이 “걱정 마세요~” 하시니까 그냥 믿는다', pts: 0, r: '그 “걱정 마세요”가 제일 걱정되는 말인데…' }
+      ]
+    },
+    {
+      scene: '손 없는 날', emoji: '📅',
+      prompt: '이사 날짜를 “손 없는 날”로 잡았더니, 업체가 “그날은 20% 할증이요”라고 한다. 넌?',
+      options: [
+        { t: '손 없는 날은 좋은 날이라며 기꺼이 할증료를 낸다', pts: 0, r: '손 없는 날은 귀신이 안 붙는 날… 할증은 사람이 붙였네요.' },
+        { t: '“손 없는 날이 뭔데 돈을 더 받지?” 보통 날로 바꾼다', pts: 10, r: '정답! 봐야 할 건 달력이 아니라 견적서입니다.' },
+        { t: '어쩐지 그날만 다들 비싸더라… 반만 깎아 본다', pts: 5, r: '반만 깎는 눈썰미, 아깝지 않은데요?' }
+      ]
+    },
+    {
+      scene: '구두 약속', emoji: '🗣️',
+      prompt: '업체가 “에어컨 옮기는 건 현장에서 5만 원만 더 주시면 돼요”라고 말로만 한다. 넌?',
+      options: [
+        { t: '“네~ 알겠습니다” 하고 그대로 넘어간다', pts: 0, r: '현장에서 그 5만 원이 15만 원이 돼도 할 말이 없어집니다.' },
+        { t: '5만 원이면 뭐… 그냥 준다고 말로 맞춘다', pts: 5, r: '말로 한 약속은 말로 바뀌기 마련이죠.' },
+        { t: '“에어컨 이전 5만 원, 추가 없음” 문자로 남겨 달라고 한다', pts: 10, r: '문자 한 통이 나중에 15만 원을 구합니다.' }
+      ]
+    },
+    {
+      scene: '입주 전 사진', emoji: '📸',
+      prompt: '입주 전날! 새 집 문을 열었다. 제일 먼저 하는 행동은?',
+      options: [
+        { t: '벽·바닥·수도꼭지·문짝까지 영상으로 싹 찍어 둔다', pts: 10, r: '그 영상이 훗날 보증금을 지켜 줍니다.' },
+        { t: '하자가 눈에 띄는 것만 몇 장 찍는다', pts: 5, r: '찍긴 찍었는데… 나머지는 기억력으로 버텨야겠네요.' },
+        { t: '예쁜 거실부터 보고 “와~ 우리 집!” 감탄한다', pts: 0, r: '감탄은 좋은데, 3초 뒤에 사진부터 찍어요!' }
+      ]
+    },
+    {
+      scene: '보증금·전입신고', emoji: '🏠',
+      prompt: '자취방 계약 끝! 이사 온 첫날, 전입신고와 확정일자는?',
+      options: [
+        { t: '전입신고는 했는데 확정일자는 깜빡했다', pts: 4, r: '반쪽짜리 방어! 확정일자가 없으면 순위가 뒤로 밀립니다.' },
+        { t: '이사 당일 전입신고 + 확정일자까지 찍고 온다', pts: 10, r: '이사 첫날 세팅 완료! 이게 진짜 자취 고수죠.' },
+        { t: '집주인 아저씨가 “알아서 해 주신다”니까~', pts: 0, r: '아저씨의 “알아서”가 내 보증금의 “알아서 사라짐”이 될 수 있어요.' }
+      ]
+    },
+    {
+      scene: '하수구·곰팡이', emoji: '🕳️',
+      prompt: '이삿짐을 풀기 전, 새 집에서 제일 먼저 확인하는 곳은?',
+      options: [
+        { t: '화장실 냄새 정도만 맡아 본다', pts: 5, r: '냄새는 초행이고, 진짜 범인은 하수구·실리콘 속에 숨어 있죠.' },
+        { t: '하수구 냄새·화장실 곰팡이·창틀 물샘까지 체크', pts: 10, r: '냄새·곰팡이·물샘 삼중 체크! 이 집 주인은 눈이 높은데요?' },
+        { t: '예쁜 인테리어에 마음이 먼저 가서 체크는 나중에', pts: 0, r: '그 “나중”은 보통 이사 6개월 뒤가 됩니다.' }
+      ]
+    },
+    {
+      scene: '입주청소 범위', emoji: '🧹',
+      prompt: '“입주청소 포함”이라고 했는데, 업체가 “베란다·창틀은 추가요”라고 한다. 넌?',
+      options: [
+        { t: '견적서에 “창틀·베란다 포함”이라고 적어 둔 걸 보여 준다', pts: 10, r: '적어 둔 사람이 이깁니다. 이게 견적서의 힘이죠.' },
+        { t: '“아 진짜요?” 하면서 반반 타협한다', pts: 5, r: '반반 타협도 나쁘진 않은데, 적혀 있었다면 0원입니다.' },
+        { t: '어차피 깨끗하겠지… 추가금 내고 맡긴다', pts: 0, r: '그 추가금, 그대로 청소 업체의 효도가 되었습니다.' }
+      ]
+    },
+    {
+      scene: '에어컨 설치비', emoji: '❄️',
+      prompt: '에어컨 이전 설치를 맡기며 “기본비만 내면 된다”고 들었다. 실제로는?',
+      options: [
+        { t: '냉매·배관·타공·철거비까지 미리 다 물어보고 총액을 적어 둔다', pts: 10, r: '총액을 아는 사람은 영수증 앞에서 흔들리지 않습니다.' },
+        { t: '기본비만 생각했다가 “냉매비” 영수증에 “헉” 하지만 낸다', pts: 4, r: '“기본”이라는 말은 원래 “기본으로 더 나오는”의 준말…' },
+        { t: '기사님이 알아서 견적 내 주시겠지~', pts: 0, r: '기사님은 알아서 잘 내 주십니다. 영수증을요.' }
+      ]
+    },
+    {
+      scene: '현금·부가세', emoji: '💸',
+      prompt: '업체가 “현금으로 하면 부가세 빼드릴게요(영수증 X)”라고 한다. 넌?',
+      options: [
+        { t: '“5만 원 빼준다니” 그냥 현금으로 드린다(영수증 없음)', pts: 0, r: '싸 보였지만, 나중에 분쟁 나면 증거가 0원입니다.' },
+        { t: '현금 영수증은 챙기고, 할인도 받아 본다', pts: 5, r: '영수증 챙긴 건 현명! 다만 “영수증 없이” 조건이면 다시 생각.' },
+        { t: '영수증 없이 빼주는 건 위험해요. 그냥 카드로 결제한다', pts: 10, r: '현명해요. 분쟁 때 카드 전표 한 장이 백 마디를 이깁니다.' }
+      ]
+    },
+    {
+      scene: '현장 추가비', emoji: '🚚',
+      prompt: '짐을 다 내린 뒤, 기사님이 “계단이래서 20만 원 추가요”라고 한다. 견적서엔 없던 항목! 넌?',
+      options: [
+        { t: '“그 항목 견적서에 없었죠. 계단 추가비 포함인지 확인해 주세요”라고 말한다', pts: 10, r: '짐을 다 내린 뒤에도 말할 수 있는 사람, 진짜 마스터죠.' },
+        { t: '짐 옮기는 분들 눈치 보여서 “아… 네…” 하고 낸다', pts: 2, r: '눈치 보다 잃는 20만 원, 눈치값치고 너무 비쌉니다.' },
+        { t: '이미 다 내렸는데 어쩌겠어. 지갑부터 연다', pts: 0, r: '지갑이 먼저 열렸네요. 근데 그거, 안 내도 되는 돈일 수 있어요.' }
+      ]
+    }
+  ];
+
+  /* ------------------------------------------------------------------ */
+  /* 상태                                                                */
+  /* ------------------------------------------------------------------ */
+  var state = { screen: 'intro', qIndex: 0, locked: false, score: 0, answers: [], typeId: null, timer: null };
+  var SCREENS = { intro: 'screenIntro', quiz: 'screenQuiz', result: 'screenResult' };
+  var toastTimer = null;
+
+  function typeForScore(score) {
+    var s = Number(score);
+    if (!isFinite(s)) s = 0;
+    for (var i = 0; i < TYPES.length; i++) { if (s >= TYPES[i].min) return TYPES[i]; }
+    return TYPES[TYPES.length - 1];
+  }
+  function typeById(id) {
+    for (var i = 0; i < TYPES.length; i++) { if (TYPES[i].id === id) return TYPES[i]; }
+    return null;
+  }
+  function getCollected() {
+    var arr = loadJSON(KEY.collected, []);
+    if (!Array.isArray(arr)) return [];
+    var out = [];
+    for (var i = 0; i < arr.length; i++) { if (typeById(arr[i]) && out.indexOf(arr[i]) === -1) out.push(arr[i]); }
+    return out;
+  }
+  function addCollected(id) {
+    var arr = getCollected();
+    var isNew = arr.indexOf(id) === -1;
+    if (isNew) { arr.push(id); storeSet(KEY.collected, JSON.stringify(arr)); }
+    return { list: arr, isNew: isNew };
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 공통 UI                                                             */
+  /* ------------------------------------------------------------------ */
+  function showScreen(name) {
+    var ids = ['intro', 'quiz', 'result'];
+    for (var i = 0; i < ids.length; i++) { $(SCREENS[ids[i]]).hidden = (ids[i] !== name); }
+    state.screen = name;
+  }
+  function showToast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2400);
+  }
+  function copyText(text, okMsg) {
+    function fallback() {
+      var ta = $('shareText');
+      if (ta) { ta.value = text; }
+      var ok = false;
+      try {
+        if (ta) { ta.focus(); ta.select(); ta.setSelectionRange(0, text.length); }
+        ok = !!(document.execCommand && document.execCommand('copy'));
+      } catch (e) { ok = false; }
+      showToast(ok ? (okMsg || '공유 문구를 복사했어요!') : '아래 공유 문구를 길게 눌러 복사해 주세요!');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showToast(okMsg || '공유 문구를 복사했어요!'); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 테마                                                                */
+  /* ------------------------------------------------------------------ */
+  function systemDark() {
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch (e) { return false; }
+  }
+  function effectiveDark() {
+    var t = document.documentElement.getAttribute('data-theme');
+    if (t === 'dark') return true;
+    if (t === 'light') return false;
+    return systemDark();
+  }
+  function applyThemeLabel() {
+    var btn = $('themeToggle');
+    if (!btn) return;
+    if (effectiveDark()) { btn.textContent = '☀️ 라이트'; btn.setAttribute('aria-label', '라이트 모드로 바꾸기'); }
+    else { btn.textContent = '🌙 다크'; btn.setAttribute('aria-label', '다크 모드로 바꾸기'); }
+  }
+  function initTheme() {
+    var saved = storeGet(KEY.theme);
+    if (saved === 'dark' || saved === 'light') document.documentElement.setAttribute('data-theme', saved);
+    applyThemeLabel();
+    $('themeToggle').addEventListener('click', function () {
+      var next = effectiveDark() ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      storeSet(KEY.theme, next);
+      applyThemeLabel();
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 인트로 (유형 도감 미리보기 + 수집 현황)                                */
+  /* ------------------------------------------------------------------ */
+  function renderIntro() {
+    var collected = getCollected();
+    var ul = $('introDex');
+    ul.innerHTML = '';
+    for (var i = 0; i < TYPES.length; i++) {
+      (function (t) {
+        var li = document.createElement('li');
+        li.className = 'dex-card' + (collected.indexOf(t.id) !== -1 ? ' is-collected' : '');
+        li.setAttribute('data-type-id', t.id);
+        var emoji = document.createElement('span'); emoji.className = 'dex-emoji'; emoji.setAttribute('aria-hidden', 'true'); emoji.textContent = t.emoji;
+        var info = document.createElement('div'); info.className = 'dex-info';
+        var row = document.createElement('div'); row.className = 'dex-name-row';
+        var nm = document.createElement('span'); nm.className = 'dex-name'; nm.textContent = t.name;
+        var rg = document.createElement('span'); rg.className = 'dex-range'; rg.textContent = t.range;
+        row.appendChild(nm); row.appendChild(rg);
+        var hook = document.createElement('p'); hook.className = 'dex-hook'; hook.textContent = t.hook;
+        info.appendChild(row); info.appendChild(hook);
+        li.appendChild(emoji); li.appendChild(info);
+        if (collected.indexOf(t.id) !== -1) {
+          var own = document.createElement('span'); own.className = 'dex-owned'; own.textContent = '수집 ✓';
+          li.appendChild(own);
+        }
+        ul.appendChild(li);
+      })(TYPES[i]);
+    }
+    var note = $('introCollected');
+    var n = collected.length;
+    if (n === 0) note.textContent = '아직 모은 유형이 없어요 · 첫 유형을 뽑아 보세요!';
+    else if (n >= TYPES.length) note.textContent = '🏆 5종 도감 완성! 모은 유형 5 / 5 · 친구에게 공유해 보세요!';
+    else note.textContent = '내가 모은 유형 ' + n + ' / 5 · 다음엔 다른 유형도 뽑아 보세요!';
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 퀴즈                                                                */
+  /* ------------------------------------------------------------------ */
+  function updateProgress(done) {
+    var pct = Math.round((done / QUESTIONS.length) * 100);
+    $('qBar').style.width = pct + '%';
+    $('qBarWrap').setAttribute('aria-valuenow', String(done));
+  }
+  function startQuiz() {
+    if (state.timer) { clearTimeout(state.timer); state.timer = null; }
+    state.qIndex = 0; state.locked = false; state.score = 0; state.answers = []; state.typeId = null;
+    $('qRunning').textContent = '0';
+    showScreen('quiz');
+    renderQuestion();
+    window.scrollTo(0, 0);
+  }
+  function renderQuestion() {
+    var i = state.qIndex;
+    var q = QUESTIONS[i];
+    $('qStep').textContent = (i + 1) + ' / ' + QUESTIONS.length;
+    $('qScene').textContent = q.scene;
+    $('qEmoji').textContent = q.emoji;
+    $('qPrompt').textContent = q.prompt;
+    var wrap = $('qOptions');
+    wrap.innerHTML = '';
+    for (var k = 0; k < q.options.length; k++) {
+      (function (opt, idx) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'q-opt';
+        b.setAttribute('data-pts', String(opt.pts));
+        b.setAttribute('data-idx', String(idx));
+        b.setAttribute('data-test', 'q-opt-' + idx);
+        var key = document.createElement('span'); key.className = 'opt-key'; key.setAttribute('aria-hidden', 'true'); key.textContent = ['A', 'B', 'C'][idx];
+        var txt = document.createElement('span'); txt.className = 'opt-txt'; txt.textContent = opt.t;
+        b.appendChild(key); b.appendChild(txt);
+        b.addEventListener('click', function () { answerOption(b, opt, idx); });
+        wrap.appendChild(b);
+      })(q.options[k], k);
+    }
+    var fb = $('qFeedback');
+    fb.hidden = true; fb.textContent = ''; fb.className = 'q-feedback';
+    $('qCard').setAttribute('data-answered', 'false');
+    updateProgress(i);
+  }
+  function answerOption(btn, opt, idx) {
+    if (state.locked) return;
+    state.locked = true;
+    state.answers.push({ q: state.qIndex, idx: idx, pts: opt.pts });
+    state.score += opt.pts;
+    $('qCard').setAttribute('data-answered', 'true');
+    var all = document.querySelectorAll('#qOptions .q-opt');
+    var tone = opt.pts >= 10 ? 'good' : (opt.pts >= 5 ? 'mid' : 'bad');
+    for (var i = 0; i < all.length; i++) {
+      all[i].disabled = true;
+      if (all[i] === btn) all[i].classList.add('is-chosen', 'is-' + tone);
+      else all[i].classList.add('is-dim');
+    }
+    var icon = opt.pts >= 10 ? '🛡️' : (opt.pts >= 5 ? '🤔' : '💸');
+    var fb = $('qFeedback');
+    fb.className = 'q-feedback is-' + tone;
+    fb.textContent = icon + ' +' + opt.pts + ' 방어력 — ' + opt.r;
+    fb.hidden = false;
+    $('qRunning').textContent = String(state.score);
+    updateProgress(state.qIndex + 1);
+    state.timer = setTimeout(function () {
+      state.timer = null;
+      if (state.qIndex < QUESTIONS.length - 1) {
+        state.qIndex += 1;
+        state.locked = false;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }, 900);
+  }
+  function finishQuiz() {
+    state.locked = false;
+    var score = 0;
+    for (var i = 0; i < state.answers.length; i++) score += state.answers[i].pts;
+    score = Math.max(0, Math.min(100, score));
+    state.score = score;
+    var type = typeForScore(score);
+    state.typeId = type.id;
+    var col = addCollected(type.id);
+    state.isNewType = col.isNew;
+    showScreen('result');
+    renderResult(score, type, col);
+    window.scrollTo(0, 0);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 결과 렌더                                                           */
+  /* ------------------------------------------------------------------ */
+  function buildShareText(type, score) {
+    var lines = [];
+    lines.push('📦 이사·자취 호구 지수 테스트 결과');
+    lines.push('내 방어력은 ' + score + '점 — 「' + type.name + '」 ' + type.emoji);
+    lines.push('별명: ' + type.nickname);
+    lines.push('약점: ' + type.weaknesses[0]);
+    lines.push('방어 팁: ' + type.tips[0]);
+    lines.push(SITE.url ? ('👉 나도 해보기: ' + SITE.url) : ('👉 나도 해보기: ' + SITE.name + ' 검색'));
+    return lines.join('\n');
+  }
+
+  function renderResult(score, type, col) {
+    /* 링 */
+    var r = 92, circ = 2 * Math.PI * r;
+    var ring = $('scoreRing');
+    ring.style.strokeDasharray = circ.toFixed(1);
+    ring.style.strokeDashoffset = circ.toFixed(1);
+    ring.style.stroke = 'var(--primary)';
+    setTimeout(function () { ring.style.strokeDashoffset = (circ * (1 - score / 100)).toFixed(1); }, 60);
+    ring.setAttribute('data-circ', circ.toFixed(1));
+
+    $('resScore').textContent = String(score);
+    $('resEmoji').textContent = type.emoji;
+    $('resTypeName').textContent = type.name;
+    $('resNick').textContent = '“' + type.nickname + '”';
+    $('resRange').textContent = type.range + ' 구간';
+    $('resDesc').textContent = type.desc;
+    $('resRisk').textContent = String(100 - score);
+    var perfect = state.answers.length ? state.answers.filter(function (a) { return a.pts === 10; }).length : Math.round(score / 10);
+    $('resBest').textContent = String(perfect);
+
+    /* 약점 2 / 팁 3 */
+    var weak = $('resWeak'); weak.innerHTML = '';
+    type.weaknesses.forEach(function (w) { var li = document.createElement('li'); li.textContent = w; weak.appendChild(li); });
+    var tips = $('resTips'); tips.innerHTML = '';
+    type.tips.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; tips.appendChild(li); });
+
+    /* 수집 배지 */
+    renderCollect(col, type);
+
+    /* 체크리스트 */
+    renderChecklist(type);
+
+    /* 쿠팡 추천 (유형별 1개 — TYPES[i].coupang.link 를 채우면 슬롯 링크가 자동 연결됨) */
+    $('coupangEmoji').textContent = type.coupang.emoji;
+    $('coupangName').textContent = type.coupang.name;
+    $('coupangWhy').textContent = type.coupang.why;
+    $('slotCoupang').setAttribute('href', type.coupang.link || '#');
+
+    /* 결과 카드 */
+    drawCard(type, score);
+    var cv = $('cardCanvas');
+    var url = cv.toDataURL('image/png');
+    var img = $('cardImg');
+    img.src = url;
+    img.alt = type.name + ' ' + score + '점 결과 카드';
+    var dl = $('cardDownload');
+    dl.href = url;
+    dl.setAttribute('download', '이사자취-호구지수-' + score + '점-' + type.file + '.png');
+
+    /* 공유 문구 */
+    $('shareText').value = buildShareText(type, score);
+  }
+
+  function renderCollect(col, currentType) {
+    var list = col.list;
+    var wrap = $('collectBadges');
+    wrap.innerHTML = '';
+    for (var i = 0; i < TYPES.length; i++) {
+      var t = TYPES[i];
+      var owned = list.indexOf(t.id) !== -1;
+      var el = document.createElement('div');
+      el.className = 'collect-badge' + (owned ? ' is-collected' : '') + (owned && currentType && t.id === currentType.id && col.isNew ? ' is-new' : '');
+      el.setAttribute('data-type-id', t.id);
+      el.setAttribute('data-collected', owned ? 'true' : 'false');
+      var em = document.createElement('span'); em.className = 'cb-emoji'; em.setAttribute('aria-hidden', 'true'); em.textContent = owned ? t.emoji : '❓';
+      var nm = document.createElement('span'); nm.className = 'cb-name'; nm.textContent = owned ? t.name : '???';
+      el.appendChild(em); el.appendChild(nm);
+      wrap.appendChild(el);
+    }
+    $('collectCount').textContent = list.length + ' / ' + TYPES.length;
+    var msg;
+    if (list.length >= TYPES.length) msg = '🏆 5종 도감 완성! 당신은 진정한 호구 테스트 마스터! 친구에게 자랑해 보세요.';
+    else if (list.length === 1) msg = '첫 유형 수집! 다음엔 다른 유형도 뽑아 보세요 — 5종 중 ' + list.length + '종 수집';
+    else msg = '5종 중 ' + list.length + '종 수집! 다음엔 다른 유형도 뽑아 보세요.';
+    $('collectMsg').textContent = msg;
+  }
+
+  function renderChecklist(type) {
+    var ul = $('checkList');
+    ul.innerHTML = '';
+    var saved = loadJSON(KEY.check + type.id, []);
+    if (!Array.isArray(saved)) saved = [];
+    for (var i = 0; i < type.checklist.length; i++) {
+      (function (idx, text) {
+        var li = document.createElement('li');
+        var label = document.createElement('label');
+        label.className = 'check-item';
+        var input = document.createElement('input');
+        input.type = 'checkbox';
+        input.checked = saved.indexOf(idx) !== -1;
+        input.setAttribute('data-test', 'check-' + idx);
+        var span = document.createElement('span');
+        span.textContent = text;
+        input.addEventListener('change', function () {
+          var cur = loadJSON(KEY.check + type.id, []);
+          if (!Array.isArray(cur)) cur = [];
+          var pos = cur.indexOf(idx);
+          if (input.checked && pos === -1) cur.push(idx);
+          if (!input.checked && pos !== -1) cur.splice(pos, 1);
+          storeSet(KEY.check + type.id, JSON.stringify(cur));
+        });
+        label.appendChild(input); label.appendChild(span);
+        li.appendChild(label);
+        ul.appendChild(li);
+      })(i, type.checklist[i]);
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Canvas 1080×1350 결과 카드                                           */
+  /* ------------------------------------------------------------------ */
+  var FONT_STACK = '"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","맑은 고딕",sans-serif';
+  function cfont(weight, size) { return weight + ' ' + size + 'px ' + FONT_STACK; }
+  function rr(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function drawTape(ctx, y, h, color) {
+    ctx.save();
+    ctx.fillStyle = color;
+    for (var x = -40; x < 1080 + 40; x += 52) {
+      ctx.beginPath();
+      ctx.moveTo(x, y); ctx.lineTo(x + 26, y); ctx.lineTo(x + 26 - h, y + h); ctx.lineTo(x - h, y + h);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+  }
+  function drawCard(type, score) {
+    var cv = $('cardCanvas');
+    var ctx = cv.getContext('2d');
+    var W = 1080, H = 1350;
+    ctx.clearRect(0, 0, W, H);
+
+    /* 배경 */
+    var g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, type.bg[0]);
+    g.addColorStop(1, type.bg[1]);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    /* 장식 박스 외곽선 */
+    ctx.save();
+    ctx.globalAlpha = 0.08;
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 6;
+    var boxes = [[70, 770, 300, -12], [830, 190, 230, 10], [900, 1090, 280, -8]];
+    for (var i = 0; i < boxes.length; i++) {
+      var b = boxes[i];
+      ctx.save();
+      ctx.translate(b[0] + b[2] / 2, b[1] + b[2] / 2);
+      ctx.rotate(b[3] * Math.PI / 180);
+      rr(ctx, -b[2] / 2, -b[2] / 2, b[2], b[2], 20);
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+
+    /* 상·하단 테이프 무늬 */
+    drawTape(ctx, 0, 22, 'rgba(255,255,255,.16)');
+    drawTape(ctx, H - 22, 22, 'rgba(255,255,255,.16)');
+
+    ctx.textBaseline = 'middle';
+
+    /* 헤더 칩 */
+    ctx.fillStyle = 'rgba(255,255,255,.14)';
+    rr(ctx, 64, 54, 570, 58, 29);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = cfont(800, 29);
+    ctx.textAlign = 'left';
+    ctx.fillText('📦 이사·자취 호구 지수 테스트', 92, 84);
+
+    ctx.fillStyle = 'rgba(255,255,255,.72)';
+    ctx.font = cfont(700, 26);
+    ctx.textAlign = 'right';
+    ctx.fillText('10초 방어력 체크', 1016, 84);
+
+    /* 이모지 */
+    ctx.textAlign = 'center';
+    ctx.font = '128px ' + FONT_STACK;
+    ctx.fillText(type.emoji, 540, 215);
+
+    /* 유형 이름 */
+    ctx.fillStyle = '#ffffff';
+    ctx.font = cfont(900, 82);
+    ctx.fillText(type.name, 540, 352);
+
+    /* 별명 */
+    ctx.fillStyle = type.accent;
+    ctx.font = cfont(700, 38);
+    ctx.fillText('“' + type.nickname + '”', 540, 448);
+
+    /* 점수 링 */
+    var cx = 540, cy = 660, rad = 140, lw = 26;
+    ctx.lineWidth = lw;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = 'rgba(255,255,255,.20)';
+    ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = type.accent;
+    ctx.beginPath();
+    ctx.arc(cx, cy, rad, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (score / 100));
+    ctx.stroke();
+
+    /* 점수 숫자 */
+    ctx.fillStyle = '#ffffff';
+    ctx.font = cfont(900, score >= 100 ? 112 : 138);
+    ctx.fillText(String(score), cx, 632);
+    ctx.fillStyle = 'rgba(255,255,255,.74)';
+    ctx.font = cfont(700, 30);
+    ctx.fillText('/ 100', cx, 720);
+
+    /* 라벨 */
+    ctx.fillStyle = '#ffffff';
+    ctx.font = cfont(800, 40);
+    ctx.fillText('이사·자취 방어력 지수', cx, 852);
+    ctx.fillStyle = type.accent;
+    ctx.font = cfont(700, 32);
+    ctx.fillText('호구 잔여 위험도 ' + (100 - score) + '%', cx, 902);
+
+    /* 약점·팁 패널 */
+    ctx.fillStyle = 'rgba(0,0,0,.25)';
+    rr(ctx, 64, 940, 952, 238, 28);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.16)';
+    ctx.lineWidth = 2;
+    rr(ctx, 64, 940, 952, 238, 28);
+    ctx.stroke();
+
+    function pill(text, x, y, w) {
+      ctx.fillStyle = type.accent;
+      rr(ctx, x, y, w, 40, 20);
+      ctx.fill();
+      ctx.fillStyle = type.bg[0];
+      ctx.font = cfont(900, 22);
+      ctx.textAlign = 'center';
+      ctx.fillText(text, x + w / 2, y + 21);
+      ctx.textAlign = 'left';
+    }
+    pill('약점', 96, 962, 92);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = cfont(500, 28);
+    ctx.textAlign = 'left';
+    ctx.fillText(type.cardWeak[0], 96, 1032);
+    ctx.fillText(type.cardWeak[1], 96, 1072);
+
+    pill('방어 팁', 96, 1090, 112);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = cfont(500, 28);
+    ctx.fillText(type.cardTip, 96, 1150);
+
+    /* 점선 구분선 */
+    ctx.save();
+    ctx.setLineDash([10, 10]);
+    ctx.strokeStyle = 'rgba(255,255,255,.36)';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(64, 1206); ctx.lineTo(1016, 1206); ctx.stroke();
+    ctx.restore();
+
+    /* 푸터 */
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = cfont(800, 38);
+    var footerMain = SITE.url ? '나도 몇 점일까? 👉 ' + SITE.url.replace(/^https?:\/\//, '') : '나도 몇 점일까? 👉 이사·자취 호구 지수 테스트';
+    ctx.fillText(footerMain, 540, 1248);
+    ctx.fillStyle = 'rgba(255,255,255,.66)';
+    ctx.font = cfont(500, 26);
+    ctx.fillText('재미로 보는 테스트 · 실제 견적·계약은 서면으로 확인하세요', 540, 1298);
+
+    return cv;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 유형 도감 시트                                                       */
+  /* ------------------------------------------------------------------ */
+  var sheetReturnFocus = null;
+  function renderSheet() {
+    var collected = getCollected();
+    var ul = $('sheetList');
+    ul.innerHTML = '';
+    for (var i = 0; i < TYPES.length; i++) {
+      (function (t) {
+        var owned = collected.indexOf(t.id) !== -1;
+        var li = document.createElement('li');
+        li.className = 'sheet-item' + (owned ? ' is-collected' : '');
+        li.setAttribute('data-type-id', t.id);
+        li.setAttribute('data-collected', owned ? 'true' : 'false');
+        var top = document.createElement('div'); top.className = 'sheet-item-top';
+        var em = document.createElement('span'); em.className = 'sheet-item-emoji'; em.setAttribute('aria-hidden', 'true'); em.textContent = owned ? t.emoji : '❓';
+        var nm = document.createElement('span'); nm.className = 'sheet-item-name'; nm.textContent = owned ? t.name : '미발견 유형 ' + (i + 1);
+        var rg = document.createElement('span'); rg.className = 'sheet-item-range'; rg.textContent = t.range;
+        var own = document.createElement('span'); own.className = 'sheet-owned'; own.textContent = owned ? '수집 완료 ✓' : '아직 미발견';
+        top.appendChild(em); top.appendChild(nm); top.appendChild(rg); top.appendChild(own);
+        var desc = document.createElement('p'); desc.className = 'sheet-item-desc';
+        desc.textContent = owned ? (t.nickname + ' — ' + t.desc) : (t.hook + ' · 이 유형은 어떤 답을 골라야 나올까요?');
+        li.appendChild(top); li.appendChild(desc);
+        ul.appendChild(li);
+      })(TYPES[i]);
+    }
+    var n = collected.length;
+    $('sheetProgress').textContent = '수집 현황 ' + n + ' / ' + TYPES.length + (n >= TYPES.length ? ' · 5종 도감 완성! 🏆' : ' · 다음엔 다른 유형도 뽑아 보세요!');
+  }
+  function openSheet() {
+    sheetReturnFocus = document.activeElement;
+    renderSheet();
+    var sh = $('typeSheet');
+    sh.hidden = false;
+    document.body.style.overflow = 'hidden';
+    try { $('sheetClose').focus(); } catch (e) {}
+  }
+  function closeSheet() {
+    var sh = $('typeSheet');
+    if (sh.hidden) return;
+    sh.hidden = true;
+    document.body.style.overflow = '';
+    try { if (sheetReturnFocus && sheetReturnFocus.focus) sheetReturnFocus.focus(); } catch (e) {}
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 이벤트 연결                                                         */
+  /* ------------------------------------------------------------------ */
+  function bind() {
+    $('btnStart').addEventListener('click', startQuiz);
+    $('btnRetry').addEventListener('click', startQuiz);
+    $('btnHomeFromResult').addEventListener('click', function () { renderIntro(); showScreen('intro'); window.scrollTo(0, 0); });
+    $('brandHome').addEventListener('click', function () {
+      if (state.timer) { clearTimeout(state.timer); state.timer = null; }
+      state.locked = false;
+      renderIntro(); showScreen('intro'); window.scrollTo(0, 0);
+    });
+    $('btnShowTypes').addEventListener('click', openSheet);
+    $('sheetClose').addEventListener('click', closeSheet);
+    $('sheetClose2').addEventListener('click', closeSheet);
+    $('typeSheet').addEventListener('click', function (ev) { if (ev.target === $('typeSheet')) closeSheet(); });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') { closeSheet(); return; }
+      if (state.screen === 'quiz' && !state.locked && /^[1-3]$/.test(ev.key)) {
+        var idx = Number(ev.key) - 1;
+        var btns = document.querySelectorAll('#qOptions .q-opt');
+        if (btns[idx] && !btns[idx].disabled) btns[idx].click();
+      }
+    });
+
+    $('btnCopy').addEventListener('click', function () {
+      var type = typeById(state.typeId) || typeForScore(state.score);
+      copyText(buildShareText(type, state.score), '공유 문구를 복사했어요! 카톡에 붙여 넣어 보세요');
+    });
+    $('btnShare').addEventListener('click', function () {
+      var type = typeById(state.typeId) || typeForScore(state.score);
+      var text = buildShareText(type, state.score);
+      if (navigator.share) {
+        navigator.share({ title: SITE.name, text: text }).then(function () {}, function () {
+          copyText(text, '공유 문구를 복사했어요! 카톡에 붙여 넣어 보내세요 📤');
+        });
+      } else {
+        copyText(text, '공유 문구를 복사했어요! 카톡에 붙여 넣어 보내세요 📤');
+      }
+    });
+
+    /* 링크 슬롯이 아직 비어 있으면(치환 전) 안내 */
+    var slots = document.querySelectorAll('a[data-slot]');
+    for (var i = 0; i < slots.length; i++) {
+      slots[i].addEventListener('click', function (ev) {
+        var h = this.getAttribute('href');
+        if (!h || h === '#') {
+          ev.preventDefault();
+          showToast('아직 링크가 연결되지 않았어요. 배포 후 연결됩니다!');
+        }
+      });
+    }
+
+    /* 스크롤 시 탑바 경계선 */
+    var topbar = $('topbar');
+    function onScroll() { if (window.scrollY > 6) topbar.classList.add('is-scrolled'); else topbar.classList.remove('is-scrolled'); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* 시스템 테마 변경 시 라벨 갱신 */
+    try {
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      if (mq.addEventListener) mq.addEventListener('change', applyThemeLabel);
+    } catch (e) {}
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 초기화 + 외부 검증용 API                                            */
+  /* ------------------------------------------------------------------ */
+  initTheme();
+  renderIntro();
+  bind();
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+    document.fonts.ready.then(function () {
+      if (state.screen === 'result' && state.typeId) {
+        var type = typeById(state.typeId);
+        if (type) {
+          drawCard(type, state.score);
+          var url = $('cardCanvas').toDataURL('image/png');
+          $('cardImg').src = url;
+          $('cardDownload').href = url;
+        }
+      }
+    });
+  }
+
+  window.MoveHogu = {
+    TYPES: TYPES,
+    QUESTIONS: QUESTIONS,
+    typeForScore: typeForScore,
+    typeById: typeById,
+    getCollected: getCollected,
+    buildShareText: buildShareText,
+    getState: function () { return { screen: state.screen, qIndex: state.qIndex, locked: state.locked, score: state.score, answers: state.answers.slice(), typeId: state.typeId }; },
+    startQuiz: startQuiz
+  };
+})();
+</script>
+</body>
+</html>
