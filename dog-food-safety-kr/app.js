@@ -184,7 +184,8 @@
     return visible;
   }
 
-  // ---------- 제휴 슬롯 (실제 https 링크가 있는 슬롯만 표시, 링크가 없으면 섹션 전체 숨김) ----------
+  // ---------- 제휴 슬롯 (네이버 쇼핑 커넥트 · 실제 https 링크가 있는 슬롯만 표시, 링크가 없으면 섹션 전체 숨김) ----------
+  // 상품명·가격·평점·리뷰 수는 네이버 상품 화면에서 확인한 값(2026.12 기준)이며, 가격은 변동될 수 있음.
   var commerceAvailable = false;
   function isReadyLink(link) {
     return /^https:\/\//i.test(link) && link.indexOf('[') === -1 && link.indexOf(']') === -1 && !/\s/.test(link);
@@ -192,9 +193,29 @@
   function initCommerce() {
     var cfg = $('partnerConfig');
     var slots = [
-      { key: 'snack', icon: '🦴', title: '무염 강아지 간식', desc: '동결건조·채소 스틱·저염 수제 간식', link: cfg ? cfg.getAttribute('data-snack') : '' },
-      { key: 'supplement', icon: '💚', title: '반려견 영양제', desc: '관절·피부·유산균 간식용 영양제', link: cfg ? cfg.getAttribute('data-supplement') : '' },
-      { key: 'food', icon: '🥣', title: '반려견 사료', desc: '저염·시니어·체중관리 사료', link: cfg ? cfg.getAttribute('data-food') : '' }
+      {
+        key: 'snack', icon: '🦴',
+        title: '뛰뛰앤까까 강아지 북어포 150g 무염 황태채 수제간식',
+        desc: '일상 간식 참고용 · 무염 북어포 수제 간식',
+        meta: '14,900원 · ★4.84 · 리뷰 1,742건 (2026.12 확인 기준, 가격 변동 가능)',
+        link: cfg ? cfg.getAttribute('data-snack') : ''
+      },
+      {
+        // 법적 안전선: 질병 예방·치료·기관지염/면역 치료 표현 금지 → 일상 관리용 보조 영양제로만 표기
+        key: 'supplement', icon: '💚',
+        title: '닥터바이 브레스 강아지 영양제 30포',
+        desc: '일상 호흡기 관리용 보조 영양제 · 보호자 참고용',
+        meta: '30,800원 · ★4.82 · 리뷰 94,932건 (2026.12 확인 기준, 가격 변동 가능)',
+        link: cfg ? cfg.getAttribute('data-supplement') : ''
+      },
+      {
+        // 법적 안전선: 치료·처방·눈물병 완치 단정 금지 → 상품명 그대로 + 일상 식사 참고용으로만 표기
+        key: 'food', icon: '🥣',
+        title: '마이펫닥터 강아지사료 시그니처 2.0 눈+눈물 1kg',
+        desc: '일상 식사 참고용 사료 · 보호자 참고용',
+        meta: '정가 36,300원 → 21,800원 (최대할인가 19,620원) · ★4.83 · 리뷰 87,479건 (2026.12 확인 기준, 가격 변동 가능)',
+        link: cfg ? cfg.getAttribute('data-food') : ''
+      }
     ].map(function (s) {
       s.link = (s.link || '').trim();
       return s;
@@ -202,9 +223,10 @@
     commerceAvailable = slots.length > 0;
     commerceSlots.innerHTML = slots.map(function (s) {
       var inner = '<span class="shop-ico" aria-hidden="true">' + s.icon + '</span>' +
-        '<span class="shop-txt"><strong>' + esc(s.title) + '</strong><span>' + esc(s.desc) + '</span></span>' +
-        '<span class="shop-arrow" aria-hidden="true">→</span>';
-      return '<a class="shop-card" data-slot="' + s.key + '" href="' + esc(s.link) + '" target="_blank" rel="noopener sponsored nofollow" aria-label="' + esc(s.title) + ' 쿠팡에서 보기">' + inner + '</a>';
+        '<span class="shop-txt"><strong>' + esc(s.title) + '</strong><span class="shop-desc">' + esc(s.desc) + '</span>' +
+        (s.meta ? '<span class="shop-meta">' + esc(s.meta) + '</span>' : '') +
+        '<span class="shop-cta">네이버에서 보기 →</span></span>';
+      return '<a class="shop-card" data-slot="' + s.key + '" href="' + esc(s.link) + '" target="_blank" rel="noopener noreferrer sponsored nofollow" aria-label="' + esc(s.title + ' · 네이버에서 보기 (새 창)') + '">' + inner + '</a>';
     }).join('');
   }
 
