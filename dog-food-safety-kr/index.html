@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2F6B4F">
+  <title>강아지 음식 안전 1초 검색기 | 한국 식탁 178종 무료 확인</title>
+  <meta name="description" content="강아지가 먹어도 되는지 1초 만에 확인하세요. 포도·초콜릿·양파·마늘·자일리톨부터 고구마·단호박·사과·배·두부까지 한국 식탁 178종을 안전·주의·위험으로 정리하고 체중별 간식 열량까지 계산해 드려요.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="강아지 음식 안전 1초 검색기 홈으로">
+        <span class="brand-mark" aria-hidden="true">🐶</span>
+        <span class="brand-text">
+          <strong>강아지 음식 안전</strong>
+          <em>1초 검색기</em>
+        </span>
+      </a>
+      <span class="header-pill">한국 식탁 <b id="headerCount">178</b>종</span>
+    </div>
+  </header>
+
+  <!-- 필수 면책 문구 (상단 고정 배너) -->
+  <div class="disclaimer-banner" role="note">
+    <div class="wrap">
+      <p>수의사 감수가 아닌 일반 참고 정보입니다. 섭취량·기저질환·알레르기에 따라 다를 수 있으며, 위험 음식 섭취나 이상 증상 시 즉시 가까운 동물병원에 내원하세요.</p>
+    </div>
+  </div>
+
+  <!-- ADSENSE_SLOT_TOP -->
+  <div class="ad-slot wrap" id="adTop" data-ad-slot="top" aria-hidden="true"></div>
+
+  <main class="wrap">
+
+    <section class="hero" aria-labelledby="heroTitle">
+      <p class="hero-kicker">한국 반려인을 위한 음식 안전 사전</p>
+      <h1 id="heroTitle">강아지, 이거<br class="br-m"> 먹어도 돼요?</h1>
+      <p class="hero-sub">이름이나 <strong>초성</strong>으로 검색하면 1초 만에 <b class="t-safe">안전</b>·<b class="t-caution">주의</b>·<b class="t-danger">위험</b>을 알려드려요. 한국 식탁·명절 음식·간식 <strong id="heroCount">178</strong>종 수록.</p>
+
+      <form class="search-box" id="searchForm" role="search" autocomplete="off">
+        <span class="search-ico" aria-hidden="true">🔎</span>
+        <input id="searchInput" name="q" type="search" inputmode="search" enterkeyhint="search"
+               placeholder="음식 이름 입력 (예: 포도, 고구마, ㄱㄱㅁ)" aria-label="음식 이름 검색" aria-controls="results">
+        <button type="button" class="search-clear" id="clearBtn" aria-label="검색어 지우기" hidden>✕</button>
+      </form>
+
+      <div class="hint-row">
+        <span class="hint-label">초성 검색</span>
+        <button type="button" class="hint-chip" data-q="ㄱㄱㅁ">ㄱㄱㅁ → 고구마</button>
+        <button type="button" class="hint-chip" data-q="ㅍㄷ">ㅍㄷ → 포도</button>
+        <button type="button" class="hint-chip" data-q="ㅊㅋㄹ">ㅊㅋㄹ → 초콜릿</button>
+      </div>
+
+      <div class="quick-row" aria-label="많이 찾는 음식">
+        <span class="hint-label">많이 찾는</span>
+        <button type="button" class="quick-chip" data-q="포도">포도</button>
+        <button type="button" class="quick-chip" data-q="초콜릿">초콜릿</button>
+        <button type="button" class="quick-chip" data-q="양파">양파</button>
+        <button type="button" class="quick-chip" data-q="자일리톨">자일리톨</button>
+        <button type="button" class="quick-chip" data-q="고구마">고구마</button>
+        <button type="button" class="quick-chip" data-q="사과">사과</button>
+        <button type="button" class="quick-chip" data-q="김치">김치</button>
+        <button type="button" class="quick-chip" data-q="닭뼈">닭뼈</button>
+      </div>
+    </section>
+
+    <section class="results-section" aria-labelledby="resultsTitle">
+      <div class="filter-bar" id="filterBar" role="tablist" aria-label="위험도 필터">
+        <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">전체 <span class="fcount" data-count="all"></span></button>
+        <button type="button" class="filter-btn f-safe" data-filter="safe" role="tab" aria-selected="false">안전 <span class="fcount" data-count="safe"></span></button>
+        <button type="button" class="filter-btn f-caution" data-filter="caution" role="tab" aria-selected="false">주의 <span class="fcount" data-count="caution"></span></button>
+        <button type="button" class="filter-btn f-danger" data-filter="danger" role="tab" aria-selected="false">위험 <span class="fcount" data-count="danger"></span></button>
+      </div>
+
+      <div class="results-head">
+        <h2 id="resultsTitle" class="section-title">검색 결과</h2>
+        <p id="resultMeta" class="result-meta" aria-live="polite"></p>
+      </div>
+
+      <div id="results" class="card-grid" aria-live="polite"></div>
+
+      <div id="emptyState" class="empty-state" hidden>
+        <div class="empty-emoji" aria-hidden="true">🐾</div>
+        <p class="empty-title">아직 목록에 없는 음식이에요</p>
+        <p class="empty-desc">한 단어로 다시 검색해 보세요. <b>“포도”, “사과”, “ㅇㅍ”</b><br>목록에 없는 음식은 <b>확실하지 않으니</b> 주기 전에 수의사에게 꼭 물어보세요.</p>
+        <button type="button" class="btn-ghost" id="emptyReset">전체 목록 보기</button>
+      </div>
+    </section>
+
+    <!-- 위험(절대 금지) 검색 결과 전용: 광고·제휴 상품 없이 응급 정보만 -->
+    <section class="emergency-panel" id="emergencyPanel" aria-labelledby="emergencyTitle" hidden>
+      <div class="emergency-head">
+        <span class="emergency-sign" aria-hidden="true">🚨</span>
+        <div>
+          <h2 id="emergencyTitle">위험 음식을 먹었다면, 증상을 기다리지 마세요</h2>
+          <p>이 화면에는 간식·사료 광고를 넣지 않습니다. 지금 필요한 정보만 담았어요.</p>
+        </div>
+      </div>
+      <ol class="emergency-steps">
+        <li><b>1. 먹은 것·양·시각·체중을 메모</b><span>먹은 음식, 대략의 양, 먹은 시각, 강아지 몸무게를 적어 두고 바로 동물병원에 전화하세요.</span></li>
+        <li><b>2. 억지로 구토시키지 마세요</b><span>수의사가 지시하기 전에는 물을 억지로 먹이거나 구토를 유도하지 마세요. 피부·입 주변을 먹은 것이 닿았다면 물로 씻겨 주세요.</span></li>
+        <li><b>3. 아래 증상이 하나라도 있으면 즉시 응급 내원</b><span>경련·호흡 곤란·의식 저하·쓰러짐·배가 심하게 부풀었거나 만지면 아파함·피 섞인 구토나 변·멈추지 않는 구토·침을 심하게 흘림</span></li>
+      </ol>
+      <div class="emergency-find">
+        <strong>📍 24시간 동물병원 찾기</strong>
+        <span>지도 앱에서 <b>“24시간 동물병원”</b> 또는 <b>“응급 동물병원”</b>을 검색해 현재 위치에서 가장 가까운 곳으로 전화하세요. 출발 전에 운영 중인지 전화로 확인하면 좋습니다.</span>
+      </div>
+    </section>
+
+    <!-- ADSENSE_SLOT_MID -->
+    <div class="ad-slot wrap" id="adMid" data-ad-slot="mid" aria-hidden="true"></div>
+
+    <!-- 안전/주의 결과에서만 노출되는 제휴 간식 영역 (위험 필터·위험 검색에서는 JS가 숨김. 실제 링크가 없으면 섹션 전체 숨김) -->
+    <section class="commerce-section" id="commerceSection" aria-labelledby="commerceTitle" hidden>
+      <div class="commerce-head">
+        <h2 id="commerceTitle" class="section-title">추천 간식·영양제·사료 살펴보기</h2>
+        <p class="section-sub">안전·주의 음식을 확인하신 분들을 위한 무염·저염 간식 안내예요. 위험 음식 화면에서는 광고를 보여드리지 않습니다.</p>
+      </div>
+      <div id="commerceSlots" class="commerce-grid"></div>
+      <p class="affiliate-note">※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </section>
+
+    <section class="calc-section" id="calculator" aria-labelledby="calcTitle">
+      <div class="calc-head">
+        <p class="calc-kicker">참고 급여량 계산기</p>
+        <h2 id="calcTitle" class="section-title">우리 강아지, 하루 간식은 얼마나?</h2>
+        <p class="section-sub">하루 필요 열량의 <b>10% 이내</b>를 간식으로 주는 것이 일반적인 기준이에요. 몸무게(kg)를 넣으면 일반 안전 간식 기준 참고량을 계산해 드려요.</p>
+      </div>
+
+      <div class="calc-grid">
+        <div class="calc-form">
+          <label class="calc-label" for="weightInput">강아지 몸무게 (kg)</label>
+          <div class="weight-row">
+            <input id="weightInput" type="number" inputmode="decimal" min="0.5" max="90" step="0.1" value="4" aria-describedby="weightHelp">
+            <span class="weight-unit">kg</span>
+          </div>
+          <div class="quick-weights" role="group" aria-label="빠른 몸무게 선택">
+            <button type="button" class="weight-btn" data-kg="2">2kg</button>
+            <button type="button" class="weight-btn" data-kg="4">4kg</button>
+            <button type="button" class="weight-btn" data-kg="7">7kg</button>
+            <button type="button" class="weight-btn" data-kg="10">10kg</button>
+            <button type="button" class="weight-btn" data-kg="15">15kg</button>
+          </div>
+
+          <label class="calc-label" for="factorSelect">활동량·중성화 여부</label>
+          <select id="factorSelect">
+            <option value="1.6" selected>중성화한 성견 · 보통 활동 (×1.6)</option>
+            <option value="1.8">중성화하지 않은 성견 (×1.8)</option>
+            <option value="2.0">활동량이 많은 성견 (×2.0)</option>
+            <option value="1.4">노견 · 활동량 적음 (×1.4)</option>
+          </select>
+          <p class="calc-help" id="weightHelp">생후 1년 미만 성장기·임신·수유 중이거나 질환이 있는 강아지는 수의사에게 따로 상담하세요.</p>
+        </div>
+
+        <div class="calc-result" aria-live="polite">
+          <div class="calc-numbers">
+            <div class="calc-num">
+              <span>하루 필요 열량 (DER)</span>
+              <b id="outDer">–</b>
+            </div>
+            <div class="calc-num treat">
+              <span>간식 예산 (10%)</span>
+              <b id="outTreat">–</b>
+            </div>
+            <div class="calc-num">
+              <span>식사 몫 (90%)</span>
+              <b id="outMeal">–</b>
+            </div>
+            <div class="calc-num small">
+              <span>기초대사 (RER)</span>
+              <b id="outRer">–</b>
+            </div>
+          </div>
+          <div class="ratio-bar" aria-hidden="true">
+            <div class="ratio-meal" id="ratioMeal"><span>식사 90%</span></div>
+            <div class="ratio-treat" id="ratioTreat"><span>간식 10%</span></div>
+          </div>
+          <p class="ratio-note">DER = RER × 활동 계수 (RER = 70 × kg<sup>0.75</sup>) · 일반적인 안전 간식 기준 참고치이며 개인차가 있어요.</p>
+
+          <h3 class="treat-table-title">이 체중일 때 하루 간식 참고량</h3>
+          <ul id="treatTable" class="treat-table"></ul>
+          <p class="treat-table-note">음식 100g당 일반적인 열량(USDA 기준 참고치)으로 환산한 <b>대략의 양</b>이에요. 간식은 하루 전체 열량의 10%를 넘기지 말고, 같은 날 다른 간식도 이 예산에 합쳐서 계산하세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-section" aria-labelledby="infoTitle">
+      <h2 id="infoTitle" class="section-title">알아 두면 좋은 것들</h2>
+      <div class="info-grid">
+        <article class="info-card">
+          <h3>🧭 이 검색기는 이렇게 봐요</h3>
+          <p><b class="t-safe">안전</b>은 무염·소량이라는 조건에서 일반적으로 급여 가능한 것으로 알려진 음식, <b class="t-caution">주의</b>는 양·조리법·부위에 따라 달라지는 음식, <b class="t-danger">위험</b>은 주지 않는 것이 좋은 음식이에요.</p>
+          <p>같은 음식도 견종·체중·기저질환·알레르기에 따라 반응이 다를 수 있어요. 처음 주는 음식은 아주 조금부터 시작해 24시간 지켜봐 주세요.</p>
+        </article>
+        <article class="info-card">
+          <h3>📚 참고 자료</h3>
+          <p>ASPCA Animal Poison Control Center, Pet Poison Helpline, Merck Veterinary Manual, FDA의 반려견 독성·영양 안내 자료를 바탕으로 한국 식탁에 맞게 정리했어요.</p>
+          <p>수의사 감수 문서가 아니므로 진단·처방의 근거로 쓰지 마세요. 이상 증상이 있으면 가까운 동물병원에 내원하세요.</p>
+        </article>
+        <article class="info-card">
+          <h3>⏱ 자주 묻는 질문</h3>
+          <details>
+            <summary>초성 검색은 어떻게 하나요?</summary>
+            <p>초성만 입력하면 돼요. <b>ㄱㄱㅁ</b> → 고구마, <b>ㅍㄷ</b> → 포도, <b>ㅊㅋㄹ</b> → 초콜릿처럼요.</p>
+          </details>
+          <details>
+            <summary>목록에 없는 음식은요?</summary>
+            <p>확실하지 않으면 주지 말고 수의사에게 물어보세요. 양파·마늘처럼 독성 음식이 숨은 가공품도 많아요.</p>
+          </details>
+          <details>
+            <summary>위험 음식을 먹었으면 어떻게 하나요?</summary>
+            <p>증상을 기다리지 말고 바로 동물병원에 전화하세요. 억지로 구토시키지 말고, 먹은 것·양·시각·체중을 메모해 두세요.</p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ADSENSE_SLOT_BOTTOM -->
+  <div class="ad-slot wrap" id="adBottom" data-ad-slot="bottom" aria-hidden="true"></div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-brand">🐶 강아지 음식 안전 1초 검색기</p>
+      <!-- 필수 면책 문구 (하단 푸터) -->
+      <p class="footer-disclaimer">수의사 감수가 아닌 일반 참고 정보입니다. 섭취량·기저질환·알레르기에 따라 다를 수 있으며, 위험 음식 섭취나 이상 증상 시 즉시 가까운 동물병원에 내원하세요.</p>
+      <p class="footer-meta">참고: ASPCA APCC · Pet Poison Helpline · Merck Veterinary Manual · FDA 안내 자료 · 일반 참고 정보 · © 2026 강아지 음식 안전 1초 검색기</p>
+    </div>
+  </footer>
+
+  <!-- 제휴 링크 설정: 만수르피클 배포 시 아래 placeholder 3개를 실제 쿠팡 파트너스 링크로 치환 -->
+  <div id="partnerConfig" hidden
+       data-snack="[COUPANG_LINK_DOG_SNACK]"
+       data-supplement="[COUPANG_LINK_DOG_SUPPLEMENT]"
+       data-food="[COUPANG_LINK_DOG_FOOD]"></div>
+
+  <!-- 음식 상세 모달: 위험 상세에도 제휴 상품 없음 -->
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal" id="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="modalClose" aria-label="상세 닫기">✕</button>
+      <div class="modal-head" id="modalHead">
+        <div class="modal-emoji-wrap"><span class="modal-emoji" id="modalEmoji" aria-hidden="true">🍇</span></div>
+        <span class="badge" id="modalBadge">위험</span>
+        <h2 id="modalTitle">포도</h2>
+        <p class="modal-cat" id="modalCat">과일</p>
+        <p class="modal-summary" id="modalSummary"></p>
+      </div>
+      <div class="modal-body">
+        <div class="modal-block tip-block">
+          <h3 id="modalTipTitle">✅ 조리·급여 팁</h3>
+          <p id="modalTip"></p>
+        </div>
+        <div class="modal-block emergency-block" id="modalEmergency" hidden>
+          <h3>🚨 지금 해야 할 일</h3>
+          <p id="modalEmergencyText"></p>
+          <ul class="mini-steps">
+            <li>먹은 음식·양·시각·체중을 메모해 바로 전화하세요.</li>
+            <li>수의사 지시 전 억지로 구토시키지 마세요.</li>
+            <li>경련·호흡 곤란·쓰러짐·배 팽만이 있으면 즉시 응급 내원하세요.</li>
+          </ul>
+          <p class="emergency-map">📍 지도 앱에서 <b>“24시간 동물병원”</b>을 검색해 가까운 곳에 전화하세요.</p>
+        </div>
+        <div class="modal-block note-block" id="modalNote">
+          <h3>ℹ️ 참고</h3>
+          <p>이 정보는 수의사 감수가 아닌 일반 참고 정보입니다. 섭취량·기저질환·알레르기에 따라 다를 수 있어요.</p>
+        </div>
+      </div>
+      <p class="modal-disclaimer">수의사 감수가 아닌 일반 참고 정보입니다. 섭취량·기저질환·알레르기에 따라 다를 수 있으며, 위험 음식 섭취나 이상 증상 시 즉시 가까운 동물병원에 내원하세요.</p>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
