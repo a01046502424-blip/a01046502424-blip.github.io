@@ -299,6 +299,101 @@
   .band-cta .band-go .arrow{font-size:1.05em;line-height:1}
   .band-cta.bottom{margin:16px 0 0}
 
+  /* ---------- twin hub ---------- */
+  .hub{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
+  .hub-card{
+    display:flex;flex-direction:column;min-width:0;
+    padding:14px 12px 12px;border-radius:18px;
+    color:inherit;text-decoration:none;
+    box-shadow:0 10px 24px -14px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.06);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .hub-card:focus-visible{outline:3px solid #8ec5ff;outline-offset:3px}
+  .hub-card.band{
+    border:1px solid rgba(90,230,120,.42);
+    background:linear-gradient(160deg,#12391f 0%,#123021 55%,#0f2a1c 100%);
+  }
+  .hub-card.band:hover{border-color:rgba(120,250,150,.7)}
+  .hub-card.shop{
+    border:1px solid rgba(242,160,26,.48);
+    background:linear-gradient(160deg,#3a2a10 0%,#33240f 55%,#2a1e0c 100%);
+  }
+  .hub-card.shop:hover{border-color:rgba(255,196,106,.8)}
+  .hub-kicker{
+    display:block;font-size:.68rem;font-weight:800;letter-spacing:.01em;line-height:1.35;
+  }
+  .hub-card.band .hub-kicker{color:#9df5b4}
+  .hub-card.shop .hub-kicker{color:#ffc46a}
+  .hub-title{
+    display:block;margin:5px 0 4px;
+    font-size:.98rem;font-weight:800;letter-spacing:-.02em;line-height:1.32;
+  }
+  .hub-card.band .hub-title{color:#eafff0}
+  .hub-card.shop .hub-title{color:#fff3dd}
+  .hub-desc{
+    display:block;margin:0 0 12px;
+    font-size:.75rem;line-height:1.5;word-break:keep-all;
+  }
+  .hub-card.band .hub-desc{color:#b6d6bf}
+  .hub-card.shop .hub-desc{color:#e0cba6}
+  .hub-go{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    margin-top:auto;min-height:44px;padding:10px 8px;border-radius:12px;
+    font-size:.83rem;font-weight:800;letter-spacing:-.02em;line-height:1.25;
+    text-align:center;
+  }
+  .hub-card.band .hub-go{
+    background:linear-gradient(180deg,#7dfa97 0%,#22c55e 100%);
+    color:#07240f;
+    box-shadow:0 6px 16px -8px rgba(34,197,94,.9), inset 0 1px 0 rgba(255,255,255,.4);
+  }
+  .hub-card.shop .hub-go{
+    background:linear-gradient(180deg,#ffc46a 0%,#f2a01a 100%);
+    color:#231605;
+    box-shadow:0 6px 16px -8px rgba(242,160,26,.9), inset 0 1px 0 rgba(255,255,255,.4);
+  }
+  .hub-go .arrow{font-size:1em;line-height:1}
+  .hub-link{margin:0 2px 16px;text-align:center;font-size:.8rem;line-height:1.5}
+  .hub-link a{
+    color:#ffd28a;font-weight:800;text-decoration:none;
+    border-bottom:1px dashed rgba(255,210,138,.5);
+  }
+  .hub-link a:hover{color:#ffe6b8;border-bottom-color:rgba(255,230,184,.8)}
+  .hub-link a:focus-visible{outline:3px solid #8ec5ff;outline-offset:3px;border-radius:4px}
+  @media (max-width:339px){.hub{grid-template-columns:1fr}}
+
+  /* ---------- vote callout ---------- */
+  .vote{
+    margin:18px 0 0;padding:18px 16px 16px;border-radius:20px;
+    border:1px solid rgba(242,160,26,.4);
+    background:linear-gradient(160deg,#1d2c46 0%,#16263c 60%,#122033 100%);
+    box-shadow:0 10px 24px -14px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .vote-kicker{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:5px 10px;border-radius:999px;
+    border:1px solid rgba(242,160,26,.4);background:rgba(242,160,26,.1);
+    color:var(--amber-lt);font-size:.72rem;font-weight:800;letter-spacing:.01em;
+  }
+  .vote h2{margin:10px 0 6px;font-size:1.12rem;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+  .vote-desc{margin:0 0 12px;color:#b7c9dd;font-size:.86rem;line-height:1.6;word-break:keep-all}
+  .vote-desc strong{color:#ffe3b0;font-weight:800}
+  .vote-list{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:8px}
+  .vote-list li{
+    display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;
+    padding:10px 12px;border-radius:13px;
+    border:1px solid rgba(166,186,210,.18);background:rgba(255,255,255,.04);
+  }
+  .vote-no{
+    display:grid;place-items:center;width:24px;height:24px;border-radius:50%;
+    font-size:.76rem;font-weight:800;color:#231605;
+    background:linear-gradient(180deg,#ffc46a,#f2a01a);
+    font-variant-numeric:tabular-nums;
+  }
+  .vote-item{display:block;font-size:.9rem;font-weight:800;letter-spacing:-.01em;line-height:1.4}
+  .vote-meta{display:block;margin-top:2px;color:#9fb4ca;font-size:.75rem;line-height:1.5}
+  .vote-note{margin:10px 2px 0;color:#8ba1b9;font-size:.74rem;line-height:1.6;text-align:center;word-break:keep-all}
+
   .disclosure{
     margin:22px 0 0;
     padding-top:16px;
@@ -328,12 +423,21 @@
     <p class="sub">이사업 현장에서 직접 보고 골라둔 겨울·이사·집들이 필수템</p>
   </header>
 
-  <a class="band-cta" href="https://band.us/n/ada4c1a0z0L0G" target="_blank" rel="noopener noreferrer" aria-label="🔔 신상·특가 알림방 네이버 밴드 입장하기">
-    <span class="band-kicker">🔔 신상·특가 알림방 (네이버 밴드)</span>
-    <span class="band-title">새 꿀템·특가 소식을 제일 먼저 받아보세요</span>
-    <span class="band-desc">공지는 운영자만 올려요. 가입은 무료, 소식만 조용히 받아보세요.</span>
-    <span class="band-go">네이버 밴드 입장하기 <span class="arrow" aria-hidden="true">→</span></span>
-  </a>
+  <div class="hub" aria-label="단골방 바로가기">
+    <a class="hub-card band" href="https://band.us/n/ada4c1a0z0L0G" target="_blank" rel="noopener noreferrer" aria-label="🔔 네이버 밴드 단골방 입장하기 — 신상·특가 선착순 알림 &amp; 공구 투표방">
+      <span class="hub-kicker">🔔 네이버 밴드</span>
+      <span class="hub-title">단골방 입장하기</span>
+      <span class="hub-desc">신상·특가 선착순 알림 &amp; 공구 투표방</span>
+      <span class="hub-go">밴드 입장하기 <span class="arrow" aria-hidden="true">→</span></span>
+    </a>
+    <a class="hub-card shop" href="https://cshop.naver.com/mansoor_tips" target="_blank" rel="noopener noreferrer" aria-label="🛍️ 네이버 크리에이터샵 보기 — 리빙·소형가전·살림템 모아보기">
+      <span class="hub-kicker">🛍️ 네이버 크리에이터샵</span>
+      <span class="hub-title">살림템 모아보기</span>
+      <span class="hub-desc">리빙·소형가전·살림템 한곳에</span>
+      <span class="hub-go">크리에이터샵 보기 <span class="arrow" aria-hidden="true">→</span></span>
+    </a>
+  </div>
+  <p class="hub-link"><a href="#vote">🗳️ 다음 공구·특가 후보 투표 보기</a></p>
 
   <div class="tabs" role="tablist" aria-label="메뉴 선택">
     <button type="button" role="tab" aria-selected="true" data-filter="all">전체</button>
@@ -671,10 +775,24 @@
     <span aria-hidden="true">→</span>
   </a>
 
+  <section class="vote" id="vote" aria-labelledby="vote-title">
+    <span class="vote-kicker">🗳️ 단골방 전용 투표</span>
+    <h2 id="vote-title">다음 공구·특가 후보 투표</h2>
+    <p class="vote-desc">이번 겨울 반응과 리뷰가 검증된 4가지 중, <strong>다음 주 특가·공구로 먼저 보고 싶은 아이템</strong>을 밴드 단골방에서 골라 주세요. 가장 많은 표를 받은 품목부터 특가·공구를 준비할게요.</p>
+    <ol class="vote-list">
+      <li><span class="vote-no">1</span><span><span class="vote-item">밸롭 칼로링 지압슬리퍼</span><span class="vote-meta">36,000원 · ★4.83 · 리뷰 101,080건</span></span></li>
+      <li><span class="vote-no">2</span><span><span class="vote-item">미도리 자석 세라믹 박스커터</span><span class="vote-meta">16,800원 · ★4.91 · 리뷰 933건</span></span></li>
+      <li><span class="vote-no">3</span><span><span class="vote-item">신일 에코팬 큐브히터 SEH-H800V</span><span class="vote-meta">151,900원 · 보관가방 포함 구성</span></span></li>
+      <li><span class="vote-no">4</span><span><span class="vote-item">듀플렉스 무드등 가습기 3.5L DP-G50UH</span><span class="vote-meta">23,800원 · ★4.81 · 리뷰 23,244건</span></span></li>
+    </ol>
+    <a class="btn" href="https://band.us/n/ada4c1a0z0L0G" target="_blank" rel="noopener noreferrer">밴드 단골방에서 투표하기 <span class="arrow" aria-hidden="true">→</span></a>
+    <p class="vote-note">투표는 밴드 단골방에서 댓글로 받아요. 가격·평점·리뷰 수는 2026.12 확인가(변동 가능)예요.</p>
+  </section>
+
   <a class="band-cta bottom" href="https://band.us/n/ada4c1a0z0L0G" target="_blank" rel="noopener noreferrer" aria-label="🔔 신상·특가 알림방 네이버 밴드 입장하기">
     <span class="band-kicker">🔔 신상·특가 알림방 (네이버 밴드)</span>
     <span class="band-title">특가·신상 소식 놓치지 마세요</span>
-    <span class="band-desc">새 살림 꿀템과 특가가 올라오면 밴드로 바로 알려드려요.</span>
+    <span class="band-desc">새 살림 꿀템과 특가가 올라오면 밴드로 바로 알려드려요. 다음 공구 후보 투표도 밴드에서 해요.</span>
     <span class="band-go">밴드 입장하기 <span class="arrow" aria-hidden="true">→</span></span>
   </a>
 
