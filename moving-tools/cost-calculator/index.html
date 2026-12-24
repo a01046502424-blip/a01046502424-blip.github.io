@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16395E">
+<meta name="color-scheme" content="light">
+<title>이사·입주 비용 1초 계산기 | 예상 비용 범위·호갱 방지 체크포인트·D-30 체크리스트</title>
+<meta name="description" content="이사 조건을 몇 번만 탭하면 포장이사·반포장·보관이사 예상 비용 범위가 바로 나와요. 호갱 방지 체크포인트 3줄과 D-30~이사 당일 체크리스트, 입주 부가서비스 비교견적 안내까지 무료로 확인하세요.">
+<style>
+:root{
+  --navy:#16395E; --navy-2:#265B90; --navy-soft:#EAF1F8;
+  --blue:#2563EB; --blue-2:#1D4ED8; --blue-soft:#EAF2FF; --blue-border:#C9DCFB;
+  --bg:#F3F6FA; --card:#FFFFFF; --text:#1F2937; --strong:#102A43; --muted:#64748B;
+  --border:#E2E8F0; --border-2:#CBD5E1; --soft:#EEF2F7;
+  --orange:#FFB020; --orange-dark:#9A5B00; --orange-soft:#FFF4DC;
+  --green:#0F7B4B; --green-soft:#E6F5EC; --red:#DC2626; --red-soft:#FDECEC;
+  --radius:18px;
+  --shadow:0 1px 2px rgba(16,24,40,.05), 0 8px 22px rgba(16,24,40,.05);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;
+  font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  word-break:keep-all; overflow-wrap:anywhere;
+}
+button{font-family:inherit}
+h1,h2,h3,p,ol,ul,fieldset,legend{margin:0; padding:0}
+fieldset{border:none; min-width:0}
+legend{display:block; width:100%}
+a{color:inherit}
+
+.app{max-width:720px; margin:0 auto; padding:14px 14px 40px}
+
+/* hero */
+.hero{
+  position:relative; overflow:hidden;
+  background:linear-gradient(140deg,#122E4D 0%,#16395E 46%,#285C92 100%);
+  color:#fff; border-radius:22px; padding:22px 20px 20px;
+  box-shadow:0 12px 30px rgba(22,57,94,.24);
+}
+.hero::after{
+  content:""; position:absolute; right:-46px; top:-52px; width:170px; height:170px; border-radius:50%;
+  background:radial-gradient(circle at 32% 32%, rgba(255,255,255,.2), rgba(255,255,255,0) 68%);
+  pointer-events:none;
+}
+.hero-kicker{
+  display:inline-block; margin-bottom:9px; padding:3px 10px; border-radius:999px;
+  background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.16);
+  font-size:11.5px; font-weight:800; letter-spacing:.01em; color:#FFD98A;
+}
+.hero h1{margin:0 0 7px; font-size:25px; line-height:1.22; font-weight:800; letter-spacing:-.02em;}
+.hero h1 .accent{color:#FFD27A}
+.hero-desc{margin:0 0 13px; max-width:520px; font-size:13.5px; color:#D9E6F3; line-height:1.55;}
+.hero-badges{display:flex; flex-wrap:wrap; gap:6px;}
+.hero-badges span{
+  font-size:11.5px; font-weight:700; color:#E8F2FC; background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.14); padding:3px 9px; border-radius:999px;
+}
+
+/* layout */
+.layout{display:flex; flex-direction:column; gap:14px; margin-top:14px}
+.col-main,.col-side{display:contents}
+#calc{order:1}
+#cpa{order:2}
+#checklist{order:3}
+#siblings{order:4}
+
+.card{
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:16px; box-shadow:var(--shadow); min-width:0;
+}
+.section-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px;}
+.section-title{display:flex; align-items:center; gap:8px; font-size:17px; font-weight:800; color:var(--strong); letter-spacing:-.01em; line-height:1.35;}
+.section-title .ico{font-size:19px; flex:0 0 auto;}
+.section-desc{margin:4px 0 0; font-size:12.8px; color:var(--muted); line-height:1.55;}
+
+/* fields */
+.calc-fields{display:grid; gap:13px; margin-top:14px;}
+.field{min-width:0}
+.field-label{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:6px;
+  margin-bottom:7px; font-size:13px; font-weight:800; color:#33465A; line-height:1.35;
+}
+.field-hint{font-size:11.3px; font-weight:600; color:var(--muted);}
+.pill-group{display:grid; gap:6px;}
+.pg-5{grid-template-columns:repeat(5,minmax(0,1fr));}
+.pg-4{grid-template-columns:repeat(4,minmax(0,1fr));}
+.pg-3{grid-template-columns:repeat(3,minmax(0,1fr));}
+.pg-2{grid-template-columns:repeat(2,minmax(0,1fr));}
+.pill{position:relative; display:block; cursor:pointer; min-width:0;}
+.pill input{position:absolute; opacity:0; width:1px; height:1px; margin:0; pointer-events:none;}
+.pill span{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  min-height:46px; padding:5px 3px; border:1px solid var(--border-2); border-radius:11px;
+  background:#FAFCFE; color:#43566B; font-size:12.5px; font-weight:700; line-height:1.2; text-align:center;
+  transition:background .12s, color .12s, border-color .12s, box-shadow .12s;
+}
+.pill small{font-size:10px; font-weight:600; opacity:.72; line-height:1.1;}
+.pill input:checked + span{
+  background:var(--navy); border-color:var(--navy); color:#fff;
+  box-shadow:0 4px 10px rgba(22,57,94,.22);
+}
+.pill input:checked + span small{opacity:.92; color:#CFE2F6;}
+.pill input:focus-visible + span{outline:2px solid var(--navy-2); outline-offset:2px;}
+.pill:hover input:not(:checked) + span{border-color:#9DBAD6; background:#F1F7FD;}
+
+.calc-foot-row{display:flex; align-items:center; justify-content:flex-end; margin-top:11px;}
+.btn-plain{
+  appearance:none; -webkit-appearance:none; font-size:12px; font-weight:700; color:#4B5B6E;
+  background:#fff; border:1px solid var(--border-2); border-radius:10px; padding:7px 11px; min-height:34px; cursor:pointer;
+}
+.btn-plain:hover{background:#F4F8FC;}
+
+/* result */
+.result{
+  margin-top:13px; padding:15px 14px 14px; border-radius:16px;
+  background:linear-gradient(160deg,#E9F1FA 0%,#F7FAFD 100%);
+  border:1px solid var(--blue-border);
+}
+.result-label{font-size:12.5px; font-weight:800; color:#426284; letter-spacing:.01em;}
+.result-big{
+  margin:3px 0 2px; font-size:clamp(20px,5.4vw,29px); line-height:1.22; font-weight:800;
+  color:var(--navy); letter-spacing:-.02em; font-variant-numeric:tabular-nums;
+}
+.result-big .tilde{color:#7C97B3; font-weight:700; margin:0 1px;}
+.result-big .won{font-size:.72em; font-weight:800; margin-left:1px;}
+.result-sub{margin:0; font-size:12.3px; font-weight:600; color:#54708B; line-height:1.5;}
+.result-disclaimer{
+  margin:9px 0 0; padding:7px 10px; border-radius:9px; background:#FFF9EC; border:1px solid #F3DDB2;
+  font-size:11.5px; font-weight:600; color:#7A5312; line-height:1.5;
+}
+.result-extra{
+  margin:7px 0 0; padding:7px 10px; border-radius:9px; background:#EDF5FF; border:1px solid #C6DAF5;
+  font-size:11.5px; font-weight:600; color:#2A527E; line-height:1.5;
+}
+
+.breakdown{
+  margin-top:12px; padding-top:11px; border-top:1px dashed #C4D6E7;
+  display:grid; gap:10px;
+}
+.brow{min-width:0}
+.brow-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap;}
+.brow-label{font-size:12.3px; font-weight:800; color:#3B5168; min-width:0;}
+.brow-label small{font-size:11px; font-weight:600; color:#7489A0; margin-left:4px;}
+.brow-val{font-size:12.5px; font-weight:800; color:var(--strong); white-space:nowrap; font-variant-numeric:tabular-nums; margin-left:auto;}
+.bbar{height:8px; border-radius:999px; background:#D9E5F1; overflow:hidden; margin-top:5px;}
+.bfill{display:block; height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,#1E4E79,#3C82C2); transition:width .2s ease;}
+.brow[data-part="dist"] .bfill{background:linear-gradient(90deg,#2B6CA3,#5AA0D6);}
+.brow[data-part="access"] .bfill{background:linear-gradient(90deg,#5B6B7E,#93A4B8);}
+.brow[data-part="date"] .bfill{background:linear-gradient(90deg,#C97A00,#FFB020);}
+
+.tips-box{
+  margin-top:13px; padding:12px 12px 10px; border-radius:13px; background:#fff;
+  border:1px solid #F0D9D9; border-left:4px solid #E4574F;
+}
+.tips-title{display:flex; align-items:center; gap:6px; font-size:13px; font-weight:800; color:#8F2D28;}
+.tips-list{margin:8px 0 0; padding:0 0 0 18px; display:grid; gap:7px;}
+.tips-list li{font-size:12.6px; color:#33465A; line-height:1.55;}
+.tips-list li::marker{font-weight:800; color:#C2453E;}
+
+/* checklist */
+.cl-progress{margin-top:13px;}
+.cl-progress-top{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:5px;}
+.cl-progress-text{font-size:12.5px; font-weight:700; color:#54687D;}
+.cl-progress-text strong{font-size:14px; font-weight:800; color:var(--navy); font-variant-numeric:tabular-nums;}
+.cl-progress-pct{font-size:12px; font-weight:800; color:var(--navy-2); font-variant-numeric:tabular-nums;}
+.cl-bar{height:10px; border-radius:999px; background:#E1E8F0; overflow:hidden;}
+.cl-fill{display:block; height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,#16395E,#3C82C4); transition:width .25s ease;}
+
+.cl-tabs{
+  display:flex; gap:6px; overflow-x:auto; padding:11px 1px 2px; margin:0 -1px;
+  scrollbar-width:none; -webkit-overflow-scrolling:touch;
+}
+.cl-tabs::-webkit-scrollbar{display:none;}
+.cl-tab{
+  flex:0 0 auto; appearance:none; -webkit-appearance:none; border:1px solid var(--border-2);
+  background:#F8FAFC; color:#46586C; font-size:12.3px; font-weight:800; border-radius:999px;
+  padding:6px 12px; min-height:34px; cursor:pointer; white-space:nowrap; transition:background .12s, color .12s;
+}
+.cl-tab.active{background:var(--navy); border-color:var(--navy); color:#fff;}
+.cl-tab:focus-visible{outline:2px solid var(--navy-2); outline-offset:2px;}
+
+.cl-list{margin-top:11px; display:grid; gap:10px;}
+.cl-phase{border:1px solid var(--border); border-radius:14px; overflow:hidden; background:#fff;}
+.cl-phase.is-hidden{display:none;}
+.cl-phase-head{
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:10px 12px; background:#F7FAFD; border-bottom:1px solid var(--border);
+}
+.cl-phase-name{display:flex; align-items:center; gap:7px; font-size:13.3px; font-weight:800; color:var(--strong); min-width:0;}
+.cl-phase-tag{flex:0 0 auto; font-size:11px; font-weight:800; color:#fff; background:var(--navy); border-radius:7px; padding:2px 7px; white-space:nowrap;}
+.cl-phase[data-phase="d14"] .cl-phase-tag{background:#265B90;}
+.cl-phase[data-phase="d7"] .cl-phase-tag{background:#2F74A8;}
+.cl-phase[data-phase="d1"] .cl-phase-tag{background:#3B86AE;}
+.cl-phase[data-phase="day"] .cl-phase-tag{background:#0F7B4B;}
+.cl-count{flex:0 0 auto; font-size:12px; font-weight:800; color:var(--muted); font-variant-numeric:tabular-nums;}
+.cl-phase.is-done .cl-count{color:var(--green);}
+.cl-phase-body{display:block;}
+.task{
+  display:flex; align-items:flex-start; gap:10px; padding:10px 12px;
+  border-top:1px solid #F0F4F8; cursor:pointer; font-size:13.6px; line-height:1.48; color:#2A3B4D;
+  user-select:none; -webkit-tap-highlight-color:transparent;
+}
+.cl-phase-body .task:first-child{border-top:none;}
+.task input{
+  appearance:none; -webkit-appearance:none; flex:0 0 auto; width:21px; height:21px; margin:1px 0 0;
+  border:1.8px solid #B9C6D6; border-radius:7px; background:#fff; position:relative; cursor:pointer; padding:0;
+  transition:background .12s, border-color .12s;
+}
+.task input:checked{background:var(--navy); border-color:var(--navy);}
+.task input:checked::after{
+  content:""; position:absolute; left:6px; top:2px; width:5px; height:10px;
+  border:solid #fff; border-width:0 2.2px 2.2px 0; transform:rotate(45deg);
+}
+.task input:focus-visible{outline:2px solid var(--navy-2); outline-offset:2px;}
+.task input:checked + span{color:#93A2B4; text-decoration:line-through;}
+
+.cl-actions{margin-top:12px; display:flex; align-items:center; flex-wrap:wrap; gap:8px;}
+.reset-confirm{
+  display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;
+  font-size:12.3px; font-weight:700; color:#7A2E2E; background:var(--red-soft);
+  padding:5px 6px 5px 12px; border-radius:10px;
+}
+.btn-danger{
+  appearance:none; -webkit-appearance:none; font-size:12.3px; font-weight:800; color:#fff;
+  background:var(--red); border:none; border-radius:9px; padding:7px 12px; min-height:34px; cursor:pointer;
+}
+.cl-status{font-size:12.2px; font-weight:700; color:var(--green);}
+
+/* cpa */
+#cpa{border-top:3px solid var(--blue);}
+.cpa-kicker{
+  display:inline-block; margin-bottom:6px; padding:2px 9px; border-radius:999px;
+  font-size:11px; font-weight:800; color:var(--blue); background:var(--blue-soft); border:1px solid var(--blue-border);
+}
+.cpa-list{display:grid; gap:10px; margin-top:12px;}
+.cpa-item{
+  display:flex; gap:11px; padding:12px; border:1px solid var(--border); border-radius:14px;
+  background:#fff; box-shadow:0 1px 2px rgba(16,24,40,.04);
+}
+.cpa-ico{
+  flex:0 0 auto; width:40px; height:40px; border-radius:11px; background:var(--blue-soft);
+  display:flex; align-items:center; justify-content:center; font-size:20px; line-height:1;
+}
+.cpa-body{flex:1; min-width:0;}
+.cpa-top{display:flex; align-items:center; flex-wrap:wrap; gap:6px;}
+.cpa-title{font-size:14.4px; font-weight:800; color:var(--strong); line-height:1.3; letter-spacing:-.01em;}
+.cpa-tag{font-size:10.5px; font-weight:800; color:var(--blue); background:var(--blue-soft); border-radius:999px; padding:2px 7px; white-space:nowrap;}
+.cpa-desc{margin:3px 0 9px; font-size:12.4px; color:var(--muted); line-height:1.5;}
+.cpa-btn{
+  display:inline-flex; align-items:center; justify-content:center; min-height:37px; padding:0 14px;
+  border-radius:10px; background:var(--blue); color:#fff; font-size:12.6px; font-weight:800;
+  text-decoration:none; border:none; cursor:pointer; white-space:nowrap;
+}
+a.cpa-btn:hover{background:var(--blue-2);}
+.cpa-btn.is-pending{background:#E8EDF4; color:#7B8A9C; cursor:not-allowed;}
+.cpa-disclosure{
+  margin:12px 0 0; padding:9px 11px; border-radius:10px; background:#F6F9FD;
+  border:1px solid var(--blue-border); font-size:11.8px; color:#44607C; line-height:1.55; font-weight:600;
+}
+.cpa-note{margin:8px 0 0; font-size:11.3px; color:#8496A8; line-height:1.5;}
+
+/* siblings */
+.sib-list{display:grid; gap:9px; margin-top:11px;}
+.sib-link{
+  display:flex; align-items:center; gap:10px; padding:12px; border:1px solid var(--border);
+  border-radius:13px; text-decoration:none; background:#fff; color:var(--strong);
+  transition:border-color .15s, box-shadow .15s;
+}
+.sib-link:hover{border-color:#AFC7E0; box-shadow:0 5px 15px rgba(22,57,94,.1);}
+.sib-ico{
+  flex:0 0 auto; width:36px; height:36px; border-radius:10px; background:var(--navy-soft);
+  display:flex; align-items:center; justify-content:center; font-size:18px; line-height:1;
+}
+.sib-text{flex:1; min-width:0; display:grid; gap:1px;}
+.sib-text strong{font-size:13.4px; font-weight:800; line-height:1.3;}
+.sib-text small{font-size:11.3px; color:var(--muted); line-height:1.4;}
+.sib-arrow{flex:0 0 auto; font-weight:800; color:var(--navy-2);}
+
+.foot-note{
+  margin:16px 4px 0; font-size:11.3px; color:#7E8FA2; line-height:1.6; text-align:center;
+}
+
+/* desktop */
+@media (min-width:1000px){
+  .app{max-width:1160px; padding:22px 24px 54px;}
+  .hero{padding:30px 32px 26px;}
+  .hero h1{font-size:32px;}
+  .hero-desc{font-size:14.5px;}
+  .layout{
+    display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); gap:18px; align-items:start;
+    margin-top:18px;
+  }
+  .col-main{display:flex; flex-direction:column; gap:18px; min-width:0;}
+  .col-side{display:flex; flex-direction:column; gap:18px; min-width:0; position:sticky; top:16px;}
+  #calc,#cpa,#checklist,#siblings{order:0;}
+  .card{padding:20px;}
+  .section-title{font-size:18.5px;}
+  .result{padding:18px;}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  .bfill,.cl-fill{transition:none;}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="hero">
+    <span class="hero-kicker">무료 · 가입 없음 · 개인정보 입력 0</span>
+    <h1>이사·입주 비용 <span class="accent">1초 계산기</span></h1>
+    <p class="hero-desc">이사 조건을 탭으로 고르면 예상 비용 범위와 <strong>호갱 방지 체크포인트</strong>가 바로 바뀌어요. D-30부터 이사 당일까지 체크리스트도 함께 챙겨요.</p>
+    <div class="hero-badges">
+      <span>⚡ 즉시 계산</span>
+      <span>🔒 개인정보 입력 없음</span>
+      <span>✅ D-30 체크리스트</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main class="col-main">
+
+      <section class="card" id="calc" aria-labelledby="calcTitle">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="calcTitle"><span class="ico" aria-hidden="true">🧮</span>이사·입주 비용 1초 계산기</h2>
+            <p class="section-desc">조건을 고르는 즉시 예상 비용 범위와 항목별 비중이 다시 계산돼요.</p>
+          </div>
+        </div>
+
+        <div class="calc-fields">
+          <fieldset class="field">
+            <legend class="field-label">이사 유형<span class="field-hint" id="hintMoveType">포장·운반·정리까지 업체가 진행해요</span></legend>
+            <div class="pill-group pg-4">
+              <label class="pill"><input type="radio" name="moveType" value="room"><span>원룸·소형</span></label>
+              <label class="pill"><input type="radio" name="moveType" value="semi"><span>반포장</span></label>
+              <label class="pill"><input type="radio" name="moveType" value="packing" checked><span>포장이사</span></label>
+              <label class="pill"><input type="radio" name="moveType" value="storage"><span>보관이사</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend class="field-label">평수</legend>
+            <div class="pill-group pg-5">
+              <label class="pill"><input type="radio" name="size" value="s10"><span>10평 이하</span></label>
+              <label class="pill"><input type="radio" name="size" value="s15" checked><span>15~20평</span></label>
+              <label class="pill"><input type="radio" name="size" value="s24"><span>24~29평</span></label>
+              <label class="pill"><input type="radio" name="size" value="s30"><span>30~39평</span></label>
+              <label class="pill"><input type="radio" name="size" value="s40"><span>40평 이상</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend class="field-label">이동 거리</legend>
+            <div class="pill-group pg-4">
+              <label class="pill"><input type="radio" name="distance" value="d0"><span>10km 이내<small>근거리</small></span></label>
+              <label class="pill"><input type="radio" name="distance" value="d1" checked><span>10~30km<small>시내</small></span></label>
+              <label class="pill"><input type="radio" name="distance" value="d2"><span>30~80km<small>중거리</small></span></label>
+              <label class="pill"><input type="radio" name="distance" value="d3"><span>80km 이상<small>장거리</small></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend class="field-label">출발지 작업 환경</legend>
+            <div class="pill-group pg-2">
+              <label class="pill"><input type="radio" name="accessFrom" value="lift" checked><span>엘리베이터 가능</span></label>
+              <label class="pill"><input type="radio" name="accessFrom" value="ladder"><span>사다리차 필요</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend class="field-label">도착지 작업 환경</legend>
+            <div class="pill-group pg-2">
+              <label class="pill"><input type="radio" name="accessTo" value="lift" checked><span>엘리베이터 가능</span></label>
+              <label class="pill"><input type="radio" name="accessTo" value="ladder"><span>사다리차 필요</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend class="field-label">날짜 조건</legend>
+            <div class="pill-group pg-3">
+              <label class="pill"><input type="radio" name="dateType" value="weekday" checked><span>평일</span></label>
+              <label class="pill"><input type="radio" name="dateType" value="weekend"><span>주말·공휴일</span></label>
+              <label class="pill"><input type="radio" name="dateType" value="noday"><span>손 없는 날</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend class="field-label">짐량</legend>
+            <div class="pill-group pg-3">
+              <label class="pill"><input type="radio" name="load" value="low"><span>적음</span></label>
+              <label class="pill"><input type="radio" name="load" value="normal" checked><span>보통</span></label>
+              <label class="pill"><input type="radio" name="load" value="high"><span>많음</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="calc-foot-row">
+          <button type="button" class="btn-plain" id="btnCalcReset">기본 조건으로 되돌리기</button>
+        </div>
+
+        <div class="result" id="calcResult">
+          <div class="result-label">예상 비용 범위</div>
+          <div class="result-big" id="outRange" aria-live="polite"><span id="outLow">850,000</span><span class="tilde"> ~ </span><span id="outHigh">1,390,000</span><span class="won">원</span></div>
+          <p class="result-sub" id="outSummary">포장이사 · 15~20평 · 시내 10~30km · 평일 기준</p>
+          <p class="result-disclaimer" id="outDisclaimer">참고용 추정 범위 · 실제 견적은 현장 실사·시즌·짐량에 따라 달라집니다.</p>
+          <p class="result-extra" id="outExtra" hidden></p>
+
+          <div class="breakdown" id="breakdown">
+            <div class="brow" data-part="base" data-low="800000" data-high="1300000">
+              <div class="brow-head"><span class="brow-label">기본 작업비<small>포장이사 · 짐 보통</small></span><span class="brow-val">80만 ~ 130만원</span></div>
+              <div class="bbar"><span class="bfill"></span></div>
+            </div>
+            <div class="brow" data-part="dist" data-low="50000" data-high="90000">
+              <div class="brow-head"><span class="brow-label">이동 거리<small>시내 10~30km</small></span><span class="brow-val">5만 ~ 9만원</span></div>
+              <div class="bbar"><span class="bfill"></span></div>
+            </div>
+            <div class="brow" data-part="access" data-low="0" data-high="0">
+              <div class="brow-head"><span class="brow-label">사다리차·접근성<small>출발 엘리베이터 · 도착 엘리베이터</small></span><span class="brow-val">0원</span></div>
+              <div class="bbar"><span class="bfill"></span></div>
+            </div>
+            <div class="brow" data-part="date" data-low="0" data-high="0">
+              <div class="brow-head"><span class="brow-label">날짜 할증<small>평일</small></span><span class="brow-val">0원</span></div>
+              <div class="bbar"><span class="bfill"></span></div>
+            </div>
+          </div>
+
+          <div class="tips-box">
+            <div class="tips-title"><span aria-hidden="true">🚨</span> 호갱 방지 체크포인트 3</div>
+            <ol class="tips-list" id="outTips">
+              <li>포장이사는 포장재·정리(치우기)까지 포함인지 확인하세요. &quot;반포장&quot;으로 안내받지 않도록 견적서 항목을 대조하세요.</li>
+              <li>전화 견적과 현장 견적이 다를 수 있어요. 추가 요금 기준(계단·대형 가전·엘리베이터 사용)을 계약서에 적어 두세요.</li>
+              <li>계약금·잔금 비율과 취소·일정 변경 위약금 규정을 계약 전에 확인하세요.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="checklist" aria-labelledby="clTitle">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="clTitle"><span class="ico" aria-hidden="true">✅</span>D-30 ~ 이사 당일 체크리스트</h2>
+            <p class="section-desc">체크한 내용은 이 기기에 자동 저장돼요. 다시 열어도 그대로 남아 있어요.</p>
+          </div>
+        </div>
+
+        <div class="cl-progress">
+          <div class="cl-progress-top">
+            <span class="cl-progress-text" id="clProgressText"><strong>0</strong> / 27 완료</span>
+            <span class="cl-progress-pct" id="clProgressPct">0%</span>
+          </div>
+          <div class="cl-bar" id="clBar" role="progressbar" aria-label="체크리스트 완료율" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="cl-fill" id="clBarFill"></span></div>
+        </div>
+
+        <div class="cl-tabs" role="group" aria-label="체크리스트 기간 필터">
+          <button type="button" class="cl-tab active" data-filter="all" aria-pressed="true">전체</button>
+          <button type="button" class="cl-tab" data-filter="d30" aria-pressed="false">D-30</button>
+          <button type="button" class="cl-tab" data-filter="d14" aria-pressed="false">D-14</button>
+          <button type="button" class="cl-tab" data-filter="d7" aria-pressed="false">D-7</button>
+          <button type="button" class="cl-tab" data-filter="d1" aria-pressed="false">D-1</button>
+          <button type="button" class="cl-tab" data-filter="day" aria-pressed="false">당일</button>
+        </div>
+
+        <div class="cl-list" id="clList"></div>
+
+        <div class="cl-actions">
+          <button type="button" class="btn-plain" id="btnCheckReset">체크 초기화</button>
+          <span class="reset-confirm" id="resetConfirm" hidden>정말 모두 지울까요? <button type="button" class="btn-danger" id="btnResetYes">초기화</button><button type="button" class="btn-plain" id="btnResetNo">취소</button></span>
+          <span class="cl-status" id="clStatus" hidden></span>
+        </div>
+      </section>
+
+    </main>
+
+    <aside class="col-side">
+
+      <section class="card" id="cpa" aria-labelledby="cpaTitle">
+        <span class="cpa-kicker">비교견적 안내</span>
+        <h2 class="section-title" id="cpaTitle"><span class="ico" aria-hidden="true">🧾</span>이사·입주 부가서비스 비교견적 안내</h2>
+        <p class="section-desc">필요한 항목만 골라 외부 제휴 서비스로 이동해요. 이 페이지에서는 이름·연락처·주소 같은 개인정보를 받지 않아요.</p>
+        <div class="cpa-list" id="cpaList"></div>
+        <p class="cpa-disclosure" id="cpaDisclosure">※ 제휴 링크를 통해 신청·진행 시 일정 수수료를 제공받습니다.</p>
+        <p class="cpa-note">'준비 중'으로 표시된 항목은 제휴 링크 연결 준비 중이에요.</p>
+      </section>
+
+      <section class="card" id="siblings" aria-labelledby="sibTitle">
+        <h2 class="section-title" id="sibTitle"><span class="ico" aria-hidden="true">🧰</span>다른 무료 이사 도구</h2>
+        <p class="section-desc">같은 시리즈의 무료 도구를 함께 써 보세요.</p>
+        <div class="sib-list">
+          <a class="sib-link" id="linkMovingTools" href="https://a01046502424-blip.github.io/moving-tools/" target="_blank" rel="noopener noreferrer">
+            <span class="sib-ico" aria-hidden="true">🏠</span>
+            <span class="sib-text"><strong>이사·자취 올인원 도구</strong><small>D-day 체크리스트 · 복비 계산기 · 짐량(톤수) 계산기 · 지원금</small></span>
+            <span class="sib-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="sib-link" id="linkHoguTest" href="https://a01046502424-blip.github.io/moving-hogu-test/" target="_blank" rel="noopener noreferrer">
+            <span class="sib-ico" aria-hidden="true">🛡️</span>
+            <span class="sib-text"><strong>이사·자취 호구 지수 테스트</strong><small>10문항으로 내 이사 방어력 확인하기</small></span>
+            <span class="sib-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+
+    </aside>
+  </div>
+
+  <p class="foot-note">본 계산기는 공개된 이사 시세를 바탕으로 한 참고용 추정치이며, 특정 업체의 견적을 보장하지 않습니다.<br>실제 비용은 현장 실사·시즌·짐량·지역에 따라 달라질 수 있어요. · 기준: 2026년 12월</p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ======================================================================
+     CPA_SLOTS — 제휴 링크 교체 지점 (URL만 'https://...' 로 채우면 버튼이 링크로 바뀜)
+     비워 두면(= '') 카드에 '준비 중' 비활성 버튼이 표시됩니다.
+     ====================================================================== */
+  var CPA_SLOTS = {
+    packing:  { icon: '📦', tag: '포장이사',      title: '포장이사 비교견적',      desc: '이사 업체별 포장이사 견적을 한 번에 비교해 볼 수 있어요.', cta: '비교견적 보기', url: 'https://www.albarich.net/pt/NbkG3MewYk' },
+    cleaning: { icon: '🧹', tag: '청소',          title: '입주·이사청소 비교견적', desc: '입주 전 새집 청소, 이사 후 청소 견적을 비교해 볼 수 있어요.', cta: '비교견적 보기', url: 'https://www.albarich.net/pt/HmZOPg7cAw' },
+    curtain:  { icon: '🪟', tag: '커튼',          title: '커튼·블라인드 맞춤 견적', desc: '새집 창에 맞는 커튼·블라인드 맞춤 견적을 안내받을 수 있어요.', cta: '견적 알아보기', url: 'https://dbdbdeep.com/ma/link.php?lncd=S00281518OC06156084S' },
+    interior: { icon: '🛠️', tag: '인테리어',      title: '인테리어 비교견적',      desc: '도배·장판부터 부분 시공까지 인테리어 견적을 비교해 볼 수 있어요.', cta: '비교견적 보기', url: 'https://dbdbdeep.com/ma/link.php?lncd=S00269797CC06156098U' },
+    internet: { icon: '🌐', tag: '인터넷·정수기', title: '인터넷·정수기 렌탈',     desc: '이사 후 설치할 인터넷·정수기 렌탈 조건을 비교해 볼 수 있어요.', cta: '조건 알아보기', url: '' }
+  };
+  var CPA_ORDER = ['packing', 'cleaning', 'curtain', 'interior', 'internet'];
+
+  /* ======================================================================
+     계산 모델 (모든 금액은 원 단위, 1만원 단위 반올림)
+     ====================================================================== */
+  var SIZE_KEYS = ['s10', 's15', 's24', 's30', 's40'];
+  var BASE_PRICE = {
+    room:    [[200000, 450000], [300000, 600000], [400000, 800000], [500000, 1000000], [650000, 1300000]],
+    semi:    [[300000, 550000], [550000, 900000], [750000, 1200000], [1000000, 1600000], [1400000, 2200000]],
+    packing: [[400000, 700000], [800000, 1300000], [1100000, 1700000], [1500000, 2300000], [2000000, 3200000]],
+    storage: [[600000, 1100000], [1100000, 1800000], [1500000, 2400000], [2100000, 3300000], [2800000, 4500000]]
+  };
+  var SIZE_SCALE = { s10: 0.75, s15: 0.9, s24: 1.0, s30: 1.15, s40: 1.35 };
+  var DIST_ADD = { d0: [0, 0], d1: [50000, 100000], d2: [120000, 250000], d3: [250000, 500000] };
+  var LOAD_MUL = { low: [0.9, 0.9], normal: [1, 1], high: [1.12, 1.15] };
+  var ACCESS_SIDE = [150000, 300000]; // 사다리차 1개 구간(편도)당
+  var DATE_RATE = { weekday: [0, 0], weekend: [0.10, 0.15], noday: [0.15, 0.25] };
+
+  var MOVE_LABEL = { room: '원룸·소형', semi: '반포장', packing: '포장이사', storage: '보관이사' };
+  var SIZE_LABEL = { s10: '10평 이하', s15: '15~20평', s24: '24~29평', s30: '30~39평', s40: '40평 이상' };
+  var DIST_LABEL = { d0: '근거리 10km 이내', d1: '시내 10~30km', d2: '중거리 30~80km', d3: '장거리 80km 이상' };
+  var DATE_LABEL = { weekday: '평일', weekend: '주말·공휴일', noday: '손 없는 날' };
+  var LOAD_LABEL = { low: '짐 적음', normal: '짐 보통', high: '짐 많음' };
+  var ACCESS_LABEL = { lift: '엘리베이터', ladder: '사다리차' };
+  var MOVE_HINT = {
+    room: '원룸·소형 짐 위주로 가볍게 진행해요',
+    semi: '포장은 일부(주방·욕실 등)만, 나머지는 직접',
+    packing: '포장·운반·정리까지 업체가 진행해요',
+    storage: '보관 기간(1개월 기준) 동안 짐을 보관해요'
+  };
+
+  function r10k(x) { return Math.round(x / 10000) * 10000; }
+
+  function compute(st) {
+    var si = SIZE_KEYS.indexOf(st.size);
+    if (si < 0) si = 1;
+    var table = BASE_PRICE[st.moveType] || BASE_PRICE.packing;
+    var b = table[si];
+    var lm = LOAD_MUL[st.load] || LOAD_MUL.normal;
+    var base = { low: r10k(b[0] * lm[0]), high: r10k(b[1] * lm[1]) };
+
+    var sc = SIZE_SCALE[st.size] || 1;
+    var da = DIST_ADD[st.distance] || DIST_ADD.d0;
+    var dist = { low: r10k(da[0] * sc), high: r10k(da[1] * sc) };
+
+    var sides = (st.accessFrom === 'ladder' ? 1 : 0) + (st.accessTo === 'ladder' ? 1 : 0);
+    var access = { low: ACCESS_SIDE[0] * sides, high: ACCESS_SIDE[1] * sides };
+
+    var dr = DATE_RATE[st.dateType] || DATE_RATE.weekday;
+    var date = {
+      low: r10k((base.low + dist.low) * dr[0]),
+      high: r10k((base.high + dist.high) * dr[1])
+    };
+
+    var total = {
+      low: base.low + dist.low + access.low + date.low,
+      high: base.high + dist.high + access.high + date.high
+    };
+    if (total.high < total.low) total.high = total.low;
+
+    return { parts: { base: base, dist: dist, access: access, date: date }, total: total, sides: sides };
+  }
+
+  var GENERIC_TIPS = [
+    '전화 견적과 현장 견적이 다를 수 있어요. 추가 요금 기준(계단·대형 가전·엘리베이터 사용)을 계약서에 적어 두세요.',
+    '계약금·잔금 비율과 취소·일정 변경 위약금 규정을 계약 전에 확인하세요.',
+    '견적서에는 항목별 금액과 작업 인원·차량 대수가 적혀 있어야 해요. 사업자 정보도 함께 확인하세요.',
+    '월말·이사철에는 예약이 몰려요. 날짜가 정해지면 2~4주 전에 예약하세요.',
+    '계약금은 법인 계좌로 보내고, 입금 전 상호와 예금주가 일치하는지 확인하세요.'
+  ];
+
+  function buildTips(st) {
+    var tips = [];
+    if (st.moveType === 'storage') tips.push('보관이사는 보관 기간·보관료·출고 후 재운송비가 견적서에 모두 적혔는지 확인하세요.');
+    if (st.moveType === 'packing') tips.push('포장이사는 포장재·정리(치우기)까지 포함인지 확인하세요. "반포장"으로 안내받지 않도록 견적서 항목을 대조하세요.');
+    if (st.moveType === 'semi') tips.push('반포장은 업체가 해 주는 범위(주방·욕실·대형 가전 등)가 업체마다 달라요. 포장 범위를 견적서에 체크하세요.');
+    if (st.moveType === 'room') tips.push('원룸·소형 이사는 용달·반포장과 범위가 헷갈리기 쉬워요. 포함 작업(운반·포장·정리)을 글로 남기세요.');
+    if (st.accessFrom === 'ladder' || st.accessTo === 'ladder') tips.push('사다리차 요금은 층수·장비 크기에 따라 달라져요. 사다리차 포함 여부와 구간(출발·도착)을 견적서에 적어 달라고 하세요.');
+    if (st.dateType === 'noday') tips.push('손 없는 날은 수요가 몰려 할증이 붙기 쉬워요. 2~3곳을 비교하고 일정은 넉넉히 2주 전 예약하세요.');
+    if (st.dateType === 'weekend') tips.push('주말·공휴일 할증이 있는지 먼저 확인하세요. 일정이 자유롭다면 평일 이사로 비용을 아낄 수 있어요.');
+    if (st.distance === 'd2' || st.distance === 'd3') tips.push('장거리 이사는 km당 추가 요금·통행료·유류비를 누가 부담하는지 계약서에 적어 두세요.');
+    if (st.load === 'high') tips.push('짐이 많을 땐 무료 박스 제공 수량과 추가 박스·자재비 단가를 확인하세요.');
+    if (st.size === 's40') tips.push('40평 이상 대형 이사는 작업 인원과 트럭 대수가 비용을 크게 좌우해요. 인원·차량을 따로 확인하세요.');
+    for (var i = 0; i < GENERIC_TIPS.length && tips.length < 3; i++) tips.push(GENERIC_TIPS[i]);
+    return tips.slice(0, 3);
+  }
+
+  /* ======================================================================
+     포맷 도우미
+     ====================================================================== */
+  function fmtNum(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function fmtWon(n) { return fmtNum(n) + '원'; }
+  function fmtMan(n) { return n === 0 ? '0' : (n / 10000) + '만'; }
+  function fmtRangeRow(lo, hi) {
+    if (hi === 0) return '0원';
+    if (lo === hi) return fmtWon(lo);
+    return fmtMan(lo) + ' ~ ' + fmtMan(hi) + '원';
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  /* ======================================================================
+     계산기 UI
+     ====================================================================== */
+  function readState() {
+    function val(name) {
+      var el = document.querySelector('input[name="' + name + '"]:checked');
+      return el ? el.value : null;
+    }
+    return {
+      moveType: val('moveType'),
+      size: val('size'),
+      distance: val('distance'),
+      accessFrom: val('accessFrom'),
+      accessTo: val('accessTo'),
+      dateType: val('dateType'),
+      load: val('load')
+    };
+  }
+
+  var DEFAULT_STATE = {
+    moveType: 'packing', size: 's15', distance: 'd1',
+    accessFrom: 'lift', accessTo: 'lift', dateType: 'weekday', load: 'normal'
+  };
+
+  function setState(st) {
+    ['moveType', 'size', 'distance', 'accessFrom', 'accessTo', 'dateType', 'load'].forEach(function (name) {
+      var el = document.querySelector('input[name="' + name + '"][value="' + st[name] + '"]');
+      if (el) el.checked = true;
+    });
+  }
+
+  function renderCalc() {
+    var st = readState();
+    var res = compute(st);
+    var p = res.parts;
+    var totalMid = (res.total.low + res.total.high) / 2;
+
+    document.getElementById('outLow').textContent = fmtNum(res.total.low);
+    document.getElementById('outHigh').textContent = fmtNum(res.total.high);
+    document.getElementById('outSummary').textContent =
+      MOVE_LABEL[st.moveType] + ' · ' + SIZE_LABEL[st.size] + ' · ' + DIST_LABEL[st.distance] + ' · ' + DATE_LABEL[st.dateType] + ' 기준';
+    document.getElementById('hintMoveType').textContent = MOVE_HINT[st.moveType];
+
+    var extra = document.getElementById('outExtra');
+    if (st.moveType === 'storage') {
+      extra.textContent = '보관이사 금액은 1개월 보관 기준 추정치예요. 보관 기간이 길어지면 추가 보관료·재운송비가 별도일 수 있어요.';
+      extra.hidden = false;
+    } else {
+      extra.textContent = '';
+      extra.hidden = true;
+    }
+
+    var accNote = '출발 ' + ACCESS_LABEL[st.accessFrom] + ' · 도착 ' + ACCESS_LABEL[st.accessTo];
+    var rows = [
+      { part: 'base',   label: '기본 작업비',     note: MOVE_LABEL[st.moveType] + ' · ' + LOAD_LABEL[st.load], lo: p.base.low,   hi: p.base.high },
+      { part: 'dist',   label: '이동 거리',       note: DIST_LABEL[st.distance],                              lo: p.dist.low,   hi: p.dist.high },
+      { part: 'access', label: '사다리차·접근성', note: accNote,                                               lo: p.access.low, hi: p.access.high },
+      { part: 'date',   label: '날짜 할증',       note: DATE_LABEL[st.dateType],                              lo: p.date.low,   hi: p.date.high }
+    ];
+    var bd = document.getElementById('breakdown');
+    rows.forEach(function (r) {
+      var el = bd.querySelector('.brow[data-part="' + r.part + '"]');
+      if (!el) return;
+      var mid = (r.lo + r.hi) / 2;
+      var pct = totalMid > 0 ? Math.round((mid / totalMid) * 100) : 0;
+      el.setAttribute('data-low', String(r.lo));
+      el.setAttribute('data-high', String(r.hi));
+      el.setAttribute('data-pct', String(pct));
+      el.querySelector('.brow-label').innerHTML = escapeHtml(r.label) + '<small>' + escapeHtml(r.note) + '</small>';
+      el.querySelector('.brow-val').textContent = fmtRangeRow(r.lo, r.hi);
+      var fill = el.querySelector('.bfill');
+      fill.style.width = Math.max(0, Math.min(100, pct)) + '%';
+      el.title = '전체 예상 비용의 약 ' + pct + '%';
+      el.querySelector('.bbar').setAttribute('aria-hidden', 'true');
+    });
+
+    var ol = document.getElementById('outTips');
+    ol.innerHTML = '';
+    buildTips(st).forEach(function (t) {
+      var li = document.createElement('li');
+      li.textContent = t;
+      ol.appendChild(li);
+    });
+
+    return res;
+  }
+
+  /* ======================================================================
+     체크리스트
+     ====================================================================== */
+  var CHECKLIST = [
+    { phase: 'd30', tag: 'D-30', name: '한 달 전 · 계획 세우기', items: [
+      '이사 날짜 확정하고 가족·회사에 일정 공유하기',
+      '새 집 계약 조건(입주일·관리비·주차) 최종 확인하기',
+      '이사 업체 2~3곳 견적 받아 비교하기 (현장 실사 포함)',
+      '버릴 것·팔 것·가져갈 것 나눠서 정리 계획 세우기',
+      '인터넷·정수기 이전 설치 또는 신규 신청 예약하기',
+      '우편물 주소 변경 신청하기 (은행·카드·보험·정부24)',
+      '전입신고·확정일자 준비물 확인하기 (신분증·계약서)'
+    ] },
+    { phase: 'd14', tag: 'D-14', name: '2주 전 · 예약과 행정', items: [
+      '이사 업체 계약서 확인 후 계약금 지급하기 (추가 요금 기준 포함)',
+      '관리사무소에 이사 신청하기 (엘리베이터 예약·사다리차 허가)',
+      '전기·가스·수도 명의 변경 또는 정지 신청하기',
+      '학교·어린이집·병원 등 생활 거점 변경 문의하기',
+      '박스·테이프·에어캡 등 포장 용품 미리 준비하기'
+    ] },
+    { phase: 'd7', tag: 'D-7', name: '일주일 전 · 포장과 청소', items: [
+      '냉장고·세탁기 등 대형 가전 비우고 성에 제거하기',
+      '귀중품·서류·현금은 따로 한 박스에 모으기',
+      '이사 당일 주차 위치와 동선 미리 확인하기',
+      '입주청소 예약과 범위(전날·당일) 확인하기',
+      '대형 폐기물 배출 신고·수수료 결제하기'
+    ] },
+    { phase: 'd1', tag: 'D-1', name: '하루 전 · 마무리', items: [
+      '냉장고 전원 뽑고 문 열어 두기',
+      '화장실·주방 물기 제거하고 배수구 정리하기',
+      '다음 날 입을 옷·상비약·충전기 따로 챙기기',
+      '전기·수도·가스 계량기 최종 검침 사진 찍기',
+      '이사 업체 도착 시간과 연락처 다시 확인하기'
+    ] },
+    { phase: 'day', tag: '당일', name: '이사 당일 · 입주와 신고', items: [
+      '짐 도착하면 파손 여부 사진 찍으며 검수하기',
+      '가스·전기·수도·인터넷 정상 작동 확인하기',
+      '열쇠·공동현관 비밀번호·주차 등록 인수하기',
+      '전입신고·확정일자 당일 처리하기 (보증금 보호)',
+      '잔금 지급 전 견적서와 실제 작업 비교하기'
+    ] }
+  ];
+  var STORE_KEY = 'moveCostCalc.v1.checks';
+  var checkedSet = new Set();
+  var ALL_IDS = new Set();
+
+  CHECKLIST.forEach(function (ph) {
+    ph.items.forEach(function (_, i) { ALL_IDS.add(ph.phase + '-' + i); });
+  });
+  var TOTAL_ITEMS = ALL_IDS.size;
+
+  function loadChecks() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(function (x) { return typeof x === 'string' && ALL_IDS.has(x); });
+    } catch (e) { return []; }
+  }
+  function saveChecks() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(Array.from(checkedSet))); } catch (e) {}
+  }
+
+  function renderChecklist() {
+    var wrap = document.getElementById('clList');
+    wrap.innerHTML = '';
+    CHECKLIST.forEach(function (ph) {
+      var sec = document.createElement('section');
+      sec.className = 'cl-phase';
+      sec.setAttribute('data-phase', ph.phase);
+      var tasks = ph.items.map(function (text, i) {
+        var id = ph.phase + '-' + i;
+        var on = checkedSet.has(id) ? ' checked' : '';
+        return '<label class="task"><input type="checkbox" data-id="' + id + '" id="chk-' + id + '"' + on + '><span>' + escapeHtml(text) + '</span></label>';
+      }).join('');
+      sec.innerHTML =
+        '<div class="cl-phase-head"><span class="cl-phase-name"><span class="cl-phase-tag">' + ph.tag + '</span>' + escapeHtml(ph.name) + '</span>' +
+        '<span class="cl-count" data-count="' + ph.phase + '">0/' + ph.items.length + '</span></div>' +
+        '<div class="cl-phase-body">' + tasks + '</div>';
+      sec.addEventListener('change', function (ev) {
+        var t = ev.target;
+        if (!t || !t.getAttribute) return;
+        var id = t.getAttribute('data-id');
+        if (!id) return;
+        if (t.checked) checkedSet.add(id); else checkedSet.delete(id);
+        saveChecks();
+        updateChecklistProgress();
+      });
+      wrap.appendChild(sec);
+    });
+    updateChecklistProgress();
+  }
+
+  function updateChecklistProgress() {
+    var done = 0;
+    checkedSet.forEach(function (id) { if (ALL_IDS.has(id)) done++; });
+    var pct = TOTAL_ITEMS ? Math.round((done / TOTAL_ITEMS) * 100) : 0;
+    document.getElementById('clProgressText').innerHTML = '<strong>' + done + '</strong> / ' + TOTAL_ITEMS + ' 완료';
+    document.getElementById('clProgressPct').textContent = pct + '%';
+    document.getElementById('clBar').setAttribute('aria-valuenow', String(pct));
+    document.getElementById('clBarFill').style.width = pct + '%';
+
+    document.querySelectorAll('.cl-phase').forEach(function (sec) {
+      var phase = sec.getAttribute('data-phase');
+      var boxes = sec.querySelectorAll('input[type="checkbox"]');
+      var n = 0;
+      boxes.forEach(function (b) { if (b.checked) n++; });
+      var cnt = sec.querySelector('.cl-count');
+      if (cnt) cnt.textContent = n + '/' + boxes.length;
+      sec.classList.toggle('is-done', boxes.length > 0 && n === boxes.length);
+    });
+  }
+
+  function bindChecklistUI() {
+    document.querySelectorAll('.cl-tab').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var f = btn.getAttribute('data-filter');
+        document.querySelectorAll('.cl-tab').forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        document.querySelectorAll('.cl-phase').forEach(function (sec) {
+          var hide = (f !== 'all' && sec.getAttribute('data-phase') !== f);
+          sec.classList.toggle('is-hidden', hide);
+        });
+      });
+    });
+
+    var btnReset = document.getElementById('btnCheckReset');
+    var confirmRow = document.getElementById('resetConfirm');
+    var statusEl = document.getElementById('clStatus');
+    var statusTimer = null;
+
+    btnReset.addEventListener('click', function () {
+      confirmRow.hidden = false;
+      btnReset.hidden = true;
+      statusEl.hidden = true;
+    });
+    document.getElementById('btnResetNo').addEventListener('click', function () {
+      confirmRow.hidden = true;
+      btnReset.hidden = false;
+    });
+    document.getElementById('btnResetYes').addEventListener('click', function () {
+      checkedSet.clear();
+      saveChecks();
+      document.querySelectorAll('#clList input[type="checkbox"]').forEach(function (b) { b.checked = false; });
+      updateChecklistProgress();
+      confirmRow.hidden = true;
+      btnReset.hidden = false;
+      statusEl.textContent = '체크리스트를 초기화했어요.';
+      statusEl.hidden = false;
+      if (statusTimer) clearTimeout(statusTimer);
+      statusTimer = setTimeout(function () { statusEl.hidden = true; }, 2600);
+    });
+  }
+
+  /* ======================================================================
+     CPA 카드 렌더
+     ====================================================================== */
+  function renderCPA() {
+    var list = document.getElementById('cpaList');
+    var html = '';
+    CPA_ORDER.forEach(function (id) {
+      var s = CPA_SLOTS[id];
+      var url = String(s.url || '').trim();
+      var action;
+      if (/^https:\/\/[^\s"'<>]+$/.test(url)) {
+        action = '<a class="cpa-btn" data-cpa-link="' + id + '" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer sponsored">' + escapeHtml(s.cta) + ' →</a>';
+      } else {
+        action = '<button type="button" class="cpa-btn is-pending" data-cpa-pending="' + id + '" disabled aria-disabled="true" title="제휴 링크 연결 준비 중">준비 중</button>';
+      }
+      html += '<article class="cpa-item" data-slot="' + id + '">' +
+        '<span class="cpa-ico" aria-hidden="true">' + s.icon + '</span>' +
+        '<div class="cpa-body">' +
+          '<div class="cpa-top"><h3 class="cpa-title">' + escapeHtml(s.title) + '</h3><span class="cpa-tag">' + escapeHtml(s.tag) + '</span></div>' +
+          '<p class="cpa-desc">' + escapeHtml(s.desc) + '</p>' + action +
+        '</div>' +
+      '</article>';
+    });
+    list.innerHTML = html;
+  }
+
+  /* ======================================================================
+     초기화
+     ====================================================================== */
+  function init() {
+    // 계산기 이벤트
+    document.querySelectorAll('#calc input[type="radio"]').forEach(function (r) {
+      r.addEventListener('change', renderCalc);
+    });
+    document.getElementById('btnCalcReset').addEventListener('click', function () {
+      setState(DEFAULT_STATE);
+      renderCalc();
+    });
+
+    // 체크리스트
+    loadChecks().forEach(function (id) { checkedSet.add(id); });
+    renderChecklist();
+    bindChecklistUI();
+
+    // CPA
+    renderCPA();
+
+    // 첫 렌더
+    renderCalc();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  /* 테스트·디버그용 API */
+  window.MoveCostCalc = {
+    compute: compute,
+    buildTips: buildTips,
+    readState: readState,
+    setState: setState,
+    renderCalc: renderCalc,
+    DEFAULT_STATE: DEFAULT_STATE,
+    PRICES: { BASE_PRICE: BASE_PRICE, SIZE_SCALE: SIZE_SCALE, DIST_ADD: DIST_ADD, LOAD_MUL: LOAD_MUL, ACCESS_SIDE: ACCESS_SIDE, DATE_RATE: DATE_RATE },
+    LABELS: { MOVE_LABEL: MOVE_LABEL, SIZE_LABEL: SIZE_LABEL, DIST_LABEL: DIST_LABEL, DATE_LABEL: DATE_LABEL, LOAD_LABEL: LOAD_LABEL },
+    CPA_SLOTS: CPA_SLOTS,
+    CPA_ORDER: CPA_ORDER,
+    CHECKLIST: CHECKLIST,
+    STORAGE_KEY: STORE_KEY,
+    TOTAL_ITEMS: TOTAL_ITEMS
+  };
+})();
+</script>
+</body>
+</html>
