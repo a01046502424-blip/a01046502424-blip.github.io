@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://a01046502424-blip.github.io/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <!-- 2026-12-25: 루트 / 는 공식 홈페이지 /marvel-express/ 로 0초 meta refresh 리디렉션(canonical 선언) 전환되어 사이트맵에서 제외 -->
   <url>
     <loc>https://a01046502424-blip.github.io/marvel-express/</loc>
     <lastmod>2026-12-20</lastmod>
