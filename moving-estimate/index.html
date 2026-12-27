@@ -156,6 +156,7 @@ a{color:inherit}
 .group-title{font-size:14.5px; font-weight:800; color:var(--strong); letter-spacing:-.01em;}
 .group-hint{font-size:11.8px; color:var(--muted);}
 .options{display:grid; grid-template-columns:repeat(auto-fit,minmax(132px,1fr)); gap:7px}
+.options.size-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .options.compact{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
 .opt{
   display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:1px;
@@ -332,12 +333,13 @@ a{color:inherit}
             <span class="group-title">1. 집 크기</span>
             <span class="group-hint">지금 사는 집 기준으로 골라주세요</span>
           </legend>
-          <div class="options" role="group" aria-label="집 크기">
+          <div class="options size-grid" role="group" aria-label="집 크기">
             <button type="button" class="opt" data-size="studio" aria-pressed="true">원룸·오피스텔<small>1톤 차량</small></button>
-            <button type="button" class="opt" data-size="tworoom" aria-pressed="false">투룸·소형<small>2.5톤 차량</small></button>
+            <button type="button" class="opt" data-size="tworoom" aria-pressed="false">투룸·소형<small>1.5~2.5톤 차량</small></button>
             <button type="button" class="opt" data-size="p20" aria-pressed="false">20~24평<small>2.5톤 차량</small></button>
-            <button type="button" class="opt" data-size="p30" aria-pressed="false">30~34평<small>5톤 차량</small></button>
-            <button type="button" class="opt" data-size="p40" aria-pressed="false">40평 이상<small>6톤 이상</small></button>
+            <button type="button" class="opt" data-size="p25" aria-pressed="false">25평<small>5톤 차량</small></button>
+            <button type="button" class="opt" data-size="p30" aria-pressed="false">30평대<small>6톤 차량</small></button>
+            <button type="button" class="opt" data-size="p40" aria-pressed="false">40평 이상<small>7.5톤 차량</small></button>
           </div>
           <p class="size-note" id="sizeNote">원룸·투룸 소형 이사는 <b>제휴 견적 비교</b>로, 20평 이상 가정이사와 보관이사는 <b>마블익스프레스 직영 상담</b>으로 이어집니다.</p>
         </fieldset>
@@ -556,13 +558,14 @@ a{color:inherit}
 
   // 집 크기별 기본 이사비(만 원) · 차량 · 인원 · 분기 그룹
   // small = 원룸·투룸(제휴 견적 비교) / home = 20평 이상 가정이사(마블 직영)
-  // 포장이사 기준(2026-12-27 상향): 2.5톤급 20~24평 100~110 / 5톤급 30~34평 120~130 / 40평 이상 6톤급 145~165
+  // 포장이사 기준(2026-12-27 현장 기준 반영): 2.5톤 20~24평 100~110 / 5톤 25평 120~130 / 6톤 30평대 140~155 / 7.5톤 40평 이상 165~190
   var SIZES = {
     studio:  { label:'원룸·오피스텔', short:'원룸·오피스텔', ship:'1톤 차량',      crew:'1~2명',     group:'small', base:{ pack:[35,55], semi:[30,45], general:[20,30] } },
-    tworoom: { label:'투룸·소형',      short:'투룸·소형',      ship:'2.5톤 차량',    crew:'2~3명',     group:'small', base:{ pack:[60,95], semi:[50,80], general:[35,55] } },
+    tworoom: { label:'투룸·소형',      short:'투룸·소형',      ship:'1.5~2.5톤 차량', crew:'2~3명',     group:'small', base:{ pack:[60,95], semi:[50,80], general:[35,55] } },
     p20:     { label:'20~24평',        short:'20~24평',        ship:'2.5톤 차량',    crew:'3명 안팎',   group:'home',  base:{ pack:[100,110], semi:[80,95], general:[55,65] } },
-    p30:     { label:'30~34평',        short:'30~34평',        ship:'5톤 차량',      crew:'3~4명',     group:'home',  base:{ pack:[120,130], semi:[95,110], general:[65,80] } },
-    p40:     { label:'40평 이상',      short:'40평 이상',      ship:'6톤 이상',      crew:'4명 이상',   group:'home',  base:{ pack:[145,165], semi:[125,145], general:[85,105] } }
+    p25:     { label:'25평',           short:'25평',           ship:'5톤 차량',      crew:'3~4명',     group:'home',  base:{ pack:[120,130], semi:[95,110], general:[65,80] } },
+    p30:     { label:'30평대',         short:'30평대',         ship:'6톤 차량',      crew:'4명',       group:'home',  base:{ pack:[140,155], semi:[115,130], general:[80,95] } },
+    p40:     { label:'40평 이상',      short:'40평 이상',      ship:'7.5톤 차량',    crew:'4~5명',     group:'home',  base:{ pack:[165,190], semi:[135,160], general:[95,120] } }
   };
   var TYPES = {
     pack:    { label:'포장이사' },
