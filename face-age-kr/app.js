@@ -263,9 +263,13 @@
     redrawBasePhoto();
   }
 
+  function getPreviewContext() {
+    return els.previewCanvas.getContext('2d', { willReadFrequently: true });
+  }
+
   function redrawBasePhoto() {
     if (!state.sourceCanvas) return;
-    const ctx = els.previewCanvas.getContext('2d');
+    const ctx = getPreviewContext();
     ctx.clearRect(0, 0, els.previewCanvas.width, els.previewCanvas.height);
     ctx.drawImage(state.sourceCanvas, 0, 0);
   }
@@ -357,6 +361,11 @@
       if (token !== analyzeToken) return;
 
       els.analyzingText.textContent = '기기 안에서 얼굴을 찾고 나이를 추정하는 중...';
+
+      // 분석은 기기 안에서 계산되느라 화면이 잠깐 멈출 수 있어요.
+      // 그 전에 로딩 안내가 실제로 그려지도록 잠깐 화면에 시간을 줍니다.
+      await new Promise((resolve) => setTimeout(resolve, 80));
+      if (token !== analyzeToken) return;
 
       let predictions = [];
       let usedPass = null;
@@ -515,7 +524,7 @@
     redrawBasePhoto();
 
     const canvas = els.previewCanvas;
-    const ctx = canvas.getContext('2d');
+    const ctx = getPreviewContext();
     const width = canvas.width;
     const height = canvas.height;
 
