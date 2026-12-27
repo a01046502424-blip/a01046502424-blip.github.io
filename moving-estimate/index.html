@@ -124,6 +124,8 @@ a{color:inherit}
 
 /* layout */
 .layout{display:flex; flex-direction:column; gap:14px; margin-top:14px}
+.col-left,.col-side{display:contents}
+#calc{order:1} #resultCard{order:2} .panel{order:3} #tips{order:4} #after{order:5} #faq{order:6}
 .card{
   background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
   padding:16px; box-shadow:var(--shadow); min-width:0;
@@ -135,9 +137,8 @@ a{color:inherit}
 @media (min-width:960px){
   .app{max-width:1040px; padding:18px 20px 56px}
   .layout{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); align-items:start; gap:16px}
-  .col-form{grid-column:1; grid-row:1 / span 2; display:flex; flex-direction:column; gap:14px}
-  .col-result{grid-column:2; grid-row:1; position:sticky; top:14px}
-  .col-mid{grid-column:2; grid-row:2; display:flex; flex-direction:column; gap:14px}
+  .col-left{grid-column:1; display:flex; flex-direction:column; gap:14px}
+  .col-side{grid-column:2; display:flex; flex-direction:column; gap:14px}
   .col-wide{grid-column:1 / -1}
 }
 
@@ -312,7 +313,7 @@ a{color:inherit}
   </header>
 
   <main class="layout">
-    <div class="col-form">
+    <div class="col-left">
 
       <!-- 조건 선택 -->
       <section class="card" id="calc" aria-labelledby="calcTitle">
@@ -397,12 +398,12 @@ a{color:inherit}
       </section>
     </div>
 
-    <!-- 결과 -->
-    <div class="col-result">
+    <!-- 결과 + 분기 패널 -->
+    <div class="col-side">
       <section class="result" id="resultCard" aria-live="polite" aria-atomic="true" aria-labelledby="resultLabel">
         <span class="result-label" id="resultLabel">📊 예상 견적 범위</span>
         <p class="result-range" id="resultRange">35 ~ 55<span class="won">만 원</span></p>
-        <p class="result-sub" id="resultSub">원룸·오피스텔 · 포장이사 · 차량 1톤 · 작업 인원 1~2명 기준</p>
+        <p class="result-sub" id="resultSub">원룸·오피스텔 · 포장이사 · 1톤 차량 · 작업 인원 1~2명 기준</p>
 
         <ul class="result-list" id="resultList"></ul>
 
@@ -412,10 +413,6 @@ a{color:inherit}
           <button type="button" class="btn btn-copy" id="copyBtn">📋 견적 요약 복사하기</button>
         </div>
       </section>
-    </div>
-
-    <!-- 분기 패널 -->
-    <div class="col-mid">
 
       <!-- 직영: 가정이사(20평 이상) 또는 보관이사 -->
       <section class="panel direct" id="panelDirect" aria-labelledby="directTitle">
